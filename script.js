@@ -14,7 +14,6 @@ const musicProgress = document.getElementById("musicProgress");
 const currentTimeDisplay = document.getElementById("currentTime");
 const durationDisplay = document.getElementById("duration");
 
-// Actual uploaded song duration: approximately 3:01
 const FALLBACK_DURATION = 180.9;
 
 
@@ -103,8 +102,7 @@ setInterval(createShootingStar, 2200);
 
 
 // =========================================
-// 4. REAL CSS FLOWERS AND ROSE PETALS
-// NO EMOJIS
+// 4. FLOWERS AND ROSE PETALS
 // =========================================
 
 const flowerStyles = document.createElement("style");
@@ -170,15 +168,8 @@ flowerStyles.textContent = `
     width:17px;
     height:24px;
     border-radius:85% 10% 85% 15%;
-    background:linear-gradient(
-      140deg,
-      #ffd0e2 0%,
-      #ed5c98 42%,
-      #a91d57 100%
-    );
-    box-shadow:
-      inset -3px -3px 5px #72133e55,
-      0 0 8px #ff79b855;
+    background:linear-gradient(140deg,#ffd0e2 0%,#ed5c98 42%,#a91d57 100%);
+    box-shadow:inset -3px -3px 5px #72133e55,0 0 8px #ff79b855;
     pointer-events:none;
     animation:roseFall linear forwards;
   }
@@ -286,15 +277,179 @@ function createRosePetal() {
   setTimeout(() => rose.remove(), 16000);
 }
 
-
-// NATURAL FLOWER MIX
-
 setInterval(createFlower, 1700);
 setInterval(createRosePetal, 850);
 
 
 // =========================================
-// 5. MOUSE AND TOUCH FOLLOW GLOW
+// 5. ROMANTIC HEART-BUBBLE TAP EFFECT
+// =========================================
+
+const tapEffectStyles = document.createElement("style");
+
+tapEffectStyles.textContent = `
+
+  .tap-heart {
+    position:fixed;
+    z-index:99999;
+    pointer-events:none;
+    font-size:20px;
+    line-height:1;
+    user-select:none;
+    will-change:transform,opacity;
+    animation:heartBubble 1.15s ease-out forwards;
+  }
+
+  .tap-sparkle {
+    position:fixed;
+    z-index:99999;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#fff0fb;
+    box-shadow:0 0 8px #ff8ed4,0 0 15px #c88aff;
+    pointer-events:none;
+    animation:sparklePop .8s ease-out forwards;
+  }
+
+  @keyframes heartBubble {
+    0% {
+      opacity:0;
+      transform:translate(-50%,-50%) scale(.2) rotate(-20deg);
+    }
+
+    20% {
+      opacity:1;
+      transform:translate(-50%,-65%) scale(1.25) rotate(10deg);
+    }
+
+    100% {
+      opacity:0;
+      transform:
+        translate(
+          calc(-50% + var(--drift)),
+          calc(-50% - var(--rise))
+        )
+        scale(.55)
+        rotate(var(--rotation));
+    }
+  }
+
+  @keyframes sparklePop {
+    0% {
+      opacity:0;
+      transform:translate(-50%,-50%) scale(0);
+    }
+
+    30% {
+      opacity:1;
+      transform:
+        translate(
+          calc(-50% + var(--spark-x)),
+          calc(-50% + var(--spark-y))
+        )
+        scale(1.5);
+    }
+
+    100% {
+      opacity:0;
+      transform:
+        translate(
+          calc(-50% + var(--spark-x)),
+          calc(-50% + var(--spark-y))
+        )
+        scale(0);
+    }
+  }
+
+`;
+
+document.head.appendChild(tapEffectStyles);
+
+
+let lastTapEffect = 0;
+
+function createTapEffect(x, y) {
+
+  const now = Date.now();
+
+  // Avoid too many particles during rapid taps
+  if (now - lastTapEffect < 65) return;
+
+  lastTapEffect = now;
+
+  const hearts = ["♥", "♡", "❤", "💕"];
+  const colors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
+
+  // Create floating hearts
+  for (let i = 0; i < 5; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "tap-heart";
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+    const drift = (Math.random() - 0.5) * 110;
+    const rise = 65 + Math.random() * 95;
+    const rotation = (Math.random() - 0.5) * 65;
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.style.fontSize = (13 + Math.random() * 17) + "px";
+
+    heart.style.setProperty("--drift", drift + "px");
+    heart.style.setProperty("--rise", rise + "px");
+    heart.style.setProperty("--rotation", rotation + "deg");
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1250);
+  }
+
+  // Create little magical sparkles
+  for (let i = 0; i < 5; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "tap-sparkle";
+
+    sparkle.style.left = x + "px";
+    sparkle.style.top = y + "px";
+
+    sparkle.style.setProperty(
+      "--spark-x",
+      (Math.random() - 0.5) * 85 + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--spark-y",
+      (Math.random() - 0.5) * 85 + "px"
+    );
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 900);
+  }
+}
+
+
+// Works with touch and mouse without duplicate effects
+document.addEventListener("pointerdown", event => {
+
+  // Ignore right-click and non-primary mouse buttons
+  if (event.pointerType === "mouse" && event.button !== 0) {
+    return;
+  }
+
+  createTapEffect(event.clientX, event.clientY);
+
+}, { passive: true });
+
+
+// =========================================
+// 6. MOUSE AND TOUCH FOLLOW GLOW
 // =========================================
 
 function moveGlow(x, y) {
@@ -324,7 +479,7 @@ document.addEventListener("touchmove", event => {
 
 
 // =========================================
-// 6. MUSIC PLAYER
+// 7. MUSIC PLAYER
 // =========================================
 
 function updateMusicDisplay() {
@@ -382,7 +537,7 @@ if (musicToggle && homeSong) {
 }
 
 
-// PLAY EVENT
+// PLAY EVENTS
 
 if (homeSong) {
 
@@ -415,11 +570,8 @@ if (homeSong) {
 
 
   homeSong.addEventListener("timeupdate", updateMusicDisplay);
-
   homeSong.addEventListener("loadedmetadata", updateMusicDisplay);
-
   homeSong.addEventListener("durationchange", updateMusicDisplay);
-
   homeSong.addEventListener("loadeddata", updateMusicDisplay);
 
 }
@@ -444,7 +596,7 @@ if (musicProgress && homeSong) {
 
 
 // =========================================
-// 7. READY
+// 8. READY
 // =========================================
 
 console.log("For Bani — Magical Birthday World Ready ❤️");
