@@ -1,27 +1,54 @@
 
-// ✨ CREATE MAGICAL STARS
+// ======================================
+// ✨ FOR BANI — MAGICAL HOMEPAGE
+// ======================================
+
+
+// ELEMENTS
 const starsContainer = document.querySelector(".stars");
+const petalsContainer = document.querySelector(".petals");
 
-for (let i = 0; i < 100; i++) {
-  const star = document.createElement("span");
+const homeSong = document.getElementById("homeSong");
+const musicToggle = document.getElementById("musicToggle");
+const vinylDisc = document.getElementById("vinylDisc");
 
-  star.style.cssText = `
-    position: absolute;
-    width: ${Math.random() * 3 + 1}px;
-    height: ${Math.random() * 3 + 1}px;
-    left: ${Math.random() * 100}%;
-    top: ${Math.random() * 100}%;
-    background: white;
-    border-radius: 50%;
-    opacity: ${Math.random()};
-    animation: twinkle ${2 + Math.random() * 4}s infinite ease-in-out;
-  `;
+const musicProgress = document.getElementById("musicProgress");
+const currentTimeDisplay = document.getElementById("currentTime");
+const durationDisplay = document.getElementById("duration");
 
-  starsContainer.appendChild(star);
+
+// ======================================
+// ✨ 1. TWINKLING STARS
+// ======================================
+
+if (starsContainer) {
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement("span");
+
+    star.style.cssText = `
+      position: absolute;
+      width: ${Math.random() * 3 + 1}px;
+      height: ${Math.random() * 3 + 1}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      background: white;
+      border-radius: 50%;
+      opacity: ${Math.random()};
+      animation: twinkle ${2 + Math.random() * 4}s infinite ease-in-out;
+    `;
+
+    starsContainer.appendChild(star);
+  }
 }
 
-// 🌠 SHOOTING STARS
+
+// ======================================
+// 🌠 2. SHOOTING STARS
+// ======================================
+
 function createShootingStar() {
+  if (!starsContainer) return;
+
   const star = document.createElement("span");
 
   star.className = "shooting-star";
@@ -45,10 +72,14 @@ function createShootingStar() {
 
 setInterval(createShootingStar, 2200);
 
-// 🌸 FLOATING PETALS
-const petalsContainer = document.querySelector(".petals");
+
+// ======================================
+// 🌸 3. FLOATING FLOWER PETALS
+// ======================================
 
 function createPetal() {
+  if (!petalsContainer) return;
+
   const petal = document.createElement("span");
 
   petal.textContent = Math.random() > 0.5 ? "🌸" : "🌷";
@@ -69,7 +100,11 @@ function createPetal() {
 
 setInterval(createPetal, 900);
 
-// ✨ MOUSE AND TOUCH FOLLOW GLOW
+
+// ======================================
+// ✨ 4. MOUSE AND TOUCH FOLLOW GLOW
+// ======================================
+
 function moveGlow(x, y) {
   document.documentElement.style.setProperty("--mouse-x", x + "px");
   document.documentElement.style.setProperty("--mouse-y", y + "px");
@@ -80,34 +115,195 @@ document.addEventListener("mousemove", (event) => {
 });
 
 document.addEventListener("touchmove", (event) => {
-  const touch = event.touches[0];
-  moveGlow(touch.clientX, touch.clientY);
+  if (event.touches.length > 0) {
+    const touch = event.touches[0];
+    moveGlow(touch.clientX, touch.clientY);
+  }
 }, { passive: true });
 
-// ANIMATION STYLES
-const style = document.createElement("style");
 
-style.textContent = `
-@keyframes twinkle {
-  0%, 100% { opacity: .2; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.5); }
+// ======================================
+// 🎵 5. HOMEPAGE MUSIC PLAYER
+// ======================================
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-@keyframes shoot {
-  from { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
-  to { transform: translate(-300px, 250px) rotate(-35deg); opacity: 0; }
+
+// PLAY / PAUSE BUTTON
+
+if (musicToggle && homeSong) {
+
+  musicToggle.addEventListener("click", async () => {
+
+    if (homeSong.paused) {
+
+      try {
+        await homeSong.play();
+
+        musicToggle.textContent = "Ⅱ";
+        musicToggle.setAttribute("aria-label", "Pause music");
+
+        if (vinylDisc) {
+          vinylDisc.classList.add("playing");
+        }
+
+      } catch (error) {
+
+        musicToggle.textContent = "▶";
+        alert("Sorry, the song could not play. Please check the audio file.");
+
+        console.error("Music playback error:", error);
+      }
+
+    } else {
+
+      homeSong.pause();
+
+      musicToggle.textContent = "▶";
+      musicToggle.setAttribute("aria-label", "Play music");
+
+      if (vinylDisc) {
+        vinylDisc.classList.remove("playing");
+      }
+
+    }
+
+  });
+
 }
 
-@keyframes petalFall {
-  0% {
-    transform: translateY(0) rotate(0deg);
+
+// UPDATE SONG PROGRESS
+
+if (homeSong && musicProgress) {
+
+  homeSong.addEventListener("timeupdate", () => {
+
+    if (homeSong.duration) {
+
+      musicProgress.value =
+        (homeSong.currentTime / homeSong.duration) * 100;
+
+      currentTimeDisplay.textContent =
+        formatTime(homeSong.currentTime);
+
+    }
+
+  });
+
+
+  homeSong.addEventListener("loadedmetadata", () => {
+
+    durationDisplay.textContent =
+      formatTime(homeSong.duration);
+
+  });
+
+
+  musicProgress.addEventListener("input", () => {
+
+    if (homeSong.duration) {
+
+      homeSong.currentTime =
+        (Number(musicProgress.value) / 100) * homeSong.duration;
+
+    }
+
+  });
+
+}
+
+
+// KEEP PLAYER DISPLAY IN SYNC
+
+if (homeSong) {
+
+  homeSong.addEventListener("play", () => {
+
+    if (musicToggle) {
+      musicToggle.textContent = "Ⅱ";
+      musicToggle.setAttribute("aria-label", "Pause music");
+    }
+
+    if (vinylDisc) {
+      vinylDisc.classList.add("playing");
+    }
+
+  });
+
+
+  homeSong.addEventListener("pause", () => {
+
+    if (musicToggle) {
+      musicToggle.textContent = "▶";
+      musicToggle.setAttribute("aria-label", "Play music");
+    }
+
+    if (vinylDisc) {
+      vinylDisc.classList.remove("playing");
+    }
+
+  });
+
+}
+
+
+// ======================================
+// ✨ 6. ANIMATION STYLES
+// ======================================
+
+const animationStyles = document.createElement("style");
+
+animationStyles.textContent = `
+
+  @keyframes twinkle {
+    0%, 100% {
+      opacity: .2;
+      transform: scale(.7);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.5);
+    }
   }
-  100% {
-    transform: translateY(110vh) translateX(100px) rotate(600deg);
+
+  @keyframes shoot {
+    from {
+      transform: translate(0, 0) rotate(-35deg);
+      opacity: 1;
+    }
+
+    to {
+      transform: translate(-300px, 250px) rotate(-35deg);
+      opacity: 0;
+    }
   }
-}
+
+  @keyframes petalFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+      transform: translateY(110vh) translateX(100px) rotate(600deg);
+    }
+  }
+
 `;
 
-document.head.appendChild(style);
+document.head.appendChild(animationStyles);
 
-console.log("Birthday magic activated! ❤️");
+
+// ======================================
+// ❤️ 7. HOMEPAGE READY
+// ======================================
+
+console.log("For Bani — Magical Homepage Loaded ❤️");
