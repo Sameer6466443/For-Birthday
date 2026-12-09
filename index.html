@@ -15,7 +15,8 @@
     document.documentElement.classList.add("session-checking");
   </script>
   <style>
-    html.session-checking #homepage,
+    /* Keep the public homepage visible while Supabase checks a saved session.
+       Only private screens stay hidden until the check finishes. */
     html.session-checking #loginPage,
     html.session-checking #privatePage {
       display: none !important;
