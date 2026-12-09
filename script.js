@@ -1622,7 +1622,9 @@ if (birthdayExploreButton) {
 
 // INITIAL SESSION CHECK
 
-checkBirthdaySession();
+checkBirthdaySession().finally(() => {
+  document.documentElement.classList.remove("session-checking");
+});
 
 
 // =========================================
