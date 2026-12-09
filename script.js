@@ -282,7 +282,7 @@ setInterval(createRosePetal, 850);
 
 
 // =========================================
-// 5. ROMANTIC HEART-BUBBLE TAP EFFECT
+// 5. ROMANTIC TAP HEART EFFECT
 // =========================================
 
 const tapEffectStyles = document.createElement("style");
@@ -317,21 +317,16 @@ tapEffectStyles.textContent = `
       opacity:0;
       transform:translate(-50%,-50%) scale(.2) rotate(-20deg);
     }
-
     20% {
       opacity:1;
       transform:translate(-50%,-65%) scale(1.25) rotate(10deg);
     }
-
     100% {
       opacity:0;
-      transform:
-        translate(
-          calc(-50% + var(--drift)),
-          calc(-50% - var(--rise))
-        )
-        scale(.55)
-        rotate(var(--rotation));
+      transform:translate(
+        calc(-50% + var(--drift)),
+        calc(-50% - var(--rise))
+      ) scale(.55) rotate(var(--rotation));
     }
   }
 
@@ -340,25 +335,19 @@ tapEffectStyles.textContent = `
       opacity:0;
       transform:translate(-50%,-50%) scale(0);
     }
-
     30% {
       opacity:1;
-      transform:
-        translate(
-          calc(-50% + var(--spark-x)),
-          calc(-50% + var(--spark-y))
-        )
-        scale(1.5);
+      transform:translate(
+        calc(-50% + var(--spark-x)),
+        calc(-50% + var(--spark-y))
+      ) scale(1.5);
     }
-
     100% {
       opacity:0;
-      transform:
-        translate(
-          calc(-50% + var(--spark-x)),
-          calc(-50% + var(--spark-y))
-        )
-        scale(0);
+      transform:translate(
+        calc(-50% + var(--spark-x)),
+        calc(-50% + var(--spark-y))
+      ) scale(0);
     }
   }
 
@@ -373,7 +362,6 @@ function createTapEffect(x, y) {
 
   const now = Date.now();
 
-  // Avoid too many particles during rapid taps
   if (now - lastTapEffect < 65) return;
 
   lastTapEffect = now;
@@ -381,7 +369,6 @@ function createTapEffect(x, y) {
   const hearts = ["♥", "♡", "❤", "💕"];
   const colors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
 
-  // Create floating hearts
   for (let i = 0; i < 5; i++) {
 
     const heart = document.createElement("span");
@@ -396,7 +383,6 @@ function createTapEffect(x, y) {
     heart.style.left = x + "px";
     heart.style.top = y + "px";
     heart.style.color = colors[Math.floor(Math.random() * colors.length)];
-
     heart.style.fontSize = (13 + Math.random() * 17) + "px";
 
     heart.style.setProperty("--drift", drift + "px");
@@ -408,7 +394,6 @@ function createTapEffect(x, y) {
     setTimeout(() => heart.remove(), 1250);
   }
 
-  // Create little magical sparkles
   for (let i = 0; i < 5; i++) {
 
     const sparkle = document.createElement("span");
@@ -435,21 +420,349 @@ function createTapEffect(x, y) {
 }
 
 
-// Works with touch and mouse without duplicate effects
-document.addEventListener("pointerdown", event => {
+// =========================================
+// 6. HEART EXPLOSION ON LONG PRESS
+// =========================================
 
-  // Ignore right-click and non-primary mouse buttons
+const longPressStyles = document.createElement("style");
+
+longPressStyles.textContent = `
+
+  .hold-heart-wrap {
+    position:fixed;
+    z-index:100000;
+    width:76px;
+    height:76px;
+    display:grid;
+    place-items:center;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+  }
+
+  .hold-heart-ring {
+    position:absolute;
+    inset:0;
+    border:2px solid #ffc0e6;
+    border-radius:50%;
+    box-shadow:0 0 18px #ff8acb, inset 0 0 15px #e99aff55;
+    animation:ringCharge .55s ease-out forwards;
+  }
+
+  .hold-heart-symbol {
+    position:relative;
+    font-size:42px;
+    color:#ff8acb;
+    text-shadow:
+      0 0 8px #fff,
+      0 0 18px #ff69b4,
+      0 0 35px #c477ff;
+    animation:heartCharge .55s ease-out forwards;
+  }
+
+  @keyframes ringCharge {
+    0% {
+      transform:scale(.15);
+      opacity:0;
+    }
+    40% { opacity:1; }
+    100% {
+      transform:scale(1.15);
+      opacity:.85;
+    }
+  }
+
+  @keyframes heartCharge {
+    0% {
+      transform:scale(.2);
+      opacity:.3;
+    }
+    65% {
+      transform:scale(1.35);
+      opacity:1;
+    }
+    100% {
+      transform:scale(1.05);
+      opacity:1;
+    }
+  }
+
+  .burst-particle {
+    position:fixed;
+    z-index:100001;
+    pointer-events:none;
+    user-select:none;
+    line-height:1;
+    transform:translate(-50%,-50%);
+    animation:heartBurst .85s cubic-bezier(.15,.7,.25,1) forwards;
+    will-change:transform,opacity;
+  }
+
+  @keyframes heartBurst {
+    0% {
+      opacity:1;
+      transform:translate(-50%,-50%) scale(.2) rotate(0deg);
+    }
+    70% {
+      opacity:1;
+    }
+    100% {
+      opacity:0;
+      transform:translate(
+        calc(-50% + var(--burst-x)),
+        calc(-50% + var(--burst-y))
+      ) scale(.25) rotate(var(--burst-rotation));
+    }
+  }
+
+`;
+
+document.head.appendChild(longPressStyles);
+
+
+const LONG_PRESS_DELAY = 550;
+const LONG_PRESS_MOVE_LIMIT = 18;
+
+let activePointer = null;
+let longPressTimer = null;
+let holdElement = null;
+let longPressTriggered = false;
+
+
+function showChargingHeart(x, y) {
+
+  const wrap = document.createElement("div");
+  wrap.className = "hold-heart-wrap";
+
+  wrap.style.left = x + "px";
+  wrap.style.top = y + "px";
+
+  const ring = document.createElement("span");
+  ring.className = "hold-heart-ring";
+
+  const heart = document.createElement("span");
+  heart.className = "hold-heart-symbol";
+  heart.textContent = "♥";
+
+  wrap.appendChild(ring);
+  wrap.appendChild(heart);
+
+  document.body.appendChild(wrap);
+
+  holdElement = wrap;
+}
+
+
+function removeChargingHeart() {
+
+  if (holdElement) {
+    holdElement.remove();
+    holdElement = null;
+  }
+}
+
+
+function createHeartExplosion(x, y) {
+
+  const particles = [
+    "♥", "♡", "❤", "💕",
+    "✦", "✧", "✨", "♥",
+    "♡", "✦", "❤", "✧",
+    "💕", "♥", "✨", "♡",
+    "✦", "❤"
+  ];
+
+  const colors = [
+    "#ff80bd",
+    "#ffc3e5",
+    "#d8a2ff",
+    "#fff0fa",
+    "#ffb6d9"
+  ];
+
+  for (let i = 0; i < particles.length; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "burst-particle";
+    particle.textContent = particles[i];
+
+    const angle = (Math.PI * 2 * i) / particles.length;
+    const distance = 65 + Math.random() * 100;
+
+    const burstX = Math.cos(angle) * distance;
+    const burstY = Math.sin(angle) * distance;
+
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+
+    particle.style.color =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    particle.style.fontSize =
+      (12 + Math.random() * 19) + "px";
+
+    particle.style.setProperty("--burst-x", burstX + "px");
+    particle.style.setProperty("--burst-y", burstY + "px");
+
+    particle.style.setProperty(
+      "--burst-rotation",
+      (Math.random() * 180 - 90) + "deg"
+    );
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 950);
+  }
+
+  // A bright central sparkle
+  const flash = document.createElement("span");
+
+  flash.className = "tap-sparkle";
+  flash.style.width = "15px";
+  flash.style.height = "15px";
+  flash.style.left = x + "px";
+  flash.style.top = y + "px";
+
+  document.body.appendChild(flash);
+
+  setTimeout(() => flash.remove(), 900);
+}
+
+
+function clearLongPress() {
+
+  if (longPressTimer !== null) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+  }
+
+}
+
+
+function startLongPress(event) {
+
   if (event.pointerType === "mouse" && event.button !== 0) {
     return;
   }
 
-  createTapEffect(event.clientX, event.clientY);
+  activePointer = {
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    x: event.clientX,
+    y: event.clientY
+  };
 
-}, { passive: true });
+  longPressTriggered = false;
+
+  clearLongPress();
+
+  longPressTimer = setTimeout(() => {
+
+    if (!activePointer) return;
+
+    longPressTriggered = true;
+
+    showChargingHeart(
+      activePointer.x,
+      activePointer.y
+    );
+
+  }, LONG_PRESS_DELAY);
+}
+
+
+function moveLongPress(event) {
+
+  if (!activePointer || event.pointerId !== activePointer.id) {
+    return;
+  }
+
+  const distance = Math.hypot(
+    event.clientX - activePointer.startX,
+    event.clientY - activePointer.startY
+  );
+
+  // Allow normal page scrolling
+  if (distance > LONG_PRESS_MOVE_LIMIT) {
+
+    clearLongPress();
+    removeChargingHeart();
+
+    activePointer = null;
+    longPressTriggered = false;
+
+    return;
+  }
+
+  activePointer.x = event.clientX;
+  activePointer.y = event.clientY;
+}
+
+
+function finishLongPress(event) {
+
+  if (!activePointer || event.pointerId !== activePointer.id) {
+    return;
+  }
+
+  clearLongPress();
+
+  const x = event.clientX;
+  const y = event.clientY;
+
+  if (longPressTriggered) {
+
+    removeChargingHeart();
+
+    createHeartExplosion(x, y);
+
+  } else {
+
+    // Normal short tap keeps the original heart effect
+    createTapEffect(x, y);
+
+  }
+
+  activePointer = null;
+  longPressTriggered = false;
+}
+
+
+function cancelLongPress(event) {
+
+  if (activePointer && event.pointerId === activePointer.id) {
+
+    clearLongPress();
+    removeChargingHeart();
+
+    activePointer = null;
+    longPressTriggered = false;
+
+  }
+}
+
+
+// Pointer events work for touch, mouse and stylus
+document.addEventListener("pointerdown", startLongPress, {
+  passive: true
+});
+
+document.addEventListener("pointermove", moveLongPress, {
+  passive: true
+});
+
+document.addEventListener("pointerup", finishLongPress, {
+  passive: true
+});
+
+document.addEventListener("pointercancel", cancelLongPress, {
+  passive: true
+});
 
 
 // =========================================
-// 6. MOUSE AND TOUCH FOLLOW GLOW
+// 7. MOUSE AND TOUCH FOLLOW GLOW
 // =========================================
 
 function moveGlow(x, y) {
@@ -479,7 +792,7 @@ document.addEventListener("touchmove", event => {
 
 
 // =========================================
-// 7. MUSIC PLAYER
+// 8. MUSIC PLAYER
 // =========================================
 
 function updateMusicDisplay() {
@@ -596,7 +909,7 @@ if (musicProgress && homeSong) {
 
 
 // =========================================
-// 8. READY
+// 9. READY
 // =========================================
 
 console.log("For Bani — Magical Birthday World Ready ❤️");
