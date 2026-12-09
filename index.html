@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/home-song.mp3" as="audio" type="audio/mpeg">
+
+  <!-- Prevent the homepage from flashing while an existing session is checked. -->
+  <script>
+    document.documentElement.classList.add("session-checking");
+  </script>
+  <style>
+    html.session-checking #homepage,
+    html.session-checking #loginPage,
+    html.session-checking #privatePage {
+      display: none !important;
+    }
+  </style>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
