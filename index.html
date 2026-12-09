@@ -3,67 +3,38 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#180c2d">
 
   <title>A Magical Birthday Surprise ❤️</title>
 
-  <meta
-    name="description"
-    content="A magical birthday world filled with love, music and beautiful surprises."
-  >
+  <meta name="description"
+    content="A magical birthday world filled with love, music and beautiful surprises.">
 
-  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- PRELOAD HOMEPAGE SONG -->
-  <link
-    rel="preload"
-    href="assets/home-song.mp3"
-    as="audio"
-    type="audio/mpeg"
-  >
+  <link rel="preload" href="assets/home-song.mp3"
+    as="audio" type="audio/mpeg">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
   <!-- BACKGROUND EFFECTS -->
-
   <div class="ambient-glow"></div>
-
   <div class="stars"></div>
-
   <div class="petals"></div>
 
-
-  <!-- MAIN WEBSITE -->
-
-  <main class="homepage">
-
-
-    <!-- NAVIGATION -->
+  <!-- PUBLIC HOMEPAGE -->
+  <main class="homepage" id="homepage">
 
     <nav class="navbar">
-
-      <div class="logo">
-        ♡ For Bani
-      </div>
-
-      <div class="nav-label">
-        A LITTLE WORLD OF MAGIC
-      </div>
-
+      <div class="logo">♡ For Bani</div>
+      <div class="nav-label">A LITTLE WORLD OF MAGIC</div>
     </nav>
-
-
-    <!-- HERO SECTION -->
 
     <section class="hero">
 
@@ -71,30 +42,17 @@
         ✦ A SPECIAL DAY • A SPECIAL PERSON ✦
       </p>
 
-
-      <!-- ANIMATED HEART -->
-
       <div class="heart-scene">
-
         <div class="heart-glow"></div>
-
-        <div class="heart">
-          ♥
-        </div>
-
+        <div class="heart">♥</div>
       </div>
 
-
-      <p class="welcome">
-        A little magic awaits...
-      </p>
-
+      <p class="welcome">A little magic awaits...</p>
 
       <h1>
         Happy Birthday,
         <span>Bani</span>
       </h1>
-
 
       <p class="description">
         Somewhere between dreams and starlight,
@@ -102,113 +60,58 @@
         A world filled with music, memories and magic.
       </p>
 
-
-      <!-- ENTER BUTTON -->
-
-      <button
-        class="surprise-button"
-        id="enterButton"
-        type="button"
-      >
-
+      <button class="surprise-button"
+        id="enterButton" type="button">
         Enter Your Magical World
-
         <span>♡</span>
-
       </button>
 
-
-      <p class="scroll-hint">
-        SCROLL TO DISCOVER ↓
-      </p>
+      <p class="scroll-hint">SCROLL TO DISCOVER ↓</p>
 
     </section>
 
-
-
     <!-- HOMEPAGE MUSIC PLAYER -->
-
     <section class="music-section">
 
-
-      <!-- VINYL DISC -->
-
       <div class="vinyl-disc" id="vinylDisc">
-
-        <div class="vinyl-center">
-          ♡
-        </div>
-
+        <div class="vinyl-center">♡</div>
       </div>
-
-
-      <!-- SONG INFORMATION -->
 
       <div class="music-info">
 
-        <h3>
-          A Melody For You ♡
-        </h3>
+        <h3>A Melody For You ♡</h3>
 
         <p>
           A little melody, carrying all my love to you. ♡
         </p>
 
-
-        <!-- SONG PROGRESS -->
-
         <div class="music-progress">
 
-          <span id="currentTime">
-            0:00
-          </span>
+          <span id="currentTime">0:00</span>
 
-          <input
-            type="range"
+          <input type="range"
             id="musicProgress"
-            min="0"
-            max="100"
-            value="0"
-            step="0.1"
-            aria-label="Song progress"
-          >
+            min="0" max="100"
+            value="0" step="0.1"
+            aria-label="Song progress">
 
-          <span id="duration">
-            0:00
-          </span>
+          <span id="duration">0:00</span>
 
         </div>
-
       </div>
 
-
-      <!-- PLAY PAUSE BUTTON -->
-
-      <button
-        id="musicToggle"
+      <button id="musicToggle"
         class="music-toggle"
         type="button"
-        aria-label="Play music"
-      >
-
+        aria-label="Play music">
         ▶
-
       </button>
 
+      <audio id="homeSong"
+        loop preload="auto" playsinline>
 
-      <!-- HOMEPAGE SONG -->
-
-      <audio
-        id="homeSong"
-        loop
-        preload="auto"
-        playsinline
-      >
-
-        <source
-          src="assets/home-song.mp3"
-          type="audio/mpeg"
-        >
+        <source src="assets/home-song.mp3"
+          type="audio/mpeg">
 
         Your browser does not support audio playback.
 
@@ -216,21 +119,13 @@
 
     </section>
 
-
-
-    <!-- WELCOME SECTION -->
-
     <section class="welcome-section">
 
-      <p class="eyebrow">
-        ✧ MADE WITH LOVE ✧
-      </p>
-
+      <p class="eyebrow">✧ MADE WITH LOVE ✧</p>
 
       <h2>
         Every little moment deserves a little magic.
       </h2>
-
 
       <p>
         Take a deep breath, enjoy the music,
@@ -239,28 +134,129 @@
 
     </section>
 
-
-
-    <!-- FOOTER -->
-
     <footer>
-
       Made with ♡ and a little bit of magic.
-
-      <p>
-        Created by Sameer
-      </p>
-
+      <p>Created by Sameer</p>
     </footer>
 
+  </main>
+
+
+  <!-- SECRET DOOR LOGIN -->
+  <main id="loginPage" class="secret-page" hidden>
+
+    <div class="secret-card">
+
+      <div class="secret-symbol">✧</div>
+
+      <p class="eyebrow">A LITTLE SECRET AWAITS</p>
+
+      <h1>
+        The Secret Door
+      </h1>
+
+      <p class="secret-description">
+        Some worlds can only be entered
+        with a special little secret.
+      </p>
+
+      <div class="secret-door" id="secretDoor">
+        <div class="door-frame">
+          <div class="door-star">✦</div>
+          <div class="door-heart">♡</div>
+          <div class="door-knob"></div>
+        </div>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+
+        <label for="secretPassword">
+          YOUR SECRET STAR CODE
+        </label>
+
+        <input
+          id="secretPassword"
+          type="password"
+          placeholder="Enter your secret password"
+          autocapitalize="characters"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        >
+
+        <button
+          type="submit"
+          class="surprise-button"
+          id="unlockButton">
+          Unlock My Little World ♡
+        </button>
+
+        <p id="loginMessage"
+          class="login-message"
+          role="status"
+          aria-live="polite">
+        </p>
+
+      </form>
+
+      <button
+        type="button"
+        class="back-button"
+        id="backHomeButton">
+        ← Back to homepage
+      </button>
+
+    </div>
+
+  </main>
+
+
+  <!-- PRIVATE BIRTHDAY WELCOME -->
+  <main id="privatePage" class="private-page" hidden>
+
+    <div class="private-content">
+
+      <div class="private-star">✧</div>
+
+      <p class="eyebrow">THE DOOR IS OPEN</p>
+
+      <h1>
+        You made it into
+        <span>my little world, Bani ♡</span>
+      </h1>
+
+      <p class="private-description">
+        A little world filled with music,
+        memories and magic.
+      </p>
+
+      <div class="private-heart">♥</div>
+
+      <button
+        type="button"
+        class="surprise-button"
+        id="exploreButton">
+        Explore the birthday surprises ♡
+      </button>
+
+      <p class="private-note">
+        Made with a little magic and lots of love.
+      </p>
+
+      <button
+        type="button"
+        class="back-button"
+        id="logoutButton">
+        Lock my little world
+      </button>
+
+    </div>
 
   </main>
 
 
   <!-- JAVASCRIPT -->
-
   <script src="script.js"></script>
 
 </body>
-
 </html>
