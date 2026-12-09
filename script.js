@@ -1,4 +1,3 @@
-
 /* =========================================
    FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
    COMPLETE VERSION + MAGICAL STAR TRAIL
@@ -808,10 +807,11 @@ const trailColors = [
 
 let lastTrailTime = 0;
 
-function createMagicTrail(x, y) {
+function createMagicTrail(x, y, force = false) {
   const now = Date.now();
 
-  if (now - lastTrailTime < 45) return;
+  // A 24ms interval gives a denser, smoother trail on both devices.
+  if (!force && now - lastTrailTime < 24) return;
 
   lastTrailTime = now;
 
@@ -837,9 +837,27 @@ function createMagicTrail(x, y) {
 }
 
 
-// Mouse and finger movement
+// DESKTOP: smooth mouse trail
+// MOBILE: touch events are handled separately below so finger movement
+// continues to create stars even when the browser emits touch events.
 document.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch") return;
+
   createMagicTrail(event.clientX, event.clientY);
+}, { passive: true });
+
+// MOBILE: create a star as soon as the finger touches the screen.
+document.addEventListener("touchstart", event => {
+  for (const touch of event.changedTouches) {
+    createMagicTrail(touch.clientX, touch.clientY, true);
+  }
+}, { passive: true });
+
+// MOBILE: keep creating stars for the entire time the finger moves.
+document.addEventListener("touchmove", event => {
+  for (const touch of event.changedTouches) {
+    createMagicTrail(touch.clientX, touch.clientY);
+  }
 }, { passive: true });
 
 
