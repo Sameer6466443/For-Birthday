@@ -2,6 +2,7 @@
 /* =========================================
    FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
    COMPLETE VERSION + SUPABASE SECRET DOOR
+   + GLOBAL FLOATING MUSIC PLAYER
    ========================================= */
 
 const starsContainer = document.querySelector(".stars");
@@ -624,8 +625,8 @@ function startLongPress(event) {
     return;
   }
 
-  // Don't trigger the hold effect while using the password field.
-  if (event.target.closest("input, textarea")) return;
+  // Keep text fields and music controls usable.
+  if (event.target.closest("input, textarea, #globalMusicPlayer")) return;
 
   activePointer = {
     id: event.pointerId,
@@ -942,7 +943,193 @@ if (musicProgress && homeSong) {
 
 
 // =========================================
-// 11. SUPABASE SECRET DOOR CONNECTION
+// 11. GLOBAL FLOATING MUSIC PLAYER
+// =========================================
+
+if (homeSong && !document.getElementById("globalMusicPlayer")) {
+
+  const globalMusicStyles = document.createElement("style");
+
+  globalMusicStyles.textContent = `
+    #globalMusicPlayer {
+      position:fixed;
+      right:16px;
+      bottom:calc(18px + env(safe-area-inset-bottom));
+      z-index:99990;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:10px 15px;
+      border:1px solid rgba(225,174,255,.35);
+      border-radius:50px;
+      background:rgba(22,10,42,.90);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      box-shadow:0 0 25px rgba(174,93,255,.25);
+      color:#fff;
+      font-family:inherit;
+      max-width:calc(100vw - 32px);
+    }
+
+    #globalMusicPlayer button {
+      border:none;
+      cursor:pointer;
+      color:white;
+      background:linear-gradient(135deg,#bd72ff,#f18acb);
+      border-radius:50%;
+      width:39px;
+      height:39px;
+      font-size:17px;
+      flex-shrink:0;
+      box-shadow:0 0 14px rgba(213,126,255,.4);
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    #globalMusicPlayer .music-info {
+      min-width:0;
+    }
+
+    #globalMusicPlayer .music-title {
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.3px;
+      white-space:nowrap;
+    }
+
+    #globalMusicPlayer .music-status {
+      font-size:10px;
+      color:#d8b8f5;
+      margin-top:3px;
+    }
+
+    #globalMusicPlayer .music-bars {
+      display:flex;
+      align-items:center;
+      gap:3px;
+      height:18px;
+    }
+
+    #globalMusicPlayer .music-bars span {
+      width:3px;
+      height:5px;
+      border-radius:5px;
+      background:#e7a5ff;
+    }
+
+    #globalMusicPlayer.playing .music-bars span {
+      animation:globalMusicWave .65s ease-in-out infinite alternate;
+    }
+
+    #globalMusicPlayer.playing .music-bars span:nth-child(2) {
+      animation-delay:.2s;
+    }
+
+    #globalMusicPlayer.playing .music-bars span:nth-child(3) {
+      animation-delay:.4s;
+    }
+
+    @keyframes globalMusicWave {
+      from { height:4px; }
+      to { height:17px; }
+    }
+
+    @media(max-width:480px) {
+      #globalMusicPlayer {
+        right:10px;
+        bottom:calc(12px + env(safe-area-inset-bottom));
+        padding:8px 12px;
+        gap:9px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #globalMusicPlayer .music-bars span {
+        animation:none !important;
+      }
+    }
+  `;
+
+  document.head.appendChild(globalMusicStyles);
+
+  const globalMusicPlayer = document.createElement("div");
+  globalMusicPlayer.id = "globalMusicPlayer";
+
+  const globalMusicButton = document.createElement("button");
+  globalMusicButton.type = "button";
+  globalMusicButton.id = "globalMusicToggle";
+  globalMusicButton.setAttribute("aria-label", "Play music");
+
+  const musicInfo = document.createElement("div");
+  musicInfo.className = "music-info";
+
+  const musicTitle = document.createElement("div");
+  musicTitle.className = "music-title";
+  musicTitle.textContent = "A little melody ♡";
+
+  const musicStatus = document.createElement("div");
+  musicStatus.className = "music-status";
+  musicStatus.id = "globalMusicStatus";
+  musicStatus.textContent = "Music paused";
+
+  const musicBars = document.createElement("div");
+  musicBars.className = "music-bars";
+  musicBars.setAttribute("aria-hidden", "true");
+
+  for (let i = 0; i < 3; i++) {
+    musicBars.appendChild(document.createElement("span"));
+  }
+
+  musicInfo.appendChild(musicTitle);
+  musicInfo.appendChild(musicStatus);
+
+  globalMusicPlayer.appendChild(globalMusicButton);
+  globalMusicPlayer.appendChild(musicInfo);
+  globalMusicPlayer.appendChild(musicBars);
+
+  document.body.appendChild(globalMusicPlayer);
+
+  function updateGlobalMusicPlayer() {
+    const playing = !homeSong.paused && !homeSong.ended;
+
+    globalMusicPlayer.classList.toggle("playing", playing);
+
+    globalMusicButton.textContent = playing ? "Ⅱ" : "▶";
+
+    globalMusicButton.setAttribute(
+      "aria-label",
+      playing ? "Pause music" : "Play music"
+    );
+
+    musicStatus.textContent = playing
+      ? "Now playing ♡"
+      : "Music paused";
+  }
+
+  globalMusicButton.addEventListener("click", async () => {
+    if (homeSong.paused) {
+      try {
+        await homeSong.play();
+      } catch (error) {
+        console.error("Global music playback error:", error);
+        musicStatus.textContent = "Tap again to play ♡";
+      }
+    } else {
+      homeSong.pause();
+    }
+
+    updateGlobalMusicPlayer();
+  });
+
+  homeSong.addEventListener("play", updateGlobalMusicPlayer);
+  homeSong.addEventListener("pause", updateGlobalMusicPlayer);
+  homeSong.addEventListener("ended", updateGlobalMusicPlayer);
+
+  updateGlobalMusicPlayer();
+}
+
+
+// =========================================
+// 12. SUPABASE SECRET DOOR CONNECTION
 // =========================================
 
 const BIRTHDAY_SUPABASE_URL =
@@ -987,27 +1174,34 @@ const birthdayPrivateNote =
 const BIRTHDAY_SESSION_KEY = "bani_birthday_session";
 
 
-/* PAGE NAVIGATION */
+// PAGE NAVIGATION
 
 function showBirthdayPage(page) {
-  birthdayHomepage.hidden = page !== "home";
-  birthdayLoginPage.hidden = page !== "login";
-  birthdayPrivatePage.hidden = page !== "private";
+  if (birthdayHomepage) {
+    birthdayHomepage.hidden = page !== "home";
+  }
+
+  if (birthdayLoginPage) {
+    birthdayLoginPage.hidden = page !== "login";
+  }
+
+  if (birthdayPrivatePage) {
+    birthdayPrivatePage.hidden = page !== "private";
+  }
 
   window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+    top:0,
+    behavior:"smooth"
   });
 }
 
 
-/* OPEN SECRET DOOR SCREEN */
+// OPEN SECRET DOOR SCREEN
 
 if (birthdayEnterButton) {
   birthdayEnterButton.addEventListener("click", () => {
-    if (homeSong) {
-      homeSong.pause();
-    }
+
+    // Music intentionally continues playing.
 
     if (birthdayLoginMessage) {
       birthdayLoginMessage.textContent = "";
@@ -1022,7 +1216,7 @@ if (birthdayEnterButton) {
 }
 
 
-/* RETURN TO HOMEPAGE */
+// RETURN TO HOMEPAGE
 
 if (birthdayBackButton) {
   birthdayBackButton.addEventListener("click", () => {
@@ -1031,7 +1225,7 @@ if (birthdayBackButton) {
 }
 
 
-/* AUTOMATIC UPPERCASE INPUT */
+// AUTOMATIC UPPERCASE INPUT
 
 if (birthdayPasswordInput) {
   birthdayPasswordInput.addEventListener("input", () => {
@@ -1046,19 +1240,19 @@ if (birthdayPasswordInput) {
 }
 
 
-/* SUPABASE REQUEST */
+// SUPABASE REQUEST
 
 async function birthdayGateRequest(data) {
   const response = await fetch(BIRTHDAY_FUNCTION_URL, {
-    method: "POST",
+    method:"POST",
 
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": BIRTHDAY_SUPABASE_KEY,
-      "Authorization": "Bearer " + BIRTHDAY_SUPABASE_KEY
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":BIRTHDAY_SUPABASE_KEY,
+      "Authorization":"Bearer " + BIRTHDAY_SUPABASE_KEY
     },
 
-    body: JSON.stringify(data)
+    body:JSON.stringify(data)
   });
 
   const result = await response.json();
@@ -1073,7 +1267,7 @@ async function birthdayGateRequest(data) {
 }
 
 
-/* DOOR UNLOCK ANIMATION */
+// DOOR UNLOCK ANIMATION
 
 function openBirthdayDoor() {
   const doorFrame =
@@ -1099,7 +1293,7 @@ function openBirthdayDoor() {
 }
 
 
-/* PASSWORD LOGIN */
+// PASSWORD LOGIN
 
 if (birthdayLoginForm) {
   birthdayLoginForm.addEventListener("submit", async event => {
@@ -1123,8 +1317,8 @@ if (birthdayLoginForm) {
 
     try {
       const result = await birthdayGateRequest({
-        action: "login",
-        password: password
+        action:"login",
+        password:password
       });
 
       if (!result.success || !result.token) {
@@ -1158,7 +1352,7 @@ if (birthdayLoginForm) {
 }
 
 
-/* VERIFY EXISTING SESSION */
+// VERIFY EXISTING SESSION
 
 async function checkBirthdaySession() {
   const token = sessionStorage.getItem(
@@ -1169,8 +1363,8 @@ async function checkBirthdaySession() {
 
   try {
     const result = await birthdayGateRequest({
-      action: "verify",
-      token: token
+      action:"verify",
+      token:token
     });
 
     if (result.authorized) {
@@ -1189,7 +1383,7 @@ async function checkBirthdaySession() {
 }
 
 
-/* LOCK THE PRIVATE WORLD */
+// LOCK THE PRIVATE WORLD
 
 if (birthdayLogoutButton) {
   birthdayLogoutButton.addEventListener("click", () => {
@@ -1199,7 +1393,7 @@ if (birthdayLogoutButton) {
 }
 
 
-/* EXPLORE BUTTON */
+// EXPLORE BUTTON
 
 if (birthdayExploreButton) {
   birthdayExploreButton.addEventListener("click", () => {
@@ -1211,15 +1405,15 @@ if (birthdayExploreButton) {
 }
 
 
-/* INITIAL SESSION CHECK */
+// INITIAL SESSION CHECK
 
 checkBirthdaySession();
 
 
 // =========================================
-// 12. READY
+// 13. READY
 // =========================================
 
 console.log(
-  "For Bani — Magical Birthday World + Supabase Ready ❤️✨"
+  "For Bani — Magical Birthday World + Supabase + Global Music Ready ❤️✨"
 );
