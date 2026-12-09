@@ -1608,16 +1608,221 @@ if (birthdayLogoutButton) {
 }
 
 
-// EXPLORE BUTTON
+// =========================================
+// 14. CAKE CUTTING CELEBRATION
+// =========================================
+
+const cakeExperience = document.getElementById("cakeExperience");
+const cakeStartButton = document.getElementById("cakeStartButton");
+const cakeReplayButton = document.getElementById("cakeReplayButton");
+const cakeBackButton = document.getElementById("cakeBackButton");
+const cakeStage = document.getElementById("cakeStage");
+const cakeSong = document.getElementById("cakeSong");
+const cakeVolume = document.getElementById("cakeVolume");
+const cakeStatus = document.getElementById("cakeStatus");
+const cakeIntro = document.getElementById("cakeIntro");
+const cakeCelebrationMessage =
+  document.getElementById("cakeCelebrationMessage");
+
+let cakeCutTimer = null;
+let cakeApplauseTimer = null;
+let cakeConfettiTimer = null;
+let applauseContext = null;
+let applauseNodes = [];
+let cakeRunId = 0;
+
+function stopCakeApplause() {
+  if (cakeApplauseTimer) {
+    clearTimeout(cakeApplauseTimer);
+    cakeApplauseTimer = null;
+  }
+  applauseNodes.forEach(node => {
+    try { node.stop?.(); } catch (_) {}
+    try { node.disconnect?.(); } catch (_) {}
+  });
+  applauseNodes = [];
+}
+
+function playGeneratedApplause() {
+  // A short layered clap-like sound is synthesized locally in the browser.
+  // It does not require an external audio file or a network request.
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    cakeStatus.textContent =
+      "The celebration is complete — enjoy the confetti! ♡";
+    return;
+  }
+
+  try {
+    applauseContext = applauseContext || new AudioContextClass();
+    if (applauseContext.state === "suspended") {
+      applauseContext.resume();
+    }
+
+    const ctx = applauseContext;
+    const master = ctx.createGain();
+    master.gain.value = Number(cakeVolume?.value || 0.8) * 0.48;
+    master.connect(ctx.destination);
+
+    const duration = 5;
+    const now = ctx.currentTime;
+    const sampleRate = ctx.sampleRate;
+    const buffer = ctx.createBuffer(1, sampleRate, sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) *
+        (0.65 + Math.random() * 0.35);
+    }
+
+    // Many short, filtered noise transients create a soft applause texture.
+    for (let i = 0; i < 105; i++) {
+      const start = now + Math.random() * 4.65;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 900 + Math.random() * 1900;
+      filter.Q.value = 0.7 + Math.random() * 1.3;
+      const gain = ctx.createGain();
+      const level = (0.025 + Math.random() * 0.065) *
+        (0.7 + 0.3 * Math.sin((start - now) / duration * Math.PI));
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(level, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.075);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+      source.start(start);
+      source.stop(start + 0.08);
+      applauseNodes.push(source, filter, gain);
+    }
+
+    master.gain.setValueAtTime(
+      Number(cakeVolume?.value || 0.8) * 0.48, now
+    );
+    master.gain.setValueAtTime(
+      Number(cakeVolume?.value || 0.8) * 0.48, now + 4.25
+    );
+    master.gain.linearRampToValueAtTime(0.0001, now + duration);
+    applauseNodes.push(master);
+    cakeApplauseTimer = setTimeout(() => {
+      stopCakeApplause();
+      cakeStatus.textContent = "A little moment, just for Bani. ♡";
+    }, 5300);
+  } catch (error) {
+    console.warn("Applause effect could not start:", error);
+  }
+}
+
+function launchCakeConfetti() {
+  const colors = ["#ffacd8", "#f8d98b", "#c9a4ff", "#ffffff", "#ff82b8"];
+  for (let i = 0; i < 75; i++) {
+    const piece = document.createElement("span");
+    piece.className = "cake-confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty("--fall-time", (2.2 + Math.random() * 2.2) + "s");
+    piece.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+    piece.style.animationDelay = (Math.random() * 0.8) + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5600);
+  }
+}
+
+function resetCakeExperience() {
+  cakeRunId++;
+  clearTimeout(cakeCutTimer);
+  clearTimeout(cakeConfettiTimer);
+  stopCakeApplause();
+  if (cakeSong) {
+    cakeSong.pause();
+    cakeSong.currentTime = 0;
+  }
+  cakeStage?.classList.remove("cutting", "celebrating");
+  cakeCelebrationMessage?.classList.remove("show");
+  if (cakeStartButton) cakeStartButton.hidden = false;
+  if (cakeReplayButton) cakeReplayButton.hidden = true;
+  if (cakeStatus) cakeStatus.textContent = "Tap once when you're ready.";
+  if (cakeIntro) cakeIntro.textContent = "Let's make this moment special, Bani.";
+}
+
+async function startCakeCelebration() {
+  if (!cakeSong || !cakeStage) return;
+  resetCakeExperience();
+  const run = cakeRunId;
+  if (homeSong && !homeSong.paused) {
+    homeSong.pause();
+    if (musicToggle) musicToggle.textContent = "▶";
+    vinylDisc?.classList.remove("playing");
+  }
+
+  cakeSong.volume = Number(cakeVolume?.value || 0.8);
+  cakeStartButton.hidden = true;
+  cakeStatus.textContent = "The music is beginning… ♡";
+  cakeIntro.textContent = "A little birthday moment, made just for you.";
+
+  try {
+    await cakeSong.play();
+  } catch (error) {
+    cakeStatus.textContent =
+      "Tap play again — your browser blocked the audio.";
+    cakeStartButton.hidden = false;
+    return;
+  }
+
+  cakeCutTimer = setTimeout(() => {
+    if (run !== cakeRunId) return;
+    cakeStage.classList.add("cutting");
+    cakeStatus.textContent = "The cake is being cut…";
+  }, 7600);
+
+  cakeSong.onended = () => {
+    if (run !== cakeRunId) return;
+    cakeStage.classList.add("celebrating");
+    cakeCelebrationMessage?.classList.add("show");
+    cakeStatus.textContent = "A little applause for the birthday girl! 👏";
+    launchCakeConfetti();
+    playGeneratedApplause();
+    cakeReplayButton.hidden = false;
+  };
+}
 
 if (birthdayExploreButton) {
   birthdayExploreButton.addEventListener("click", () => {
-    if (birthdayPrivateNote) {
-      birthdayPrivateNote.textContent =
-        "Your birthday surprises are waiting to be added. ♡";
-    }
+    const privateContent =
+      birthdayPrivatePage?.querySelector(".private-content");
+    if (privateContent) privateContent.hidden = true;
+    if (cakeExperience) cakeExperience.hidden = false;
+    resetCakeExperience();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+
+if (cakeStartButton) {
+  cakeStartButton.addEventListener("click", startCakeCelebration);
+}
+if (cakeReplayButton) {
+  cakeReplayButton.addEventListener("click", startCakeCelebration);
+}
+if (cakeVolume && cakeSong) {
+  cakeVolume.addEventListener("input", () => {
+    cakeSong.volume = Number(cakeVolume.value);
+  });
+}
+if (cakeBackButton) {
+  cakeBackButton.addEventListener("click", () => {
+    resetCakeExperience();
+    if (cakeExperience) cakeExperience.hidden = true;
+    const privateContent =
+      birthdayPrivatePage?.querySelector(".private-content");
+    if (privateContent) privateContent.hidden = false;
+  });
+}
+
+// Keep the cake experience hidden until the Explore button is pressed.
+if (cakeExperience) cakeExperience.hidden = true;
+
 
 
 // INITIAL SESSION CHECK
