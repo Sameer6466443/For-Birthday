@@ -232,12 +232,8 @@ h1 span {
 }
 
 @keyframes hintFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
 }
 
 /* =====================================
@@ -292,9 +288,7 @@ h1 span {
 }
 
 @keyframes vinylSpin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .music-info {
@@ -393,7 +387,7 @@ footer {
 }
 
 /* =====================================
-   11. REMOVE BLUE MOBILE TAP SQUARE
+   11. MOBILE TAP EFFECT FIX
 ===================================== */
 
 button,
@@ -471,7 +465,7 @@ button:focus-visible {
 }
 
 /* =====================================
-   13. REDUCE MOTION ACCESSIBILITY
+   13. ACCESSIBILITY
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -486,14 +480,498 @@ button:focus-visible {
 }
 
 /* =====================================
-   14. SECRET DOOR LOGIN EXPERIENCE
+   14. PAGE VISIBILITY
 ===================================== */
 
 [hidden] {
   display: none !important;
 }
 
-.secret-page,
+/* =====================================
+   15. STARDUST LOGIN BACKGROUND
+===================================== */
+
+.secret-page {
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #65366e 0%, transparent 55%),
+    linear-gradient(145deg, #10091f, #251037 55%, #10091f);
+  animation: secretAppear 1s ease both;
+}
+
+.login-aurora {
+  position: absolute;
+  z-index: -2;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: .4;
+}
+
+.aurora-one {
+  top: -140px;
+  left: -130px;
+  background: #d94dbd;
+  animation: auroraMove 10s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+  bottom: -170px;
+  right: -130px;
+  background: #8054e8;
+  animation: auroraMove 12s ease-in-out infinite alternate-reverse;
+}
+
+.login-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.login-particle {
+  position: absolute;
+  color: #ffd5ef;
+  opacity: 0;
+  font-size: 15px;
+  text-shadow: 0 0 12px #ff9ed3;
+  animation: particleTwinkle var(--duration, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* =====================================
+   16. GLASS LOGIN CARD
+===================================== */
+
+.stardust-card {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px 28px 25px;
+  border: 1px solid #ffffff30;
+  border-radius: 32px;
+  background:
+    linear-gradient(145deg, #ffffff13, #ffffff04 55%, #e99cda0b);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 25px 80px #05000c80,
+    0 0 45px #d66bc522,
+    inset 0 1px 0 #ffffff30;
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.stardust-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    #ffc6e9,
+    #a66bda55,
+    #ffffff18,
+    #e98acb
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.login-top-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  color: #ffd6ef;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.login-top-decoration span:nth-child(2) {
+  font-size: 23px;
+  animation: heartBeat 2.5s ease-in-out infinite;
+}
+
+/* =====================================
+   17. FLOATING HEART AND ORBITS
+===================================== */
+
+.floating-heart-scene {
+  position: relative;
+  width: 190px;
+  height: 165px;
+  margin: 5px auto 10px;
+  display: grid;
+  place-items: center;
+  perspective: 600px;
+}
+
+.glowing-login-heart {
+  position: relative;
+  z-index: 3;
+  color: #ffacd8;
+  font-size: 88px;
+  line-height: 1;
+  text-shadow:
+    0 0 10px #fff0fa,
+    0 0 22px #ff9ed3,
+    0 0 48px #ed65c7,
+    0 0 85px #a64dff;
+  animation: loginHeartFloat 3s ease-in-out infinite;
+}
+
+.heart-orbit {
+  position: absolute;
+  width: 145px;
+  height: 65px;
+  border: 1px solid #ffc5e955;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff9ed322;
+}
+
+.orbit-one {
+  transform: rotate(-25deg);
+  animation: orbitRotate 8s linear infinite;
+}
+
+.orbit-two {
+  width: 165px;
+  height: 85px;
+  border-color: #c69bff55;
+  transform: rotate(35deg);
+  animation: orbitRotateReverse 11s linear infinite;
+}
+
+.orbit-star {
+  position: absolute;
+  z-index: 4;
+  color: #fff0bc;
+  text-shadow: 0 0 12px #ffe6a6;
+}
+
+.star-one {
+  top: 20px;
+  right: 23px;
+  animation: starBlink 2s ease-in-out infinite;
+}
+
+.star-two {
+  bottom: 18px;
+  left: 25px;
+  color: #ffb8e0;
+  animation: starBlink 2.5s ease-in-out infinite .5s;
+}
+
+.star-three {
+  top: 20px;
+  left: 30px;
+  font-size: 11px;
+  animation: starBlink 3s ease-in-out infinite 1s;
+}
+
+/* =====================================
+   18. LOGIN TEXT
+===================================== */
+
+.login-eyebrow {
+  margin: 10px 0 14px;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.stardust-title {
+  color: #fff4fc;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(39px, 8vw, 55px);
+  line-height: 1.08;
+  font-weight: 500;
+  text-shadow: 0 0 25px #ffb8e033;
+}
+
+.stardust-title span {
+  display: block;
+  color: #ffacd8;
+  font-style: italic;
+  text-shadow: 0 0 25px #ff9ed355;
+}
+
+.stardust-description {
+  max-width: 320px;
+  margin: 17px auto 27px;
+  color: #e0c9ed;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   19. PASSWORD FORM
+===================================== */
+
+.stardust-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-label {
+  color: #ffc5e8;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.password-label span {
+  color: #ffe5a9;
+  margin: 0 5px;
+}
+
+.password-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 59px;
+  padding: 0 15px;
+  border: 1px solid #e9a6df66;
+  border-radius: 50px;
+  background: linear-gradient(110deg, #160d27dd, #32173ddd);
+  box-shadow:
+    0 0 18px #c36bce20,
+    inset 0 0 15px #ffffff08;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+.password-shell:focus-within {
+  border-color: #ffb8e5;
+  box-shadow:
+    0 0 10px #ffacd855,
+    0 0 30px #d56bc755,
+    inset 0 0 18px #ffacd811;
+  transform: scale(1.015);
+}
+
+.password-heart {
+  flex-shrink: 0;
+  margin-right: 10px;
+  color: #ffacd8;
+  font-size: 23px;
+  text-shadow: 0 0 12px #ff9ed3;
+}
+
+#secretPassword {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff2fc;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: left;
+  caret-color: #ffacd8;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+
+#secretPassword::placeholder {
+  color: #bda5cb;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: .3px;
+}
+
+#secretPassword:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+.password-eye {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffacd844;
+  border-radius: 50%;
+  background: #ffffff0c;
+  color: #ffacd8;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.password-eye:active {
+  transform: scale(.88);
+  background: #ffacd822;
+}
+
+.password-hint {
+  color: #c7acd8;
+  font-size: 9px;
+  letter-spacing: .3px;
+}
+
+/* =====================================
+   20. MAGICAL UNLOCK BUTTON
+===================================== */
+
+.stardust-unlock-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 57px;
+  margin-top: 9px;
+  padding: 15px 18px;
+  overflow: hidden;
+  border: 1px solid #ffc2e6;
+  border-radius: 50px;
+  background: linear-gradient(
+    110deg,
+    #a846a0,
+    #b75eae,
+    #7950b6,
+    #a846a0
+  );
+  background-size: 200% 100%;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .7px;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px #e879c966,
+    inset 0 1px 0 #ffffff45;
+  transition: transform .3s ease, box-shadow .3s ease;
+  animation: buttonShimmer 5s ease infinite;
+}
+
+.stardust-unlock-button::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -45%;
+  width: 35%;
+  height: 300%;
+  background: #ffffff35;
+  transform: rotate(25deg);
+  transition: left .7s ease;
+}
+
+.stardust-unlock-button:hover::before {
+  left: 120%;
+}
+
+.stardust-unlock-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 25px #ff9ed3aa,
+    0 0 50px #b65bc866;
+}
+
+.stardust-unlock-button:active {
+  transform: scale(.97);
+}
+
+.unlock-sparkle,
+.unlock-heart {
+  position: relative;
+  z-index: 1;
+  color: #fff0c4;
+  font-size: 18px;
+}
+
+.stardust-unlock-button span:nth-child(2) {
+  position: relative;
+  z-index: 1;
+}
+
+.stardust-unlock-button:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+/* =====================================
+   21. LOGIN MESSAGES AND FOOTER
+===================================== */
+
+.login-message {
+  min-height: 20px;
+  color: #ffd1e9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.login-bottom-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: #d5b5e3;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.login-bottom-decoration span:first-child,
+.login-bottom-decoration span:last-child {
+  color: #ffacd8;
+  font-size: 14px;
+}
+
+.back-button {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  color: #d9b9e9;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .3s ease, transform .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button:hover {
+  color: #ffacd8;
+  transform: translateX(-3px);
+}
+
+/* =====================================
+   22. PRIVATE BIRTHDAY WORLD
+===================================== */
+
 .private-page {
   position: relative;
   z-index: 5;
@@ -510,178 +988,6 @@ button:focus-visible {
     linear-gradient(145deg, #10091f, #251037 55%, #10091f);
   animation: secretAppear 1s ease both;
 }
-
-.secret-card {
-  width: 100%;
-  max-width: 430px;
-  padding: 35px 25px;
-  border: 1px solid #ffffff20;
-  border-radius: 28px;
-  background: #ffffff0b;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 0 50px #c56be522, inset 0 0 30px #ffffff05;
-}
-
-.secret-symbol {
-  color: #ffc1e5;
-  font-size: 38px;
-  margin-bottom: 15px;
-  animation: secretFloat 3s ease-in-out infinite;
-}
-
-.secret-card h1 {
-  margin: 15px 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(40px, 8vw, 55px);
-  font-weight: 400;
-  color: #fff0fa;
-}
-
-.secret-description {
-  max-width: 310px;
-  margin: 0 auto 20px;
-  color: #d5c0e3;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* MAGICAL DOOR */
-
-.secret-door {
-  width: 155px;
-  height: 190px;
-  margin: 25px auto 30px;
-  display: grid;
-  place-items: center;
-  perspective: 800px;
-}
-
-.door-frame {
-  position: relative;
-  width: 125px;
-  height: 180px;
-  border: 3px solid #e8a8e0;
-  border-radius: 65px 65px 8px 8px;
-  background: radial-gradient(circle at 50% 40%, #75428b, #29163e 75%);
-  box-shadow:
-    0 0 15px #ff9ed3,
-    0 0 45px #c56be577,
-    inset 0 0 25px #ffb4e522;
-  transform-origin: left center;
-  animation: doorGlow 3s ease-in-out infinite;
-}
-
-.door-star {
-  position: absolute;
-  top: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #fff0b8;
-  font-size: 24px;
-  text-shadow: 0 0 15px #ffe6a6;
-}
-
-.door-heart {
-  position: absolute;
-  top: 78px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #ffacd8;
-  font-size: 40px;
-  text-shadow: 0 0 20px #ff8acb;
-}
-
-.door-knob {
-  position: absolute;
-  right: 15px;
-  top: 105px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ffdf9d;
-  box-shadow: 0 0 10px #ffe6a6;
-}
-
-/* LOGIN FORM */
-
-#loginForm {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-#loginForm label {
-  color: #ffc1e5;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-#secretPassword {
-  width: 100%;
-  padding: 16px 18px;
-  border: 1px solid #d99bdf66;
-  border-radius: 14px;
-  outline: none;
-  background: #10091fbb;
-  color: #fff0fa;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  text-align: center;
-  letter-spacing: 2px;
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color .3s, box-shadow .3s;
-}
-
-#secretPassword::placeholder {
-  color: #bca2d0;
-  letter-spacing: 0;
-  font-size: 12px;
-}
-
-#secretPassword:focus {
-  border-color: #ffacd8;
-  box-shadow: 0 0 20px #e879c955;
-}
-
-#unlockButton {
-  width: 100%;
-  margin-top: 5px;
-}
-
-#unlockButton:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-.login-message {
-  min-height: 20px;
-  color: #ffc1e5;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.back-button {
-  margin-top: 20px;
-  padding: 10px 15px;
-  border: none;
-  background: transparent;
-  color: #d9b9e9;
-  font-family: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.back-button:hover {
-  color: #ffacd8;
-}
-
-/* =====================================
-   15. PRIVATE BIRTHDAY WORLD
-===================================== */
 
 .private-content {
   width: 100%;
@@ -747,7 +1053,7 @@ button:focus-visible {
 }
 
 /* =====================================
-   16. SECRET DOOR ANIMATIONS
+   23. LOGIN ANIMATIONS
 ===================================== */
 
 @keyframes secretAppear {
@@ -761,54 +1067,168 @@ button:focus-visible {
   }
 }
 
-@keyframes secretFloat {
+@keyframes auroraMove {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(90px, 70px) scale(1.3);
+  }
+}
+
+@keyframes particleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(10px) scale(.7) rotate(0);
+  }
+  50% {
+    opacity: .85;
+    transform: translateY(-15px) scale(1.2) rotate(25deg);
+  }
+}
+
+@keyframes cardFloat {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-5px);
   }
 }
 
-@keyframes doorGlow {
+@keyframes loginHeartFloat {
   0%, 100% {
-    box-shadow:
-      0 0 15px #ff9ed3,
-      0 0 35px #c56be555,
-      inset 0 0 25px #ffb4e522;
+    transform: translateY(0) rotate(-7deg) scale(1);
   }
   50% {
-    box-shadow:
-      0 0 25px #ff9ed3,
-      0 0 65px #c56be599,
-      inset 0 0 35px #ffb4e544;
+    transform: translateY(-13px) rotate(7deg) scale(1.08);
   }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(-25deg); }
+  to { transform: rotate(335deg); }
+}
+
+@keyframes orbitRotateReverse {
+  from { transform: rotate(35deg); }
+  to { transform: rotate(-325deg); }
+}
+
+@keyframes starBlink {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+@keyframes buttonShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 /* =====================================
-   17. MOBILE SECRET DOOR
+   24. MOBILE LOGIN DESIGN
 ===================================== */
 
 @media (max-width: 600px) {
-  .secret-page,
-  .private-page {
-    padding: 20px 15px;
+  .secret-page {
+    padding: 22px 15px;
   }
 
-  .secret-card {
-    padding: 30px 20px;
+  .stardust-card {
+    max-width: 420px;
+    padding: 24px 20px 22px;
+    border-radius: 27px;
   }
 
-  .secret-door {
-    transform: scale(.92);
-    margin: 15px auto 20px;
+  .floating-heart-scene {
+    width: 175px;
+    height: 145px;
+  }
+
+  .glowing-login-heart {
+    font-size: 78px;
+  }
+
+  .heart-orbit {
+    width: 135px;
+    height: 60px;
+  }
+
+  .orbit-two {
+    width: 150px;
+    height: 75px;
+  }
+
+  .stardust-description {
+    max-width: 290px;
+    font-size: 11px;
+  }
+
+  .password-shell {
+    height: 57px;
+  }
+
+  #secretPassword {
+    font-size: 16px;
+  }
+
+  .password-hint {
+    font-size: 8px;
+  }
+
+  .stardust-unlock-button {
+    min-height: 55px;
+    font-size: 11px;
   }
 
   .private-content {
     padding: 30px 18px;
   }
+}
 
-  #secretPassword {
-    font-size: 16px;
+/* =====================================
+   25. SMALL SCREEN AND MOTION SAFETY
+===================================== */
+
+@media (max-width: 360px) {
+  .stardust-card {
+    padding: 22px 15px;
+  }
+
+  .stardust-title {
+    font-size: 38px;
+  }
+
+  .login-bottom-decoration {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .password-shell {
+    padding: 0 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stardust-card,
+  .glowing-login-heart,
+  .heart-orbit,
+  .login-particle,
+  .login-aurora,
+  .stardust-unlock-button {
+    animation: none !important;
   }
 }
