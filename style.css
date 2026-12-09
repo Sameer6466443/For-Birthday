@@ -1230,5 +1230,26 @@ button:focus-visible {
   .login-aurora,
   .stardust-unlock-button {
     animation: none !important;
+     
+/* =====================================
+   MOBILE PASSWORD INPUT ZOOM FIX
+===================================== */
+
+@media (max-width: 600px) {
+
+  #secretPassword {
+    font-size: 16px !important;
   }
+
+  #secretPassword::placeholder {
+    font-size: 12px;
+  }
+
+  .password-shell:focus-within {
+    transform: none;
+  }
+
 }
+     
+  
+
