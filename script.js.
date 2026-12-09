@@ -1,0 +1,36 @@
+
+const symbols = ["❤️", "💕", "💗", "✨", "💜"];
+
+function createFloatingEffect() {
+  const item = document.createElement("span");
+
+  item.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  item.style.position = "fixed";
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.bottom = "-30px";
+  item.style.fontSize = (15 + Math.random() * 20) + "px";
+  item.style.pointerEvents = "none";
+  item.style.zIndex = "10";
+  item.style.animation = "floatUp 7s linear forwards";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 7000);
+}
+
+const animationStyle = document.createElement("style");
+
+animationStyle.textContent = `
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+`;
+
+document.head.appendChild(animationStyle);
+
+setInterval(createFloatingEffect, 650);
