@@ -1,46 +1,34 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#180c2d">
-
   <title>A Magical Birthday Surprise ❤️</title>
-
-  <meta name="description"
-    content="A magical birthday world filled with love, music and beautiful surprises.">
+  <meta name="description" content="A magical birthday world filled with love, music and beautiful surprises.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link rel="preload" href="assets/home-song.mp3"
-    as="audio" type="audio/mpeg">
-
+  <link rel="preload" href="assets/home-song.mp3" as="audio" type="audio/mpeg">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- BACKGROUND EFFECTS -->
   <div class="ambient-glow"></div>
   <div class="stars"></div>
   <div class="petals"></div>
 
   <!-- PUBLIC HOMEPAGE -->
   <main class="homepage" id="homepage">
-
     <nav class="navbar">
       <div class="logo">♡ For Bani</div>
       <div class="nav-label">A LITTLE WORLD OF MAGIC</div>
     </nav>
 
     <section class="hero">
-
-      <p class="eyebrow">
-        ✦ A SPECIAL DAY • A SPECIAL PERSON ✦
-      </p>
+      <p class="eyebrow">✦ A SPECIAL DAY • A SPECIAL PERSON ✦</p>
 
       <div class="heart-scene">
         <div class="heart-glow"></div>
@@ -49,10 +37,7 @@
 
       <p class="welcome">A little magic awaits...</p>
 
-      <h1>
-        Happy Birthday,
-        <span>Bani</span>
-      </h1>
+      <h1>Happy Birthday, <span>Bani</span></h1>
 
       <p class="description">
         Somewhere between dreams and starlight,
@@ -60,164 +45,152 @@
         A world filled with music, memories and magic.
       </p>
 
-      <button class="surprise-button"
-        id="enterButton" type="button">
-        Enter Your Magical World
-        <span>♡</span>
+      <button class="surprise-button" id="enterButton" type="button">
+        Enter Your Magical World <span>♡</span>
       </button>
 
       <p class="scroll-hint">SCROLL TO DISCOVER ↓</p>
-
     </section>
 
-    <!-- HOMEPAGE MUSIC PLAYER -->
+    <!-- MUSIC PLAYER -->
     <section class="music-section">
-
       <div class="vinyl-disc" id="vinylDisc">
         <div class="vinyl-center">♡</div>
       </div>
 
       <div class="music-info">
-
         <h3>A Melody For You ♡</h3>
-
-        <p>
-          A little melody, carrying all my love to you. ♡
-        </p>
+        <p>A little melody, carrying all my love to you. ♡</p>
 
         <div class="music-progress">
-
           <span id="currentTime">0:00</span>
-
-          <input type="range"
-            id="musicProgress"
-            min="0" max="100"
-            value="0" step="0.1"
+          <input type="range" id="musicProgress"
+            min="0" max="100" value="0" step="0.1"
             aria-label="Song progress">
-
           <span id="duration">0:00</span>
-
         </div>
       </div>
 
-      <button id="musicToggle"
-        class="music-toggle"
-        type="button"
-        aria-label="Play music">
-        ▶
-      </button>
+      <button id="musicToggle" class="music-toggle"
+        type="button" aria-label="Play music">▶</button>
 
-      <audio id="homeSong"
-        loop preload="auto" playsinline>
-
-        <source src="assets/home-song.mp3"
-          type="audio/mpeg">
-
+      <audio id="homeSong" loop preload="auto" playsinline>
+        <source src="assets/home-song.mp3" type="audio/mpeg">
         Your browser does not support audio playback.
-
       </audio>
-
     </section>
 
     <section class="welcome-section">
-
       <p class="eyebrow">✧ MADE WITH LOVE ✧</p>
-
-      <h2>
-        Every little moment deserves a little magic.
-      </h2>
-
-      <p>
-        Take a deep breath, enjoy the music,
-        and let the magic begin.
-      </p>
-
+      <h2>Every little moment deserves a little magic.</h2>
+      <p>Take a deep breath, enjoy the music, and let the magic begin.</p>
     </section>
 
     <footer>
       Made with ♡ and a little bit of magic.
       <p>Created by Sameer</p>
     </footer>
-
   </main>
 
+  <!-- NEW DREAMY STARDUST LOGIN -->
+  <main id="loginPage" class="secret-page stardust-page" hidden>
 
-  <!-- SECRET DOOR LOGIN -->
-  <main id="loginPage" class="secret-page" hidden>
+    <div class="login-aurora aurora-one"></div>
+    <div class="login-aurora aurora-two"></div>
+    <div class="login-particles" id="loginParticles"></div>
 
-    <div class="secret-card">
+    <div class="stardust-card">
 
-      <div class="secret-symbol">✧</div>
-
-      <p class="eyebrow">A LITTLE SECRET AWAITS</p>
-
-      <h1>
-        The Secret Door
-      </h1>
-
-      <p class="secret-description">
-        Some worlds can only be entered
-        with a special little secret.
-      </p>
-
-      <div class="secret-door" id="secretDoor">
-        <div class="door-frame">
-          <div class="door-star">✦</div>
-          <div class="door-heart">♡</div>
-          <div class="door-knob"></div>
-        </div>
+      <div class="login-top-decoration">
+        <span>✧</span>
+        <span>♡</span>
+        <span>✦</span>
       </div>
 
-      <form id="loginForm" autocomplete="off">
+      <div class="floating-heart-scene">
+        <div class="heart-orbit orbit-one"></div>
+        <div class="heart-orbit orbit-two"></div>
+        <div class="orbit-star star-one">✦</div>
+        <div class="orbit-star star-two">✧</div>
+        <div class="orbit-star star-three">✦</div>
+        <div class="glowing-login-heart">♥</div>
+      </div>
 
-        <label for="secretPassword">
-          YOUR SECRET STAR CODE
+      <p class="eyebrow login-eyebrow">✧ A LITTLE SECRET AWAITS ✧</p>
+
+      <h1 class="stardust-title">
+        A world just <span>for you</span>
+      </h1>
+
+      <p class="stardust-description">
+        There's a little magic waiting behind this screen.
+        Do you know the secret to enter? ♡
+      </p>
+
+      <form id="loginForm" class="stardust-form" autocomplete="off">
+
+        <label for="secretPassword" class="password-label">
+          <span>✦</span> YOUR LITTLE SECRET <span>✦</span>
         </label>
 
-        <input
-          id="secretPassword"
-          type="password"
-          placeholder="Enter your secret password"
-          autocapitalize="characters"
-          autocomplete="off"
-          spellcheck="false"
-          required
-        >
+        <div class="password-shell">
+          <span class="password-heart">♡</span>
+
+          <input
+            id="secretPassword"
+            type="password"
+            placeholder="Whisper the secret code..."
+            autocapitalize="characters"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+
+          <button
+            type="button"
+            class="password-eye"
+            id="togglePassword"
+            aria-label="Show password"
+            aria-pressed="false">
+            ♡
+          </button>
+        </div>
+
+        <p class="password-hint">A tiny secret opens a beautiful world ✨</p>
 
         <button
           type="submit"
-          class="surprise-button"
+          class="stardust-unlock-button"
           id="unlockButton">
-          Unlock My Little World ♡
+          <span class="unlock-sparkle">✧</span>
+          <span id="unlockButtonText">Unlock My Little World</span>
+          <span class="unlock-heart">♡</span>
         </button>
 
         <p id="loginMessage"
           class="login-message"
           role="status"
-          aria-live="polite">
-        </p>
+          aria-live="polite"></p>
 
       </form>
 
-      <button
-        type="button"
-        class="back-button"
-        id="backHomeButton">
+      <div class="login-bottom-decoration">
+        <span>♡</span>
+        <span>Made of stardust and wishes</span>
+        <span>♡</span>
+      </div>
+
+      <button type="button" class="back-button" id="backHomeButton">
         ← Back to homepage
       </button>
 
     </div>
-
   </main>
-
 
   <!-- PRIVATE BIRTHDAY WELCOME -->
   <main id="privatePage" class="private-page" hidden>
-
     <div class="private-content">
-
       <div class="private-star">✧</div>
-
       <p class="eyebrow">THE DOOR IS OPEN</p>
 
       <h1>
@@ -226,16 +199,12 @@
       </h1>
 
       <p class="private-description">
-        A little world filled with music,
-        memories and magic.
+        A little world filled with music, memories and magic.
       </p>
 
       <div class="private-heart">♥</div>
 
-      <button
-        type="button"
-        class="surprise-button"
-        id="exploreButton">
+      <button type="button" class="surprise-button" id="exploreButton">
         Explore the birthday surprises ♡
       </button>
 
@@ -243,20 +212,61 @@
         Made with a little magic and lots of love.
       </p>
 
-      <button
-        type="button"
-        class="back-button"
-        id="logoutButton">
+      <button type="button" class="back-button" id="logoutButton">
         Lock my little world
       </button>
-
     </div>
-
   </main>
 
-
-  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+
+  <!-- LOGIN SCREEN INTERACTIONS -->
+  <script>
+  (() => {
+    const password = document.getElementById("secretPassword");
+    const toggle = document.getElementById("togglePassword");
+    const particles = document.getElementById("loginParticles");
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("unlockButton");
+
+    if (toggle && password) {
+      toggle.addEventListener("click", () => {
+        const showing = password.type === "password";
+        password.type = showing ? "text" : "password";
+        toggle.textContent = showing ? "♥" : "♡";
+        toggle.setAttribute("aria-label",
+          showing ? "Hide password" : "Show password");
+        toggle.setAttribute("aria-pressed", String(showing));
+        password.focus();
+      });
+    }
+
+    if (particles) {
+      for (let i = 0; i < 32; i++) {
+        const star = document.createElement("span");
+        star.className = "login-particle";
+        star.textContent = ["✦", "✧", "·", "♡"][i % 4];
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.setProperty("--delay", Math.random() * 5 + "s");
+        star.style.setProperty("--duration", (3 + Math.random() * 5) + "s");
+        particles.appendChild(star);
+      }
+    }
+
+    if (password) {
+      password.addEventListener("input", () => {
+        password.value = password.value.toUpperCase();
+      });
+    }
+
+    if (form && button) {
+      form.addEventListener("submit", () => {
+        button.classList.add("unlocking");
+      });
+    }
+  })();
+  </script>
 
 </body>
 </html>
