@@ -1,10 +1,8 @@
 
-// ======================================
-// ✨ FOR BANI — MAGICAL HOMEPAGE
-// ======================================
+/* =========================================
+   FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
+   ========================================= */
 
-
-// ELEMENTS
 const starsContainer = document.querySelector(".stars");
 const petalsContainer = document.querySelector(".petals");
 
@@ -16,25 +14,56 @@ const musicProgress = document.getElementById("musicProgress");
 const currentTimeDisplay = document.getElementById("currentTime");
 const durationDisplay = document.getElementById("duration");
 
+// Actual uploaded song duration: approximately 3:01
+const FALLBACK_DURATION = 180.9;
 
-// ======================================
-// ✨ 1. TWINKLING STARS
-// ======================================
+
+// =========================================
+// 1. TIME FORMAT
+// =========================================
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) {
+    return "0:00";
+  }
+
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+
+  return `${minutes}:${String(remaining).padStart(2, "0")}`;
+}
+
+function getSongDuration() {
+  if (
+    homeSong &&
+    Number.isFinite(homeSong.duration) &&
+    homeSong.duration > 0
+  ) {
+    return homeSong.duration;
+  }
+
+  return FALLBACK_DURATION;
+}
+
+
+// =========================================
+// 2. TWINKLING STARS
+// =========================================
 
 if (starsContainer) {
   for (let i = 0; i < 100; i++) {
     const star = document.createElement("span");
 
     star.style.cssText = `
-      position: absolute;
-      width: ${Math.random() * 3 + 1}px;
-      height: ${Math.random() * 3 + 1}px;
-      left: ${Math.random() * 100}%;
-      top: ${Math.random() * 100}%;
-      background: white;
-      border-radius: 50%;
-      opacity: ${Math.random()};
-      animation: twinkle ${2 + Math.random() * 4}s infinite ease-in-out;
+      position:absolute;
+      width:${Math.random() * 3 + 1}px;
+      height:${Math.random() * 3 + 1}px;
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      background:white;
+      border-radius:50%;
+      opacity:${Math.random()};
+      animation:twinkle ${2 + Math.random() * 4}s infinite ease-in-out;
     `;
 
     starsContainer.appendChild(star);
@@ -42,9 +71,9 @@ if (starsContainer) {
 }
 
 
-// ======================================
-// 🌠 2. SHOOTING STARS
-// ======================================
+// =========================================
+// 3. SHOOTING STARS
+// =========================================
 
 function createShootingStar() {
   if (!starsContainer) return;
@@ -54,15 +83,15 @@ function createShootingStar() {
   star.className = "shooting-star";
 
   star.style.cssText = `
-    position: absolute;
-    width: 120px;
-    height: 2px;
-    top: ${Math.random() * 60}%;
-    left: ${Math.random() * 100}%;
-    background: linear-gradient(90deg, transparent, #fff, #ffb6e6);
-    box-shadow: 0 0 12px #ffb6e6;
-    transform: rotate(-35deg);
-    animation: shoot 1.5s linear forwards;
+    position:absolute;
+    width:120px;
+    height:2px;
+    top:${Math.random() * 60}%;
+    left:${Math.random() * 100}%;
+    background:linear-gradient(90deg,transparent,#fff,#ffb6e6);
+    box-shadow:0 0 12px #ffb6e6;
+    transform:rotate(-35deg);
+    animation:shoot 1.5s linear forwards;
   `;
 
   starsContainer.appendChild(star);
@@ -73,70 +102,261 @@ function createShootingStar() {
 setInterval(createShootingStar, 2200);
 
 
-// ======================================
-// 🌸 3. FLOATING FLOWER PETALS
-// ======================================
+// =========================================
+// 4. REAL CSS FLOWERS AND ROSE PETALS
+// NO EMOJIS
+// =========================================
 
-function createPetal() {
+const flowerStyles = document.createElement("style");
+
+flowerStyles.textContent = `
+
+  .falling-flower {
+    position:absolute;
+    top:-70px;
+    width:30px;
+    height:30px;
+    pointer-events:none;
+    animation:flowerFall linear forwards;
+    filter:drop-shadow(0 0 5px #ff91cf66);
+  }
+
+  .falling-flower .flower-petal {
+    position:absolute;
+    width:13px;
+    height:18px;
+    left:8px;
+    top:1px;
+    border-radius:80% 20% 75% 25%;
+    transform-origin:50% 14px;
+    background:linear-gradient(145deg,#ffd0eb,#f27ab9 65%,#b83b83);
+    box-shadow:inset -2px -2px 4px #a8327044;
+  }
+
+  .falling-flower .flower-petal:nth-child(1) {
+    transform:rotate(0deg) translateY(-4px);
+  }
+
+  .falling-flower .flower-petal:nth-child(2) {
+    transform:rotate(72deg) translateY(-4px);
+  }
+
+  .falling-flower .flower-petal:nth-child(3) {
+    transform:rotate(144deg) translateY(-4px);
+  }
+
+  .falling-flower .flower-petal:nth-child(4) {
+    transform:rotate(216deg) translateY(-4px);
+  }
+
+  .falling-flower .flower-petal:nth-child(5) {
+    transform:rotate(288deg) translateY(-4px);
+  }
+
+  .falling-flower .flower-center {
+    position:absolute;
+    width:8px;
+    height:8px;
+    left:11px;
+    top:11px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff4b0,#e8a94c);
+    box-shadow:0 0 7px #ffdd83;
+  }
+
+  .falling-rose {
+    position:absolute;
+    top:-35px;
+    width:17px;
+    height:24px;
+    border-radius:85% 10% 85% 15%;
+    background:linear-gradient(
+      140deg,
+      #ffd0e2 0%,
+      #ed5c98 42%,
+      #a91d57 100%
+    );
+    box-shadow:
+      inset -3px -3px 5px #72133e55,
+      0 0 8px #ff79b855;
+    pointer-events:none;
+    animation:roseFall linear forwards;
+  }
+
+  @keyframes flowerFall {
+    0% {
+      transform:translate3d(0,-5vh,0) rotate(0deg);
+      opacity:0;
+    }
+    12% { opacity:.95; }
+    50% {
+      transform:translate3d(45px,50vh,0) rotate(180deg);
+    }
+    100% {
+      transform:translate3d(-35px,110vh,0) rotate(450deg);
+      opacity:0;
+    }
+  }
+
+  @keyframes roseFall {
+    0% {
+      transform:translate3d(0,-5vh,0) rotate(0deg);
+      opacity:0;
+    }
+    15% { opacity:.95; }
+    100% {
+      transform:translate3d(65px,110vh,0) rotate(650deg);
+      opacity:0;
+    }
+  }
+
+  @keyframes twinkle {
+    0%,100% {
+      opacity:.2;
+      transform:scale(.7);
+    }
+    50% {
+      opacity:1;
+      transform:scale(1.5);
+    }
+  }
+
+  @keyframes shoot {
+    from {
+      transform:translate(0,0) rotate(-35deg);
+      opacity:1;
+    }
+    to {
+      transform:translate(-300px,250px) rotate(-35deg);
+      opacity:0;
+    }
+  }
+
+`;
+
+document.head.appendChild(flowerStyles);
+
+
+// CREATE A FIVE-PETAL FLOWER
+
+function createFlower() {
   if (!petalsContainer) return;
 
-  const petal = document.createElement("span");
+  const flower = document.createElement("div");
 
-  petal.textContent = Math.random() > 0.5 ? "🌸" : "🌷";
+  flower.className = "falling-flower";
 
-  petal.style.cssText = `
-    position: absolute;
-    left: ${Math.random() * 100}%;
-    top: -40px;
-    font-size: ${14 + Math.random() * 18}px;
-    opacity: ${0.4 + Math.random() * 0.5};
-    animation: petalFall ${7 + Math.random() * 6}s linear forwards;
-  `;
+  for (let i = 0; i < 5; i++) {
+    const petal = document.createElement("span");
+    petal.className = "flower-petal";
+    flower.appendChild(petal);
+  }
 
-  petalsContainer.appendChild(petal);
+  const center = document.createElement("span");
+  center.className = "flower-center";
+  flower.appendChild(center);
 
-  setTimeout(() => petal.remove(), 14000);
+  const size = 20 + Math.random() * 15;
+
+  flower.style.left = Math.random() * 100 + "%";
+  flower.style.width = size + "px";
+  flower.style.height = size + "px";
+  flower.style.animationDuration = (9 + Math.random() * 7) + "s";
+
+  petalsContainer.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 17000);
 }
 
-setInterval(createPetal, 900);
+
+// CREATE A FALLING ROSE PETAL
+
+function createRosePetal() {
+  if (!petalsContainer) return;
+
+  const rose = document.createElement("span");
+
+  rose.className = "falling-rose";
+
+  rose.style.left = Math.random() * 100 + "%";
+  rose.style.animationDuration = (8 + Math.random() * 7) + "s";
+
+  petalsContainer.appendChild(rose);
+
+  setTimeout(() => rose.remove(), 16000);
+}
 
 
-// ======================================
-// ✨ 4. MOUSE AND TOUCH FOLLOW GLOW
-// ======================================
+// NATURAL FLOWER MIX
+
+setInterval(createFlower, 1700);
+setInterval(createRosePetal, 850);
+
+
+// =========================================
+// 5. MOUSE AND TOUCH FOLLOW GLOW
+// =========================================
 
 function moveGlow(x, y) {
-  document.documentElement.style.setProperty("--mouse-x", x + "px");
-  document.documentElement.style.setProperty("--mouse-y", y + "px");
+  document.documentElement.style.setProperty(
+    "--mouse-x",
+    x + "px"
+  );
+
+  document.documentElement.style.setProperty(
+    "--mouse-y",
+    y + "px"
+  );
 }
 
-document.addEventListener("mousemove", (event) => {
+document.addEventListener("mousemove", event => {
   moveGlow(event.clientX, event.clientY);
 });
 
-document.addEventListener("touchmove", (event) => {
+document.addEventListener("touchmove", event => {
   if (event.touches.length > 0) {
-    const touch = event.touches[0];
-    moveGlow(touch.clientX, touch.clientY);
+    moveGlow(
+      event.touches[0].clientX,
+      event.touches[0].clientY
+    );
   }
 }, { passive: true });
 
 
-// ======================================
-// 🎵 5. HOMEPAGE MUSIC PLAYER
-// ======================================
+// =========================================
+// 6. MUSIC PLAYER
+// =========================================
 
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
+function updateMusicDisplay() {
+  if (!homeSong) return;
 
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60);
+  const duration = getSongDuration();
 
-  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+  if (durationDisplay) {
+    durationDisplay.textContent = formatTime(duration);
+  }
+
+  if (currentTimeDisplay) {
+    currentTimeDisplay.textContent =
+      formatTime(homeSong.currentTime);
+  }
+
+  if (musicProgress) {
+    musicProgress.value =
+      Math.min(100, (homeSong.currentTime / duration) * 100);
+  }
 }
 
 
-// PLAY / PAUSE BUTTON
+// INITIAL DURATION DISPLAY
+
+if (durationDisplay) {
+  durationDisplay.textContent =
+    formatTime(FALLBACK_DURATION);
+}
+
+
+// PLAY AND PAUSE
 
 if (musicToggle && homeSong) {
 
@@ -146,33 +366,15 @@ if (musicToggle && homeSong) {
 
       try {
         await homeSong.play();
-
-        musicToggle.textContent = "Ⅱ";
-        musicToggle.setAttribute("aria-label", "Pause music");
-
-        if (vinylDisc) {
-          vinylDisc.classList.add("playing");
-        }
-
       } catch (error) {
-
-        musicToggle.textContent = "▶";
-        alert("Sorry, the song could not play. Please check the audio file.");
-
         console.error("Music playback error:", error);
+        alert("Unable to play the song. Please try again.");
       }
 
     } else {
 
       homeSong.pause();
 
-      musicToggle.textContent = "▶";
-      musicToggle.setAttribute("aria-label", "Play music");
-
-      if (vinylDisc) {
-        vinylDisc.classList.remove("playing");
-      }
-
     }
 
   });
@@ -180,48 +382,7 @@ if (musicToggle && homeSong) {
 }
 
 
-// UPDATE SONG PROGRESS
-
-if (homeSong && musicProgress) {
-
-  homeSong.addEventListener("timeupdate", () => {
-
-    if (homeSong.duration) {
-
-      musicProgress.value =
-        (homeSong.currentTime / homeSong.duration) * 100;
-
-      currentTimeDisplay.textContent =
-        formatTime(homeSong.currentTime);
-
-    }
-
-  });
-
-
-  homeSong.addEventListener("loadedmetadata", () => {
-
-    durationDisplay.textContent =
-      formatTime(homeSong.duration);
-
-  });
-
-
-  musicProgress.addEventListener("input", () => {
-
-    if (homeSong.duration) {
-
-      homeSong.currentTime =
-        (Number(musicProgress.value) / 100) * homeSong.duration;
-
-    }
-
-  });
-
-}
-
-
-// KEEP PLAYER DISPLAY IN SYNC
+// PLAY EVENT
 
 if (homeSong) {
 
@@ -252,58 +413,38 @@ if (homeSong) {
 
   });
 
+
+  homeSong.addEventListener("timeupdate", updateMusicDisplay);
+
+  homeSong.addEventListener("loadedmetadata", updateMusicDisplay);
+
+  homeSong.addEventListener("durationchange", updateMusicDisplay);
+
+  homeSong.addEventListener("loadeddata", updateMusicDisplay);
+
 }
 
 
-// ======================================
-// ✨ 6. ANIMATION STYLES
-// ======================================
+// SEEK THROUGH THE SONG
 
-const animationStyles = document.createElement("style");
+if (musicProgress && homeSong) {
 
-animationStyles.textContent = `
+  musicProgress.addEventListener("input", () => {
 
-  @keyframes twinkle {
-    0%, 100% {
-      opacity: .2;
-      transform: scale(.7);
-    }
+    const duration = getSongDuration();
 
-    50% {
-      opacity: 1;
-      transform: scale(1.5);
-    }
-  }
+    homeSong.currentTime =
+      (Number(musicProgress.value) / 100) * duration;
 
-  @keyframes shoot {
-    from {
-      transform: translate(0, 0) rotate(-35deg);
-      opacity: 1;
-    }
+    updateMusicDisplay();
 
-    to {
-      transform: translate(-300px, 250px) rotate(-35deg);
-      opacity: 0;
-    }
-  }
+  });
 
-  @keyframes petalFall {
-    0% {
-      transform: translateY(0) rotate(0deg);
-    }
-
-    100% {
-      transform: translateY(110vh) translateX(100px) rotate(600deg);
-    }
-  }
-
-`;
-
-document.head.appendChild(animationStyles);
+}
 
 
-// ======================================
-// ❤️ 7. HOMEPAGE READY
-// ======================================
+// =========================================
+// 7. READY
+// =========================================
 
-console.log("For Bani — Magical Homepage Loaded ❤️");
+console.log("For Bani — Magical Birthday World Ready ❤️");
