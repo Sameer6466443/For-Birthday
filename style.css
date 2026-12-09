@@ -1,7 +1,493 @@
 
-/* =========================================
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ffacd8;
+  --purple: #bd8cff;
+  --white: #fff5ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, #54275f 0%, transparent 48%),
+    linear-gradient(145deg, #10091f, #251037 55%, #10091f);
+}
+
+/* =====================================
+   2. BACKGROUND EFFECTS
+===================================== */
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 180px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    #e69bff25,
+    transparent 75%
+  );
+}
+
+.stars,
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.homepage {
+  position: relative;
+  z-index: 2;
+}
+
+/* =====================================
+   3. NAVIGATION
+===================================== */
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--pink);
+}
+
+.nav-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #d6b8e9;
+}
+
+/* =====================================
+   4. HERO SECTION
+===================================== */
+
+.hero {
+  min-height: 730px;
+  padding: 65px 20px 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--pink);
+}
+
+/* =====================================
+   5. GLOWING 3D HEART
+===================================== */
+
+.heart-scene {
+  width: 190px;
+  height: 190px;
+  margin: 35px 0 20px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 600px;
+}
+
+.heart-glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #ec79d5;
+  filter: blur(65px);
+  opacity: .65;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.heart {
+  position: relative;
+  color: #ff9ed3;
+  font-size: 115px;
+  text-shadow:
+    0 0 15px #ff9ed3,
+    0 0 40px #d65bc8,
+    0 0 80px #a64dff;
+  animation: heartFloat 3s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes heartFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg) rotateY(-10deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(5deg) rotateY(10deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: scale(.8);
+    opacity: .4;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: .8;
+  }
+}
+
+/* =====================================
+   6. HERO TEXT
+===================================== */
+
+.welcome {
+  color: #e3c3ec;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 8vw, 82px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 span {
+  display: block;
+  color: var(--pink);
+  font-style: italic;
+  text-shadow: 0 0 30px #ff9ed355;
+}
+
+.description {
+  max-width: 480px;
+  margin: 25px 0 35px;
+  color: #d5c0e3;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+/* =====================================
+   7. BUTTONS
+===================================== */
+
+.surprise-button {
+  padding: 17px 30px;
+  border: 1px solid #ffb8e0;
+  border-radius: 50px;
+  background: linear-gradient(120deg, #a8499a, #7441a5);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 30px #d56bc755;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.surprise-button:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 0 45px #ed91d5aa;
+}
+
+.surprise-button span {
+  margin-left: 12px;
+}
+
+.scroll-hint {
+  margin-top: 75px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #bca2d0;
+  animation: hintFloat 2s infinite;
+}
+
+@keyframes hintFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* =====================================
+   8. MUSIC PLAYER
+===================================== */
+
+.music-section {
+  max-width: 580px;
+  margin: 0 auto 90px;
+  padding: 25px;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  background: #ffffff0b;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.vinyl-disc {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #21132d 0 2px,
+    #382044 3px 4px,
+    #130c1d 5px 7px
+  );
+  border: 2px solid #9c75b8;
+  box-shadow: 0 0 15px #d77cc655;
+}
+
+.vinyl-center {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ed9ed4;
+  color: #57204c;
+  font-size: 9px;
+}
+
+.vinyl-disc.playing {
+  animation: vinylSpin 3s linear infinite;
+}
+
+@keyframes vinylSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-info {
+  flex: 1;
+  min-width: 150px;
+}
+
+.music-info h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.music-info p {
+  font-size: 10px;
+  color: #c5a9d7;
+}
+
+.music-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.music-progress span {
+  font-size: 8px;
+  color: #e7cce9;
+  white-space: nowrap;
+  min-width: 25px;
+}
+
+#musicProgress {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  cursor: pointer;
+  accent-color: #e88acb;
+}
+
+.music-toggle {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffb8e0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #bd65b5, #8050bd);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #e879c955;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px #ed91d5aa;
+}
+
+/* =====================================
+   9. WELCOME SECTION
+===================================== */
+
+.welcome-section {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 70px 25px;
+  text-align: center;
+  border-top: 1px solid #ffffff15;
+}
+
+.welcome-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.welcome-section p:last-child {
+  color: #d5c0e3;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  font-size: 11px;
+  color: #bda4d0;
+  border-top: 1px solid #ffffff12;
+}
+
+/* =====================================
+   11. REMOVE BLUE MOBILE TAP SQUARE
+===================================== */
+
+button,
+input,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffacd8;
+  outline-offset: 4px;
+}
+
+/* =====================================
+   12. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 6%;
+    height: 70px;
+  }
+
+  .nav-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 680px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .description {
+    font-size: 12px;
+    max-width: 350px;
+  }
+
+  .music-section {
+    margin: 0 18px 65px;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .music-info {
+    min-width: 0;
+  }
+
+  .music-info h3 {
+    font-size: 12px;
+  }
+
+  .music-info p {
+    font-size: 9px;
+  }
+
+  .music-toggle {
+    width: 39px;
+    height: 39px;
+  }
+
+  .welcome-section {
+    padding: 60px 20px;
+  }
+}
+
+/* =====================================
+   13. REDUCE MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =====================================
    14. SECRET DOOR LOGIN EXPERIENCE
-========================================= */
+===================================== */
 
 [hidden] {
   display: none !important;
@@ -14,18 +500,14 @@
   min-height: 100vh;
   width: 100%;
   padding: 35px 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   overflow: hidden;
   text-align: center;
-
   background:
     radial-gradient(ellipse at 50% 40%, #54275f 0%, transparent 55%),
     linear-gradient(145deg, #10091f, #251037 55%, #10091f);
-
   animation: secretAppear 1s ease both;
 }
 
@@ -33,17 +515,12 @@
   width: 100%;
   max-width: 430px;
   padding: 35px 25px;
-
   border: 1px solid #ffffff20;
   border-radius: 28px;
-
   background: #ffffff0b;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-
-  box-shadow:
-    0 0 50px #c56be522,
-    inset 0 0 30px #ffffff05;
+  box-shadow: 0 0 50px #c56be522, inset 0 0 30px #ffffff05;
 }
 
 .secret-symbol {
@@ -69,16 +546,14 @@
   line-height: 1.9;
 }
 
-/* Magical door */
+/* MAGICAL DOOR */
 
 .secret-door {
   width: 155px;
   height: 190px;
   margin: 25px auto 30px;
-
   display: grid;
   place-items: center;
-
   perspective: 800px;
 }
 
@@ -86,18 +561,13 @@
   position: relative;
   width: 125px;
   height: 180px;
-
   border: 3px solid #e8a8e0;
   border-radius: 65px 65px 8px 8px;
-
-  background:
-    radial-gradient(circle at 50% 40%, #75428b, #29163e 75%);
-
+  background: radial-gradient(circle at 50% 40%, #75428b, #29163e 75%);
   box-shadow:
     0 0 15px #ff9ed3,
     0 0 45px #c56be577,
     inset 0 0 25px #ffb4e522;
-
   transform-origin: left center;
   animation: doorGlow 3s ease-in-out infinite;
 }
@@ -126,16 +596,14 @@
   position: absolute;
   right: 15px;
   top: 105px;
-
   width: 9px;
   height: 9px;
   border-radius: 50%;
-
   background: #ffdf9d;
   box-shadow: 0 0 10px #ffe6a6;
 }
 
-/* Login form */
+/* LOGIN FORM */
 
 #loginForm {
   display: flex;
@@ -152,23 +620,18 @@
 #secretPassword {
   width: 100%;
   padding: 16px 18px;
-
   border: 1px solid #d99bdf66;
   border-radius: 14px;
   outline: none;
-
   background: #10091fbb;
   color: #fff0fa;
-
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   text-align: center;
   letter-spacing: 2px;
-
   -webkit-appearance: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-
   transition: border-color .3s, box-shadow .3s;
 }
 
@@ -203,14 +666,11 @@
 .back-button {
   margin-top: 20px;
   padding: 10px 15px;
-
   border: none;
   background: transparent;
-
   color: #d9b9e9;
   font-family: inherit;
   font-size: 12px;
-
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -219,22 +679,19 @@
   color: #ffacd8;
 }
 
-/* =========================================
+/* =====================================
    15. PRIVATE BIRTHDAY WORLD
-========================================= */
+===================================== */
 
 .private-content {
   width: 100%;
   max-width: 650px;
   padding: 35px 20px;
-
   border: 1px solid #ffffff18;
   border-radius: 28px;
-
   background: #ffffff08;
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-
   box-shadow: 0 0 60px #d56bc722;
 }
 
@@ -271,12 +728,10 @@
   color: #ff9ed3;
   font-size: 95px;
   margin: 15px 0 30px;
-
   text-shadow:
     0 0 15px #ff9ed3,
     0 0 40px #d65bc8,
     0 0 80px #a64dff;
-
   animation: heartFloat 3s ease-in-out infinite;
 }
 
@@ -291,16 +746,15 @@
   margin-top: 25px;
 }
 
-/* =========================================
+/* =====================================
    16. SECRET DOOR ANIMATIONS
-========================================= */
+===================================== */
 
 @keyframes secretAppear {
   from {
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -311,7 +765,6 @@
   0%, 100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-10px);
   }
@@ -324,7 +777,6 @@
       0 0 35px #c56be555,
       inset 0 0 25px #ffb4e522;
   }
-
   50% {
     box-shadow:
       0 0 25px #ff9ed3,
@@ -333,12 +785,11 @@
   }
 }
 
-/* =========================================
+/* =====================================
    17. MOBILE SECRET DOOR
-========================================= */
+===================================== */
 
 @media (max-width: 600px) {
-
   .secret-page,
   .private-page {
     padding: 20px 15px;
