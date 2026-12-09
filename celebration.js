@@ -1,206 +1,392 @@
 
-/* =========================================
-   BIRTHDAY CELEBRATION FOR BANI
-========================================= */
+(() => {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
-  const cakePage = document.getElementById("cakePage");
+  const privatePage = document.getElementById("privatePage");
+  const cakePage = document.getElementById("cakeCelebration");
   const exploreButton = document.getElementById("exploreButton");
-  const beginButton = document.getElementById("beginCake");
-  const blowButton = document.getElementById("blowCandles");
-  const cutButton = document.getElementById("cutCake");
-  const backButton = document.getElementById("cakeBack");
 
-  const cakeIntro = document.getElementById("cakeIntro");
-  const cakeScene = document.getElementById("cakeScene");
-  const cakeActions = document.getElementById("cakeActions");
-  const finalMessage = document.getElementById("cakeFinal");
-  const flame = document.getElementById("cakeFlame");
-  const cakeAudio = document.getElementById("birthdayGuitar");
+  const cakeReturnButton = document.getElementById("cakeReturnButton");
+  const cakeBackButton = document.getElementById("cakeBackButton");
 
-  if (!cakePage || !exploreButton) return;
+  const stage = document.getElementById("cakeStage");
+  const intro = document.getElementById("cakeIntro");
+  const instruction = document.getElementById("cakeInstruction");
+
+  const startButton = document.getElementById("cakeStartButton");
+  const blowButton = document.getElementById("blowCandlesButton");
+  const cutButton = document.getElementById("cutCakeButton");
+
+  const finalMessage = document.getElementById("cakeFinalMessage");
+  const guitarSong = document.getElementById("birthdayGuitarSong");
+
+  // Stop safely if required HTML elements are missing.
+  if (
+    !privatePage ||
+    !cakePage ||
+    !exploreButton ||
+    !stage ||
+    !startButton ||
+    !blowButton ||
+    !cutButton ||
+    !finalMessage ||
+    !instruction
+  ) {
+    console.error("Birthday cake: Required HTML elements are missing.");
+    return;
+  }
+
+  let celebrationStarted = false;
+  let candlesBlown = false;
+  let cakeCut = false;
+  let finalTimer = null;
 
   function showCakePage() {
-    document.querySelectorAll("body > section").forEach(section => {
-      section.style.display = "none";
-    });
-
+    privatePage.hidden = true;
     cakePage.hidden = false;
     cakePage.classList.add("active");
+
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    resetCelebration();
   }
 
-  function returnToWelcome() {
-    cakePage.classList.remove("active");
+  function showPrivatePage() {
     cakePage.hidden = true;
+    cakePage.classList.remove("active");
 
-    document.querySelectorAll("body > section").forEach(section => {
-      if (section.id !== "cakePage") {
-        section.style.display = "";
-      }
-    });
+    privatePage.hidden = false;
+
+    if (guitarSong) {
+      guitarSong.pause();
+      guitarSong.currentTime = 0;
+    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  exploreButton.addEventListener("click", showCakePage);
+  function resetCelebration() {
+    celebrationStarted = false;
+    candlesBlown = false;
+    cakeCut = false;
 
-  if (beginButton) {
-    beginButton.addEventListener("click", () => {
-      if (cakeIntro) cakeIntro.classList.add("cake-hidden");
-      if (cakeScene) cakeScene.classList.remove("cake-hidden");
-      if (cakeActions) cakeActions.classList.remove("cake-hidden");
+    if (finalTimer) {
+      clearTimeout(finalTimer);
+      finalTimer = null;
+    }
+
+    stage.classList.remove(
+      "cake-enter",
+      "candles-out",
+      "cake-cut"
+    );
+
+    stage.style.opacity = "0";
+    stage.style.transform = "translateY(35px) scale(.88)";
+
+    if (intro) {
+      intro.textContent =
+        "I made a little birthday moment just for you.";
+    }
+
+    instruction.textContent =
+      "Your birthday wish is waiting. ♡";
+
+    startButton.hidden = false;
+    blowButton.hidden = true;
+    cutButton.hidden = true;
+    finalMessage.hidden = true;
+
+    if (cakeReturnButton) {
+      cakeReturnButton.hidden = false;
+    }
+
+    if (guitarSong) {
+      guitarSong.pause();
+      guitarSong.currentTime = 0;
+    }
+  }
+
+  function beginCake() {
+    if (celebrationStarted) return;
+
+    celebrationStarted = true;
+
+    stage.classList.add("cake-enter");
+
+    startButton.hidden = true;
+    blowButton.hidden = false;
+
+    instruction.textContent =
+      "Close your eyes, make a wish, and blow out the candles. ♡";
+
+    if (intro) {
+      intro.textContent =
+        "This little cake is all yours, Bani.";
+    }
+  }
+
+  function blowCandles() {
+    if (!celebrationStarted || candlesBlown) return;
+
+    candlesBlown = true;
+
+    stage.classList.add("candles-out");
+
+    blowButton.hidden = true;
+    cutButton.hidden = false;
+
+    instruction.textContent =
+      "Wish made! Now let's cut your birthday cake. ♡";
+
+    playSoftBlowSound();
+  }
+
+  function cutCake() {
+    if (!candlesBlown || cakeCut) return;
+
+    cakeCut = true;
+
+    stage.classList.add("cake-cut");
+
+    cutButton.hidden = true;
+
+    instruction.textContent =
+      "A little celebration, made with all my love. ♡";
+
+    launchConfetti(95);
+    playClappingSound();
+    playBirthdayVoice();
+
+    if (guitarSong) {
+      guitarSong.currentTime = 0;
+
+      const playPromise = guitarSong.play();
+
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(error => {
+          console.warn("Birthday guitar audio could not start:", error);
+        });
+      }
+
+      guitarSong.addEventListener(
+        "ended",
+        showFinalMessage,
+        { once: true }
+      );
+    }
+
+    finalTimer = setTimeout(showFinalMessage, 18000);
+  }
+
+  function showFinalMessage() {
+    if (!finalMessage.hidden) return;
+
+    if (finalTimer) {
+      clearTimeout(finalTimer);
+      finalTimer = null;
+    }
+
+    finalMessage.hidden = false;
+
+    if (cakeReturnButton) {
+      cakeReturnButton.hidden = true;
+    }
+
+    instruction.textContent =
+      "Today is all about you. Happy Birthday, Bani! ♡";
+
+    finalMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
     });
   }
 
-  if (blowButton) {
-    blowButton.addEventListener("click", () => {
-      if (flame) flame.classList.add("off");
+  function launchConfetti(amount) {
+    const colors = [
+      "#ffacd8",
+      "#bd8cff",
+      "#fff1c9",
+      "#f58bc5",
+      "#d9c2ff"
+    ];
 
-      blowButton.disabled = true;
-      blowButton.textContent = "Candles blown out ♡";
+    for (let i = 0; i < amount; i++) {
+      const piece = document.createElement("span");
 
-      if (cutButton) {
-        cutButton.disabled = false;
-        cutButton.classList.remove("cake-hidden");
-      }
-
-      const message = document.getElementById("cakeWish");
-      if (message) {
-        message.textContent = "Make a beautiful wish, Bani. ♡";
-      }
-    });
-  }
-
-  function makeConfetti() {
-    const pieces = 90;
-
-    for (let i = 0; i < pieces; i++) {
-      const piece = document.createElement("div");
       piece.className = "cake-confetti";
 
       piece.style.left = Math.random() * 100 + "vw";
-      piece.style.animationDelay = Math.random() * 1.5 + "s";
-      piece.style.background = [
-        "#ff6fae",
-        "#ffd166",
-        "#c9a0ff",
-        "#ffffff",
-        "#ff9f68"
-      ][Math.floor(Math.random() * 5)];
+      piece.style.background = colors[i % colors.length];
+
+      piece.style.setProperty(
+        "--drift",
+        ((Math.random() - 0.5) * 220) + "px"
+      );
+
+      piece.style.setProperty(
+        "--spin",
+        (Math.random() * 900 + 360) + "deg"
+      );
+
+      piece.style.setProperty(
+        "--fall-time",
+        (2.8 + Math.random() * 2.7) + "s"
+      );
 
       document.body.appendChild(piece);
 
-      setTimeout(() => piece.remove(), 5000);
+      setTimeout(() => piece.remove(), 5700);
+    }
+  }
+
+  function playSoftBlowSound() {
+    try {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return;
+
+      const context = new AudioContextClass();
+
+      const bufferSize = Math.floor(context.sampleRate * 0.35);
+
+      const buffer = context.createBuffer(
+        1,
+        bufferSize,
+        context.sampleRate
+      );
+
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] =
+          (Math.random() * 2 - 1) *
+          (1 - i / bufferSize) * 0.12;
+      }
+
+      const source = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const gain = context.createGain();
+
+      source.buffer = buffer;
+      filter.type = "lowpass";
+      filter.frequency.value = 900;
+      gain.gain.value = 0.22;
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(context.destination);
+
+      source.start();
+
+      source.onended = () => context.close();
+
+    } catch (error) {
+      console.warn("Blow sound unavailable:", error);
     }
   }
 
   function playClappingSound() {
     try {
-      const AudioContext =
+      const AudioContextClass =
         window.AudioContext || window.webkitAudioContext;
 
-      if (!AudioContext) return;
+      if (!AudioContextClass) return;
 
-      const context = new AudioContext();
+      const context = new AudioContextClass();
+      const total = 2.2;
 
-      for (let i = 0; i < 24; i++) {
-        const start = context.currentTime + i * 0.13;
+      for (let i = 0; i < 34; i++) {
+        const start =
+          context.currentTime + Math.random() * total;
+
+        const duration = 0.035 + Math.random() * 0.045;
+
         const buffer = context.createBuffer(
           1,
-          context.sampleRate * 0.055,
+          Math.floor(context.sampleRate * duration),
           context.sampleRate
         );
 
         const data = buffer.getChannelData(0);
 
         for (let j = 0; j < data.length; j++) {
-          data[j] = (Math.random() * 2 - 1) * Math.exp(-j / 500);
+          data[j] =
+            (Math.random() * 2 - 1) *
+            (1 - j / data.length);
         }
 
         const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
         const gain = context.createGain();
 
         source.buffer = buffer;
-        gain.gain.value = 0.12;
 
-        source.connect(gain);
+        filter.type = "highpass";
+        filter.frequency.value = 850 + Math.random() * 900;
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(
+          0.12,
+          start + 0.006
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          start + duration
+        );
+
+        source.connect(filter);
+        filter.connect(gain);
         gain.connect(context.destination);
+
         source.start(start);
       }
 
-      setTimeout(() => context.close(), 5000);
+      setTimeout(() => context.close(), 2700);
+
     } catch (error) {
-      console.log("Clapping audio unavailable:", error);
+      console.warn("Applause sound unavailable:", error);
     }
   }
 
   function playBirthdayVoice() {
     if (!("speechSynthesis" in window)) return;
 
-    window.speechSynthesis.cancel();
+    try {
+      window.speechSynthesis.cancel();
 
-    const speech = new SpeechSynthesisUtterance(
-      "Happy birthday, Bani! May your life always be filled with love, happiness and beautiful moments. You deserve all the happiness in the world."
-    );
+      const message = new SpeechSynthesisUtterance(
+        "Happy Birthday, Bani! Wishing you a beautiful day filled with love and happiness."
+      );
 
-    speech.rate = 0.9;
-    speech.pitch = 1.15;
-    speech.volume = 1;
+      message.rate = 0.88;
+      message.pitch = 1.12;
+      message.volume = 1;
 
-    window.speechSynthesis.speak(speech);
-  }
+      window.speechSynthesis.speak(message);
 
-  function showFinalMessage() {
-    if (finalMessage) {
-      finalMessage.classList.remove("cake-hidden");
-    }
-
-    if (cakeActions) {
-      cakeActions.classList.add("cake-hidden");
-    }
-
-    if (cakeScene) {
-      cakeScene.classList.add("cake-hidden");
-    }
-
-    if (cakeIntro) {
-      cakeIntro.classList.add("cake-hidden");
+    } catch (error) {
+      console.warn("Birthday voice unavailable:", error);
     }
   }
 
-  if (cutButton) {
-    cutButton.disabled = true;
+  // Connect all buttons.
+  exploreButton.addEventListener("click", showCakePage);
+  startButton.addEventListener("click", beginCake);
+  blowButton.addEventListener("click", blowCandles);
+  cutButton.addEventListener("click", cutCake);
 
-    cutButton.addEventListener("click", () => {
-      cutButton.disabled = true;
-
-      if (cakePage) {
-        cakePage.classList.add("cake-cutting");
-      }
-
-      makeConfetti();
-      playClappingSound();
-      playBirthdayVoice();
-
-      if (cakeAudio) {
-        cakeAudio.currentTime = 0;
-        cakeAudio.play().catch(error => {
-          console.log("Birthday guitar audio could not play:", error);
-        });
-      }
-
-      setTimeout(() => {
-        if (cakePage) {
-          cakePage.classList.remove("cake-cutting");
-        }
-
-        showFinalMessage();
-      }, 18145);
-    });
+  if (cakeReturnButton) {
+    cakeReturnButton.addEventListener("click", showPrivatePage);
   }
 
-  if (backButton) {
-    backButton.addEventListener("click", returnToWelcome);
+  if (cakeBackButton) {
+    cakeBackButton.addEventListener("click", showPrivatePage);
   }
-});
+
+  // Prepare the initial state.
+  resetCelebration();
+
+})();
