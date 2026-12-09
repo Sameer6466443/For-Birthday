@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/home-song.mp3" as="audio" type="audio/mpeg">
 
-  <!-- Prevent the homepage from flashing while an existing session is checked. -->
   <script>
     document.documentElement.classList.add("session-checking");
   </script>
@@ -27,12 +27,10 @@
 </head>
 
 <body>
-
   <div class="ambient-glow"></div>
   <div class="stars"></div>
   <div class="petals"></div>
 
-  <!-- PUBLIC HOMEPAGE -->
   <main class="homepage" id="homepage">
     <nav class="navbar">
       <div class="logo">♡ For Bani</div>
@@ -41,39 +39,30 @@
 
     <section class="hero">
       <p class="eyebrow">✦ A SPECIAL DAY • A SPECIAL PERSON ✦</p>
-
       <div class="heart-scene">
         <div class="heart-glow"></div>
         <div class="heart">♥</div>
       </div>
-
       <p class="welcome">A little magic awaits...</p>
-
       <h1>Happy Birthday, <span>Bani</span></h1>
-
       <p class="description">
         Somewhere between dreams and starlight,
         a little world was created just for you.
         A world filled with music, memories and magic.
       </p>
-
       <button class="surprise-button" id="enterButton" type="button">
         Enter Your Magical World <span>♡</span>
       </button>
-
       <p class="scroll-hint">SCROLL TO DISCOVER ↓</p>
     </section>
 
-    <!-- MUSIC PLAYER -->
     <section class="music-section">
       <div class="vinyl-disc" id="vinylDisc">
         <div class="vinyl-center">♡</div>
       </div>
-
       <div class="music-info">
         <h3>A Melody For You ♡</h3>
         <p>A little melody, carrying all my love to you. ♡</p>
-
         <div class="music-progress">
           <span id="currentTime">0:00</span>
           <input type="range" id="musicProgress"
@@ -82,10 +71,8 @@
           <span id="duration">0:00</span>
         </div>
       </div>
-
       <button id="musicToggle" class="music-toggle"
         type="button" aria-label="Play music">▶</button>
-
       <audio id="homeSong" loop preload="auto" playsinline>
         <source src="assets/home-song.mp3" type="audio/mpeg">
         Your browser does not support audio playback.
@@ -104,19 +91,14 @@
     </footer>
   </main>
 
-  <!-- NEW DREAMY STARDUST LOGIN -->
   <main id="loginPage" class="secret-page stardust-page" hidden>
-
     <div class="login-aurora aurora-one"></div>
     <div class="login-aurora aurora-two"></div>
     <div class="login-particles" id="loginParticles"></div>
 
     <div class="stardust-card">
-
       <div class="login-top-decoration">
-        <span>✧</span>
-        <span>♡</span>
-        <span>✦</span>
+        <span>✧</span><span>♡</span><span>✦</span>
       </div>
 
       <div class="floating-heart-scene">
@@ -129,61 +111,34 @@
       </div>
 
       <p class="eyebrow login-eyebrow">✧ A LITTLE SECRET AWAITS ✧</p>
-
-      <h1 class="stardust-title">
-        A world just <span>for you</span>
-      </h1>
-
+      <h1 class="stardust-title">A world just <span>for you</span></h1>
       <p class="stardust-description">
         There's a little magic waiting behind this screen.
         Do you know the secret to enter? ♡
       </p>
 
       <form id="loginForm" class="stardust-form" autocomplete="off">
-
         <label for="secretPassword" class="password-label">
           <span>✦</span> YOUR LITTLE SECRET <span>✦</span>
         </label>
-
         <div class="password-shell">
           <span class="password-heart">♡</span>
-
-          <input
-            id="secretPassword"
-            type="password"
+          <input id="secretPassword" type="password"
             placeholder="Whisper the secret code..."
-            autocapitalize="characters"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          >
-
-          <button
-            type="button"
-            class="password-eye"
-            id="togglePassword"
-            aria-label="Show password"
-            aria-pressed="false">
-            ♡
-          </button>
+            autocapitalize="characters" autocomplete="off"
+            spellcheck="false" required>
+          <button type="button" class="password-eye"
+            id="togglePassword" aria-label="Show password"
+            aria-pressed="false">♡</button>
         </div>
-
         <p class="password-hint">A tiny secret opens a beautiful world ✨</p>
-
-        <button
-          type="submit"
-          class="stardust-unlock-button"
-          id="unlockButton">
+        <button type="submit" class="stardust-unlock-button" id="unlockButton">
           <span class="unlock-sparkle">✧</span>
           <span id="unlockButtonText">Unlock My Little World</span>
           <span class="unlock-heart">♡</span>
         </button>
-
-        <p id="loginMessage"
-          class="login-message"
-          role="status"
-          aria-live="polite"></p>
-
+        <p id="loginMessage" class="login-message"
+          role="status" aria-live="polite"></p>
       </form>
 
       <div class="login-bottom-decoration">
@@ -191,47 +146,102 @@
         <span>Made of stardust and wishes</span>
         <span>♡</span>
       </div>
-
       <button type="button" class="back-button" id="backHomeButton">
         ← Back to homepage
       </button>
-
     </div>
   </main>
 
-  <!-- PRIVATE BIRTHDAY WELCOME -->
   <main id="privatePage" class="private-page" hidden>
     <div class="private-content">
       <div class="private-star">✧</div>
-
-      <h1>
-        You made it into
-        <span>my little world, Bani ♡</span>
-      </h1>
-
+      <h1>You made it into <span>my little world, Bani ♡</span></h1>
       <p class="private-description">
         A little world filled with music, memories and magic.
       </p>
-
       <div class="private-heart">♥</div>
-
       <button type="button" class="surprise-button" id="exploreButton">
         Explore the birthday surprises ♡
       </button>
-
-      <p class="private-note">
-        Made with a little magic and lots of love.
-      </p>
-
+      <p class="private-note">Made with a little magic and lots of love.</p>
       <button type="button" class="back-button" id="logoutButton">
         Lock my little world
       </button>
     </div>
+
+    <section class="cake-experience" id="cakeExperience"
+      hidden aria-labelledby="cakeHeading">
+      <div class="cake-topline">✦ THE FIRST LITTLE CELEBRATION ✦</div>
+      <h1 id="cakeHeading">A cake, just for you.</h1>
+      <p class="cake-intro" id="cakeIntro">
+        Let's make this moment special, Bani.
+      </p>
+
+      <div class="cake-stage" id="cakeStage">
+        <div class="cake-glow"></div>
+        <div class="cake-candles" aria-hidden="true">
+          <span class="cake-candle candle-one"><i></i></span>
+          <span class="cake-candle candle-two"><i></i></span>
+          <span class="cake-candle candle-three"><i></i></span>
+        </div>
+        <div class="birthday-cake" aria-label="A pink two-layer birthday cake">
+          <div class="cake-top">
+            <span class="cake-icing-drip drip-one"></span>
+            <span class="cake-icing-drip drip-two"></span>
+            <span class="cake-icing-drip drip-three"></span>
+            <span class="cake-berry berry-one"></span>
+            <span class="cake-berry berry-two"></span>
+            <span class="cake-berry berry-three"></span>
+          </div>
+          <div class="cake-upper"></div>
+          <div class="cake-filling"></div>
+          <div class="cake-lower"></div>
+          <div class="cake-slice" id="cakeSlice">
+            <div class="slice-top"></div>
+            <div class="slice-cream"></div>
+            <div class="slice-base"></div>
+          </div>
+        </div>
+        <div class="cake-plate"></div>
+        <div class="cake-knife" id="cakeKnife" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="cake-sparkles" aria-hidden="true">✦　·　✧　·　✦</div>
+      </div>
+
+      <div class="cake-celebration-message" id="cakeCelebrationMessage"
+        aria-live="polite">
+        <span>Happy Birthday, Bani!</span>
+        <small>Wishing you a beautiful day.</small>
+      </div>
+
+      <div class="cake-controls">
+        <button type="button" class="surprise-button cake-start-button"
+          id="cakeStartButton">Let's cut the cake ♡</button>
+        <button type="button" class="cake-replay-button"
+          id="cakeReplayButton" hidden>
+          ↻ Play the celebration again
+        </button>
+        <label class="cake-volume-control" for="cakeVolume">
+          <span>♫</span> Sound
+          <input id="cakeVolume" type="range" min="0" max="1"
+            step="0.05" value="0.8" aria-label="Cake celebration volume">
+        </label>
+      </div>
+
+      <p class="cake-small-note" id="cakeStatus">
+        Tap once when you're ready.
+      </p>
+      <button type="button" class="back-button cake-back-button"
+        id="cakeBackButton">← Back</button>
+      <audio id="cakeSong" preload="auto" playsinline>
+        <source src="assets/cake-guitar.mp3" type="audio/mpeg">
+      </audio>
+    </section>
   </main>
 
   <script src="script.js"></script>
 
-  <!-- LOGIN SCREEN INTERACTIONS -->
   <script>
   (() => {
     const password = document.getElementById("secretPassword");
@@ -278,6 +288,5 @@
     }
   })();
   </script>
-
 </body>
 </html>
