@@ -1354,7 +1354,7 @@ const BIRTHDAY_SUPABASE_KEY =
   "sb_publishable_w2LeDdIMeq_I-VG8ALR_bQ_ryH7whbb";
 
 const BIRTHDAY_FUNCTION_URL =
-  BIRTHDAY_SUPABASE_URL + "/functions/v1/birthday-gate";
+  BIRTHDAY_SUPABASE_URL + "/functions/v1/quick-responder";
 
 
 const birthdayHomepage = document.getElementById("homepage");
