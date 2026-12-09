@@ -1,7 +1,7 @@
 
 /* =========================================
    FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
-   COMPLETE VERSION WITH LONG-PRESS FIX
+   COMPLETE VERSION + MAGICAL STAR TRAIL
    ========================================= */
 
 const starsContainer = document.querySelector(".stars");
@@ -19,10 +19,10 @@ const FALLBACK_DURATION = 180.9;
 
 
 // =========================================
-// 1. PREVENT CHROME LONG-PRESS MENU
+// 1. CHROME LONG-PRESS MENU FIX
 // =========================================
 
-document.addEventListener("contextmenu", function(event) {
+document.addEventListener("contextmenu", event => {
   event.preventDefault();
 }, true);
 
@@ -382,7 +382,6 @@ document.head.appendChild(tapEffectStyles);
 let lastTapEffect = 0;
 
 function createTapEffect(x, y) {
-
   const now = Date.now();
 
   if (now - lastTapEffect < 65) return;
@@ -393,10 +392,9 @@ function createTapEffect(x, y) {
   const colors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
 
   for (let i = 0; i < 5; i++) {
-
     const heart = document.createElement("span");
-    heart.className = "tap-heart";
 
+    heart.className = "tap-heart";
     heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
 
     const drift = (Math.random() - 0.5) * 110;
@@ -405,10 +403,7 @@ function createTapEffect(x, y) {
 
     heart.style.left = x + "px";
     heart.style.top = y + "px";
-
-    heart.style.color =
-      colors[Math.floor(Math.random() * colors.length)];
-
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
     heart.style.fontSize = (13 + Math.random() * 17) + "px";
 
     heart.style.setProperty("--drift", drift + "px");
@@ -421,10 +416,9 @@ function createTapEffect(x, y) {
   }
 
   for (let i = 0; i < 5; i++) {
-
     const sparkle = document.createElement("span");
-    sparkle.className = "tap-sparkle";
 
+    sparkle.className = "tap-sparkle";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
 
@@ -548,7 +542,6 @@ let longPressTriggered = false;
 
 
 function showChargingHeart(x, y) {
-
   const wrap = document.createElement("div");
   wrap.className = "hold-heart-wrap";
 
@@ -572,7 +565,6 @@ function showChargingHeart(x, y) {
 
 
 function removeChargingHeart() {
-
   if (holdElement) {
     holdElement.remove();
     holdElement = null;
@@ -581,7 +573,6 @@ function removeChargingHeart() {
 
 
 function createHeartExplosion(x, y) {
-
   const particles = [
     "♥", "♡", "❤", "💕",
     "✦", "✧", "✨", "♥",
@@ -599,28 +590,22 @@ function createHeartExplosion(x, y) {
   ];
 
   for (let i = 0; i < particles.length; i++) {
-
     const particle = document.createElement("span");
+
     particle.className = "burst-particle";
     particle.textContent = particles[i];
 
     const angle = (Math.PI * 2 * i) / particles.length;
     const distance = 65 + Math.random() * 100;
 
-    const burstX = Math.cos(angle) * distance;
-    const burstY = Math.sin(angle) * distance;
-
     particle.style.left = x + "px";
     particle.style.top = y + "px";
 
-    particle.style.color =
-      colors[Math.floor(Math.random() * colors.length)];
+    particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.fontSize = (12 + Math.random() * 19) + "px";
 
-    particle.style.fontSize =
-      (12 + Math.random() * 19) + "px";
-
-    particle.style.setProperty("--burst-x", burstX + "px");
-    particle.style.setProperty("--burst-y", burstY + "px");
+    particle.style.setProperty("--burst-x", Math.cos(angle) * distance + "px");
+    particle.style.setProperty("--burst-y", Math.sin(angle) * distance + "px");
 
     particle.style.setProperty(
       "--burst-rotation",
@@ -647,7 +632,6 @@ function createHeartExplosion(x, y) {
 
 
 function clearLongPress() {
-
   if (longPressTimer !== null) {
     clearTimeout(longPressTimer);
     longPressTimer = null;
@@ -656,7 +640,6 @@ function clearLongPress() {
 
 
 function startLongPress(event) {
-
   if (event.pointerType === "mouse" && event.button !== 0) {
     return;
   }
@@ -674,7 +657,6 @@ function startLongPress(event) {
   clearLongPress();
 
   longPressTimer = setTimeout(() => {
-
     if (!activePointer) return;
 
     longPressTriggered = true;
@@ -683,13 +665,11 @@ function startLongPress(event) {
       activePointer.x,
       activePointer.y
     );
-
   }, LONG_PRESS_DELAY);
 }
 
 
 function moveLongPress(event) {
-
   if (!activePointer || event.pointerId !== activePointer.id) {
     return;
   }
@@ -700,7 +680,6 @@ function moveLongPress(event) {
   );
 
   if (distance > LONG_PRESS_MOVE_LIMIT) {
-
     clearLongPress();
     removeChargingHeart();
 
@@ -716,7 +695,6 @@ function moveLongPress(event) {
 
 
 function finishLongPress(event) {
-
   if (!activePointer || event.pointerId !== activePointer.id) {
     return;
   }
@@ -727,14 +705,10 @@ function finishLongPress(event) {
   const y = event.clientY;
 
   if (longPressTriggered) {
-
     removeChargingHeart();
     createHeartExplosion(x, y);
-
   } else {
-
     createTapEffect(x, y);
-
   }
 
   activePointer = null;
@@ -743,9 +717,7 @@ function finishLongPress(event) {
 
 
 function cancelLongPress(event) {
-
   if (activePointer && event.pointerId === activePointer.id) {
-
     clearLongPress();
     removeChargingHeart();
 
@@ -754,8 +726,6 @@ function cancelLongPress(event) {
   }
 }
 
-
-// POINTER EVENTS
 
 document.addEventListener("pointerdown", startLongPress, {
   passive: true
@@ -775,11 +745,109 @@ document.addEventListener("pointercancel", cancelLongPress, {
 
 
 // =========================================
-// 8. MOUSE AND TOUCH FOLLOW GLOW
+// 8. MAGICAL STAR TRAIL
+// =========================================
+
+const starTrailStyles = document.createElement("style");
+
+starTrailStyles.textContent = `
+
+  .magic-trail-star {
+    position:fixed;
+    z-index:99998;
+    pointer-events:none;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--trail-color);
+    box-shadow:
+      0 0 6px var(--trail-color),
+      0 0 14px var(--trail-color);
+    transform:translate(-50%,-50%);
+    animation:trailFade 850ms ease-out forwards;
+    will-change:transform,opacity;
+  }
+
+  .magic-trail-star::before {
+    content:"✦";
+    position:absolute;
+    left:50%;
+    top:50%;
+    font-size:13px;
+    color:var(--trail-color);
+    transform:translate(-50%,-50%);
+    text-shadow:0 0 8px var(--trail-color);
+  }
+
+  @keyframes trailFade {
+    0% {
+      opacity:1;
+      transform:translate(-50%,-50%) scale(1.2) rotate(0deg);
+    }
+
+    100% {
+      opacity:0;
+      transform:translate(
+        calc(-50% + var(--trail-drift)),
+        calc(-50% - 25px)
+      ) scale(0) rotate(100deg);
+    }
+  }
+`;
+
+document.head.appendChild(starTrailStyles);
+
+
+const trailColors = [
+  "#ff9ed6",
+  "#d8a5ff",
+  "#ffffff",
+  "#ffc6e8",
+  "#bba2ff"
+];
+
+let lastTrailTime = 0;
+
+function createMagicTrail(x, y) {
+  const now = Date.now();
+
+  if (now - lastTrailTime < 45) return;
+
+  lastTrailTime = now;
+
+  const star = document.createElement("span");
+
+  star.className = "magic-trail-star";
+  star.style.left = x + "px";
+  star.style.top = y + "px";
+
+  star.style.setProperty(
+    "--trail-color",
+    trailColors[Math.floor(Math.random() * trailColors.length)]
+  );
+
+  star.style.setProperty(
+    "--trail-drift",
+    (Math.random() - 0.5) * 45 + "px"
+  );
+
+  document.body.appendChild(star);
+
+  setTimeout(() => star.remove(), 900);
+}
+
+
+// Mouse and finger movement
+document.addEventListener("pointermove", event => {
+  createMagicTrail(event.clientX, event.clientY);
+}, { passive: true });
+
+
+// =========================================
+// 9. MOUSE AND TOUCH FOLLOW GLOW
 // =========================================
 
 function moveGlow(x, y) {
-
   document.documentElement.style.setProperty(
     "--mouse-x",
     x + "px"
@@ -796,24 +864,20 @@ document.addEventListener("mousemove", event => {
 });
 
 document.addEventListener("touchmove", event => {
-
   if (event.touches.length > 0) {
-
     moveGlow(
       event.touches[0].clientX,
       event.touches[0].clientY
     );
   }
-
 }, { passive: true });
 
 
 // =========================================
-// 9. MUSIC PLAYER
+// 10. MUSIC PLAYER
 // =========================================
 
 function updateMusicDisplay() {
-
   if (!homeSong) return;
 
   const duration = getSongDuration();
@@ -845,22 +909,16 @@ if (durationDisplay) {
 // PLAY AND PAUSE
 
 if (musicToggle && homeSong) {
-
   musicToggle.addEventListener("click", async () => {
-
     if (homeSong.paused) {
-
       try {
         await homeSong.play();
       } catch (error) {
         console.error("Music playback error:", error);
         alert("Unable to play the song. Please try again.");
       }
-
     } else {
-
       homeSong.pause();
-
     }
   });
 }
@@ -869,9 +927,7 @@ if (musicToggle && homeSong) {
 // PLAY EVENTS
 
 if (homeSong) {
-
   homeSong.addEventListener("play", () => {
-
     if (musicToggle) {
       musicToggle.textContent = "Ⅱ";
       musicToggle.setAttribute("aria-label", "Pause music");
@@ -882,9 +938,7 @@ if (homeSong) {
     }
   });
 
-
   homeSong.addEventListener("pause", () => {
-
     if (musicToggle) {
       musicToggle.textContent = "▶";
       musicToggle.setAttribute("aria-label", "Play music");
@@ -894,7 +948,6 @@ if (homeSong) {
       vinylDisc.classList.remove("playing");
     }
   });
-
 
   homeSong.addEventListener("timeupdate", updateMusicDisplay);
   homeSong.addEventListener("loadedmetadata", updateMusicDisplay);
@@ -906,9 +959,7 @@ if (homeSong) {
 // SEEK THROUGH THE SONG
 
 if (musicProgress && homeSong) {
-
   musicProgress.addEventListener("input", () => {
-
     const duration = getSongDuration();
 
     homeSong.currentTime =
@@ -920,7 +971,7 @@ if (musicProgress && homeSong) {
 
 
 // =========================================
-// 10. READY
+// 11. READY
 // =========================================
 
-console.log("For Bani — Magical Birthday World Ready ❤️");
+console.log("For Bani — Magical Birthday World Ready ❤️✨");
