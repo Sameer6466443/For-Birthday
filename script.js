@@ -1,6 +1,7 @@
 
 /* =========================================
    FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
+   COMPLETE VERSION WITH LONG-PRESS FIX
    ========================================= */
 
 const starsContainer = document.querySelector(".stars");
@@ -18,7 +19,37 @@ const FALLBACK_DURATION = 180.9;
 
 
 // =========================================
-// 1. TIME FORMAT
+// 1. PREVENT CHROME LONG-PRESS MENU
+// =========================================
+
+document.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+}, true);
+
+const interactionFix = document.createElement("style");
+
+interactionFix.textContent = `
+  html, body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  img, a, button, span, div {
+    -webkit-touch-callout: none;
+  }
+
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+`;
+
+document.head.appendChild(interactionFix);
+
+
+// =========================================
+// 2. TIME FORMAT
 // =========================================
 
 function formatTime(seconds) {
@@ -46,7 +77,7 @@ function getSongDuration() {
 
 
 // =========================================
-// 2. TWINKLING STARS
+// 3. TWINKLING STARS
 // =========================================
 
 if (starsContainer) {
@@ -71,7 +102,7 @@ if (starsContainer) {
 
 
 // =========================================
-// 3. SHOOTING STARS
+// 4. SHOOTING STARS
 // =========================================
 
 function createShootingStar() {
@@ -102,7 +133,7 @@ setInterval(createShootingStar, 2200);
 
 
 // =========================================
-// 4. FLOWERS AND ROSE PETALS
+// 5. FLOWERS AND ROSE PETALS
 // =========================================
 
 const flowerStyles = document.createElement("style");
@@ -222,19 +253,15 @@ flowerStyles.textContent = `
       opacity:0;
     }
   }
-
 `;
 
 document.head.appendChild(flowerStyles);
 
 
-// CREATE A FIVE-PETAL FLOWER
-
 function createFlower() {
   if (!petalsContainer) return;
 
   const flower = document.createElement("div");
-
   flower.className = "falling-flower";
 
   for (let i = 0; i < 5; i++) {
@@ -260,13 +287,10 @@ function createFlower() {
 }
 
 
-// CREATE A FALLING ROSE PETAL
-
 function createRosePetal() {
   if (!petalsContainer) return;
 
   const rose = document.createElement("span");
-
   rose.className = "falling-rose";
 
   rose.style.left = Math.random() * 100 + "%";
@@ -282,7 +306,7 @@ setInterval(createRosePetal, 850);
 
 
 // =========================================
-// 5. ROMANTIC TAP HEART EFFECT
+// 6. TAP HEART EFFECT
 // =========================================
 
 const tapEffectStyles = document.createElement("style");
@@ -350,7 +374,6 @@ tapEffectStyles.textContent = `
       ) scale(0);
     }
   }
-
 `;
 
 document.head.appendChild(tapEffectStyles);
@@ -372,8 +395,8 @@ function createTapEffect(x, y) {
   for (let i = 0; i < 5; i++) {
 
     const heart = document.createElement("span");
-
     heart.className = "tap-heart";
+
     heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
 
     const drift = (Math.random() - 0.5) * 110;
@@ -382,7 +405,10 @@ function createTapEffect(x, y) {
 
     heart.style.left = x + "px";
     heart.style.top = y + "px";
-    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.style.color =
+      colors[Math.floor(Math.random() * colors.length)];
+
     heart.style.fontSize = (13 + Math.random() * 17) + "px";
 
     heart.style.setProperty("--drift", drift + "px");
@@ -397,7 +423,6 @@ function createTapEffect(x, y) {
   for (let i = 0; i < 5; i++) {
 
     const sparkle = document.createElement("span");
-
     sparkle.className = "tap-sparkle";
 
     sparkle.style.left = x + "px";
@@ -421,7 +446,7 @@ function createTapEffect(x, y) {
 
 
 // =========================================
-// 6. HEART EXPLOSION ON LONG PRESS
+// 7. HEART EXPLOSION ON LONG PRESS
 // =========================================
 
 const longPressStyles = document.createElement("style");
@@ -452,10 +477,7 @@ longPressStyles.textContent = `
     position:relative;
     font-size:42px;
     color:#ff8acb;
-    text-shadow:
-      0 0 8px #fff,
-      0 0 18px #ff69b4,
-      0 0 35px #c477ff;
+    text-shadow:0 0 8px #fff,0 0 18px #ff69b4,0 0 35px #c477ff;
     animation:heartCharge .55s ease-out forwards;
   }
 
@@ -502,9 +524,7 @@ longPressStyles.textContent = `
       opacity:1;
       transform:translate(-50%,-50%) scale(.2) rotate(0deg);
     }
-    70% {
-      opacity:1;
-    }
+    70% { opacity:1; }
     100% {
       opacity:0;
       transform:translate(
@@ -513,7 +533,6 @@ longPressStyles.textContent = `
       ) scale(.25) rotate(var(--burst-rotation));
     }
   }
-
 `;
 
 document.head.appendChild(longPressStyles);
@@ -582,7 +601,6 @@ function createHeartExplosion(x, y) {
   for (let i = 0; i < particles.length; i++) {
 
     const particle = document.createElement("span");
-
     particle.className = "burst-particle";
     particle.textContent = particles[i];
 
@@ -614,7 +632,6 @@ function createHeartExplosion(x, y) {
     setTimeout(() => particle.remove(), 950);
   }
 
-  // A bright central sparkle
   const flash = document.createElement("span");
 
   flash.className = "tap-sparkle";
@@ -635,7 +652,6 @@ function clearLongPress() {
     clearTimeout(longPressTimer);
     longPressTimer = null;
   }
-
 }
 
 
@@ -683,7 +699,6 @@ function moveLongPress(event) {
     event.clientY - activePointer.startY
   );
 
-  // Allow normal page scrolling
   if (distance > LONG_PRESS_MOVE_LIMIT) {
 
     clearLongPress();
@@ -714,12 +729,10 @@ function finishLongPress(event) {
   if (longPressTriggered) {
 
     removeChargingHeart();
-
     createHeartExplosion(x, y);
 
   } else {
 
-    // Normal short tap keeps the original heart effect
     createTapEffect(x, y);
 
   }
@@ -738,12 +751,12 @@ function cancelLongPress(event) {
 
     activePointer = null;
     longPressTriggered = false;
-
   }
 }
 
 
-// Pointer events work for touch, mouse and stylus
+// POINTER EVENTS
+
 document.addEventListener("pointerdown", startLongPress, {
   passive: true
 });
@@ -762,10 +775,11 @@ document.addEventListener("pointercancel", cancelLongPress, {
 
 
 // =========================================
-// 7. MOUSE AND TOUCH FOLLOW GLOW
+// 8. MOUSE AND TOUCH FOLLOW GLOW
 // =========================================
 
 function moveGlow(x, y) {
+
   document.documentElement.style.setProperty(
     "--mouse-x",
     x + "px"
@@ -782,20 +796,24 @@ document.addEventListener("mousemove", event => {
 });
 
 document.addEventListener("touchmove", event => {
+
   if (event.touches.length > 0) {
+
     moveGlow(
       event.touches[0].clientX,
       event.touches[0].clientY
     );
   }
+
 }, { passive: true });
 
 
 // =========================================
-// 8. MUSIC PLAYER
+// 9. MUSIC PLAYER
 // =========================================
 
 function updateMusicDisplay() {
+
   if (!homeSong) return;
 
   const duration = getSongDuration();
@@ -844,9 +862,7 @@ if (musicToggle && homeSong) {
       homeSong.pause();
 
     }
-
   });
-
 }
 
 
@@ -864,7 +880,6 @@ if (homeSong) {
     if (vinylDisc) {
       vinylDisc.classList.add("playing");
     }
-
   });
 
 
@@ -878,7 +893,6 @@ if (homeSong) {
     if (vinylDisc) {
       vinylDisc.classList.remove("playing");
     }
-
   });
 
 
@@ -886,7 +900,6 @@ if (homeSong) {
   homeSong.addEventListener("loadedmetadata", updateMusicDisplay);
   homeSong.addEventListener("durationchange", updateMusicDisplay);
   homeSong.addEventListener("loadeddata", updateMusicDisplay);
-
 }
 
 
@@ -902,14 +915,12 @@ if (musicProgress && homeSong) {
       (Number(musicProgress.value) / 100) * duration;
 
     updateMusicDisplay();
-
   });
-
 }
 
 
 // =========================================
-// 9. READY
+// 10. READY
 // =========================================
 
 console.log("For Bani — Magical Birthday World Ready ❤️");
