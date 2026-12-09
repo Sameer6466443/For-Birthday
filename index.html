@@ -3,14 +3,31 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#180c2d">
 
   <title>A Magical Birthday Surprise ❤️</title>
 
-  <meta name="description" content="A magical birthday world filled with love, music and beautiful surprises.">
+  <meta
+    name="description"
+    content="A magical birthday world filled with love, music and beautiful surprises."
+  >
 
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- PRELOAD HOMEPAGE SONG -->
+  <link
+    rel="preload"
+    href="assets/home-song.mp3"
+    as="audio"
+    type="audio/mpeg"
+  >
+
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 
 </head>
@@ -18,14 +35,21 @@
 <body>
 
   <!-- BACKGROUND EFFECTS -->
+
   <div class="ambient-glow"></div>
+
   <div class="stars"></div>
+
   <div class="petals"></div>
 
+
   <!-- MAIN WEBSITE -->
+
   <main class="homepage">
 
+
     <!-- NAVIGATION -->
+
     <nav class="navbar">
 
       <div class="logo">
@@ -40,6 +64,7 @@
 
 
     <!-- HERO SECTION -->
+
     <section class="hero">
 
       <p class="eyebrow">
@@ -48,6 +73,7 @@
 
 
       <!-- ANIMATED HEART -->
+
       <div class="heart-scene">
 
         <div class="heart-glow"></div>
@@ -78,10 +104,12 @@
 
 
       <!-- ENTER BUTTON -->
+
       <button
         class="surprise-button"
         id="enterButton"
-        type="button">
+        type="button"
+      >
 
         Enter Your Magical World
 
@@ -97,8 +125,13 @@
     </section>
 
 
+
     <!-- HOMEPAGE MUSIC PLAYER -->
+
     <section class="music-section">
+
+
+      <!-- VINYL DISC -->
 
       <div class="vinyl-disc" id="vinylDisc">
 
@@ -108,6 +141,8 @@
 
       </div>
 
+
+      <!-- SONG INFORMATION -->
 
       <div class="music-info">
 
@@ -121,6 +156,7 @@
 
 
         <!-- SONG PROGRESS -->
+
         <div class="music-progress">
 
           <span id="currentTime">
@@ -134,7 +170,8 @@
             max="100"
             value="0"
             step="0.1"
-            aria-label="Song progress">
+            aria-label="Song progress"
+          >
 
           <span id="duration">
             0:00
@@ -146,11 +183,13 @@
 
 
       <!-- PLAY PAUSE BUTTON -->
+
       <button
         id="musicToggle"
         class="music-toggle"
         type="button"
-        aria-label="Play music">
+        aria-label="Play music"
+      >
 
         ▶
 
@@ -158,14 +197,18 @@
 
 
       <!-- HOMEPAGE SONG -->
+
       <audio
         id="homeSong"
         loop
-        preload="metadata">
+        preload="auto"
+        playsinline
+      >
 
         <source
           src="assets/home-song.mp3"
-          type="audio/mpeg">
+          type="audio/mpeg"
+        >
 
         Your browser does not support audio playback.
 
@@ -174,7 +217,9 @@
     </section>
 
 
+
     <!-- WELCOME SECTION -->
+
     <section class="welcome-section">
 
       <p class="eyebrow">
@@ -195,17 +240,21 @@
     </section>
 
 
+
     <!-- FOOTER -->
+
     <footer>
 
       Made with ♡ and a little bit of magic.
 
     </footer>
 
+
   </main>
 
 
   <!-- JAVASCRIPT -->
+
   <script src="script.js"></script>
 
 </body>
