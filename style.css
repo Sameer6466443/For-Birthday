@@ -558,299 +558,613 @@ button:focus-visible {
 
 .stardust-card {
   position: relative;
-  width: min(100%, 430px);
-  padding: 42px 30px;
-  border: 1px solid #ffffff24;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #ffffff13, #ffffff06);
+  width: 100%;
+  max-width: 450px;
+  padding: 30px 28px 25px;
+  border: 1px solid #ffffff30;
+  border-radius: 32px;
+  background:
+    linear-gradient(145deg, #ffffff13, #ffffff04 55%, #e99cda0b);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   box-shadow:
-    0 25px 80px #00000055,
-    inset 0 1px 0 #ffffff20;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+    0 25px 80px #05000c80,
+    0 0 45px #d66bc522,
+    inset 0 1px 0 #ffffff30;
   animation: cardFloat 6s ease-in-out infinite;
 }
 
-@keyframes cardFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.stardust-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    #ffc6e9,
+    #a66bda55,
+    #ffffff18,
+    #e98acb
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-@keyframes secretAppear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.login-top-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  color: #ffd6ef;
+  font-size: 15px;
+  margin-bottom: 5px;
 }
 
-@keyframes auroraMove {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(50px, 35px) scale(1.2); }
-}
-
-@keyframes particleTwinkle {
-  0%, 100% { opacity: 0; transform: scale(.5); }
-  50% { opacity: .8; transform: scale(1.2); }
+.login-top-decoration span:nth-child(2) {
+  font-size: 23px;
+  animation: heartBeat 2.5s ease-in-out infinite;
 }
 
 /* =====================================
-   17. LOGIN HEART AND ORBITS
+   17. FLOATING HEART AND ORBITS
 ===================================== */
 
-.login-heart-scene {
-  width: 150px;
-  height: 150px;
-  margin: 0 auto 22px;
+.floating-heart-scene {
   position: relative;
+  width: 190px;
+  height: 165px;
+  margin: 5px auto 10px;
   display: grid;
   place-items: center;
-  perspective: 500px;
+  perspective: 600px;
 }
 
 .glowing-login-heart {
-  font-size: 76px;
+  position: relative;
+  z-index: 3;
   color: #ffacd8;
+  font-size: 88px;
+  line-height: 1;
   text-shadow:
-    0 0 15px #ffacd8,
-    0 0 35px #e86fcb,
-    0 0 65px #9d62ff;
-  animation: loginHeartBeat 2.5s ease-in-out infinite;
-}
-
-@keyframes loginHeartBeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
+    0 0 10px #fff0fa,
+    0 0 22px #ff9ed3,
+    0 0 48px #ed65c7,
+    0 0 85px #a64dff;
+  animation: loginHeartFloat 3s ease-in-out infinite;
 }
 
 .heart-orbit {
   position: absolute;
-  width: 125px;
-  height: 60px;
-  border: 1px solid #ffb5e655;
+  width: 145px;
+  height: 65px;
+  border: 1px solid #ffc5e955;
   border-radius: 50%;
+  box-shadow: 0 0 12px #ff9ed322;
+}
+
+.orbit-one {
   transform: rotate(-25deg);
-  animation: orbitSpin 9s linear infinite;
+  animation: orbitRotate 8s linear infinite;
 }
 
 .orbit-two {
-  width: 155px;
-  height: 75px;
-  transform: rotate(55deg);
-  border-color: #bd8cff55;
-  animation-direction: reverse;
+  width: 165px;
+  height: 85px;
+  border-color: #c69bff55;
+  transform: rotate(35deg);
+  animation: orbitRotateReverse 11s linear infinite;
 }
 
-@keyframes orbitSpin {
-  to { transform: rotate(335deg); }
+.orbit-star {
+  position: absolute;
+  z-index: 4;
+  color: #fff0bc;
+  text-shadow: 0 0 12px #ffe6a6;
+}
+
+.star-one {
+  top: 20px;
+  right: 23px;
+  animation: starBlink 2s ease-in-out infinite;
+}
+
+.star-two {
+  bottom: 18px;
+  left: 25px;
+  color: #ffb8e0;
+  animation: starBlink 2.5s ease-in-out infinite .5s;
+}
+
+.star-three {
+  top: 20px;
+  left: 30px;
+  font-size: 11px;
+  animation: starBlink 3s ease-in-out infinite 1s;
 }
 
 /* =====================================
    18. LOGIN TEXT
 ===================================== */
 
-.stardust-eyebrow {
-  color: #f3b9df;
+.login-eyebrow {
+  margin: 10px 0 14px;
   font-size: 9px;
-  letter-spacing: 4px;
-  margin-bottom: 12px;
+  letter-spacing: 3px;
 }
 
 .stardust-title {
+  color: #fff4fc;
   font-family: 'Cormorant Garamond', serif;
-  color: #fff2fc;
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.05;
+  font-size: clamp(39px, 8vw, 55px);
+  line-height: 1.08;
+  font-weight: 500;
+  text-shadow: 0 0 25px #ffb8e033;
 }
 
 .stardust-title span {
   display: block;
   color: #ffacd8;
   font-style: italic;
+  text-shadow: 0 0 25px #ff9ed355;
 }
 
 .stardust-description {
-  max-width: 330px;
-  margin: 18px auto 28px;
-  color: #d8c2e6;
+  max-width: 320px;
+  margin: 17px auto 27px;
+  color: #e0c9ed;
   font-size: 12px;
   line-height: 1.9;
 }
 
 /* =====================================
-   19. PASSWORD INPUT
+   19. PASSWORD FORM
 ===================================== */
 
+.stardust-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .password-label {
-  display: block;
-  margin-bottom: 10px;
-  text-align: left;
-  color: #e8cce9;
-  font-size: 10px;
-  letter-spacing: 1px;
+  color: #ffc5e8;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.password-label span {
+  color: #ffe5a9;
+  margin: 0 5px;
 }
 
 .password-shell {
-  width: 100%;
-  height: 62px;
-  padding: 0 16px;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  border: 1px solid #ffffff30;
-  border-radius: 16px;
-  background: #120b20aa;
-  transition: border-color .3s ease, box-shadow .3s ease;
+  width: 100%;
+  height: 59px;
+  padding: 0 15px;
+  border: 1px solid #e9a6df66;
+  border-radius: 50px;
+  background: linear-gradient(110deg, #160d27dd, #32173ddd);
+  box-shadow:
+    0 0 18px #c36bce20,
+    inset 0 0 15px #ffffff08;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
 }
 
 .password-shell:focus-within {
-  border-color: #ffacd8;
-  box-shadow: 0 0 25px #e879c933;
+  border-color: #ffb8e5;
+  box-shadow:
+    0 0 10px #ffacd855,
+    0 0 30px #d56bc755,
+    inset 0 0 18px #ffacd811;
+  transform: scale(1.015);
 }
 
-.password-shell > span {
-  color: #e7a8d5;
-  font-size: 17px;
+.password-heart {
+  flex-shrink: 0;
+  margin-right: 10px;
+  color: #ffacd8;
+  font-size: 23px;
+  text-shadow: 0 0 12px #ff9ed3;
 }
 
 #secretPassword {
   width: 100%;
   min-width: 0;
+  height: 100%;
+  padding: 0;
   border: none;
   outline: none;
   background: transparent;
-  color: white;
-  font-family: inherit;
-  font-size: 15px;
+  color: #fff2fc;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: 2px;
+  text-align: left;
+  caret-color: #ffacd8;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
 }
 
 #secretPassword::placeholder {
-  color: #a78bb7;
-  letter-spacing: 1px;
+  color: #bda5cb;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: .3px;
+}
+
+#secretPassword:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+.password-eye {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffacd844;
+  border-radius: 50%;
+  background: #ffffff0c;
+  color: #ffacd8;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.password-eye:active {
+  transform: scale(.88);
+  background: #ffacd822;
 }
 
 .password-hint {
-  margin-top: 9px;
-  text-align: left;
-  color: #bca4cc;
+  color: #c7acd8;
   font-size: 9px;
+  letter-spacing: .3px;
 }
 
 /* =====================================
-   20. UNLOCK BUTTON
+   20. MAGICAL UNLOCK BUTTON
 ===================================== */
 
 .stardust-unlock-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   width: 100%;
-  min-height: 59px;
-  margin-top: 22px;
-  border: 1px solid #ffb8e0;
-  border-radius: 16px;
-  background: linear-gradient(120deg, #a8499a, #7441a5);
+  min-height: 57px;
+  margin-top: 9px;
+  padding: 15px 18px;
+  overflow: hidden;
+  border: 1px solid #ffc2e6;
+  border-radius: 50px;
+  background: linear-gradient(
+    110deg,
+    #a846a0,
+    #b75eae,
+    #7950b6,
+    #a846a0
+  );
+  background-size: 200% 100%;
   color: white;
-  font-family: inherit;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
-  letter-spacing: 2px;
+  font-weight: 500;
+  letter-spacing: .7px;
   cursor: pointer;
-  box-shadow: 0 0 28px #d56bc744;
+  box-shadow:
+    0 0 20px #e879c966,
+    inset 0 1px 0 #ffffff45;
   transition: transform .3s ease, box-shadow .3s ease;
+  animation: buttonShimmer 5s ease infinite;
+}
+
+.stardust-unlock-button::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -45%;
+  width: 35%;
+  height: 300%;
+  background: #ffffff35;
+  transform: rotate(25deg);
+  transition: left .7s ease;
+}
+
+.stardust-unlock-button:hover::before {
+  left: 120%;
 }
 
 .stardust-unlock-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 40px #ed91d5aa;
+  box-shadow:
+    0 0 25px #ff9ed3aa,
+    0 0 50px #b65bc866;
+}
+
+.stardust-unlock-button:active {
+  transform: scale(.97);
+}
+
+.unlock-sparkle,
+.unlock-heart {
+  position: relative;
+  z-index: 1;
+  color: #fff0c4;
+  font-size: 18px;
+}
+
+.stardust-unlock-button span:nth-child(2) {
+  position: relative;
+  z-index: 1;
+}
+
+.stardust-unlock-button:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
 }
 
 /* =====================================
-   21. LOGIN FEEDBACK
+   21. LOGIN MESSAGES AND FOOTER
 ===================================== */
 
 .login-message {
   min-height: 20px;
-  margin-top: 15px;
-  color: #ffc2dc;
+  color: #ffd1e9;
   font-size: 11px;
+  line-height: 1.6;
 }
-
-.login-message.error {
-  color: #ff9eaf;
-}
-
-.login-message.success {
-  color: #b7f5d5;
-}
-
-/* =====================================
-   22. PRIVATE CONTENT
-===================================== */
-
-.private-content {
-  width: min(100%, 760px);
-  margin: 0 auto;
-  padding: 50px 25px;
-  text-align: center;
-}
-
-.private-content h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(35px, 7vw, 55px);
-  font-weight: 400;
-  color: #ffe8f7;
-}
-
-.private-content p {
-  color: #d8c2e6;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.private-content .surprise-button {
-  margin-top: 25px;
-}
-
-/* =====================================
-   23. LOGIN DECORATIONS
-===================================== */
 
 .login-bottom-decoration {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  color: #c6a9d8;
+  gap: 10px;
+  margin-top: 20px;
+  color: #d5b5e3;
   font-size: 9px;
-  letter-spacing: 2px;
+  letter-spacing: .5px;
 }
 
-.login-bottom-decoration span {
+.login-bottom-decoration span:first-child,
+.login-bottom-decoration span:last-child {
   color: #ffacd8;
+  font-size: 14px;
+}
+
+.back-button {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+  color: #d9b9e9;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .3s ease, transform .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button:hover {
+  color: #ffacd8;
+  transform: translateX(-3px);
 }
 
 /* =====================================
-   24. LOGIN MOBILE RESPONSIVENESS
+   22. PRIVATE BIRTHDAY WORLD
+===================================== */
+
+.private-page {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #54275f 0%, transparent 55%),
+    linear-gradient(145deg, #10091f, #251037 55%, #10091f);
+  animation: secretAppear 1s ease both;
+}
+
+.private-content {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px 20px;
+  border: 1px solid #ffffff18;
+  border-radius: 28px;
+  background: #ffffff08;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 0 60px #d56bc722;
+}
+
+.private-star {
+  color: #ffe6a6;
+  font-size: 48px;
+  margin-bottom: 15px;
+  animation: secretFloat 3s ease-in-out infinite;
+}
+
+.private-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.private-content h1 span {
+  display: block;
+  color: #ffacd8;
+  font-style: italic;
+  text-shadow: 0 0 25px #ff9ed355;
+}
+
+.private-description {
+  color: #e0c8ed;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.private-heart {
+  color: #ff9ed3;
+  font-size: 95px;
+  margin: 15px 0 30px;
+  text-shadow:
+    0 0 15px #ff9ed3,
+    0 0 40px #d65bc8,
+    0 0 80px #a64dff;
+  animation: heartFloat 3s ease-in-out infinite;
+}
+
+.private-content .surprise-button {
+  max-width: 310px;
+  width: 100%;
+}
+
+.private-note {
+  color: #c5a9d7;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+/* =====================================
+   23. LOGIN ANIMATIONS
+===================================== */
+
+@keyframes secretAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auroraMove {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(90px, 70px) scale(1.3);
+  }
+}
+
+@keyframes particleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(10px) scale(.7) rotate(0);
+  }
+  50% {
+    opacity: .85;
+    transform: translateY(-15px) scale(1.2) rotate(25deg);
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes loginHeartFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-7deg) scale(1);
+  }
+  50% {
+    transform: translateY(-13px) rotate(7deg) scale(1.08);
+  }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(-25deg); }
+  to { transform: rotate(335deg); }
+}
+
+@keyframes orbitRotateReverse {
+  from { transform: rotate(35deg); }
+  to { transform: rotate(-325deg); }
+}
+
+@keyframes starBlink {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+@keyframes buttonShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* =====================================
+   24. MOBILE LOGIN DESIGN
 ===================================== */
 
 @media (max-width: 600px) {
   .secret-page {
-    padding: 25px 15px;
+    padding: 22px 15px;
   }
 
   .stardust-card {
-    padding: 32px 22px;
+    max-width: 420px;
+    padding: 24px 20px 22px;
+    border-radius: 27px;
   }
 
-  .login-heart-scene {
-    width: 130px;
-    height: 130px;
+  .floating-heart-scene {
+    width: 175px;
+    height: 145px;
   }
 
   .glowing-login-heart {
-    font-size: 60px;
+    font-size: 78px;
   }
 
   .heart-orbit {
-    width: 110px;
-    height: 52px;
+    width: 135px;
+    height: 60px;
   }
 
   .orbit-two {
@@ -916,9 +1230,7 @@ button:focus-visible {
   .login-aurora,
   .stardust-unlock-button {
     animation: none !important;
-  }
-}
-
+     
 /* =====================================
    MOBILE PASSWORD INPUT ZOOM FIX
 ===================================== */
@@ -938,506 +1250,6 @@ button:focus-visible {
   }
 
 }
+     
+  
 
-/* =====================================
-   26. BIRTHDAY CAKE CUTTING EXPERIENCE
-===================================== */
-
-.cake-experience {
-  position: relative;
-  z-index: 6;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 32px 18px 24px;
-  text-align: center;
-  animation: cakeFadeIn .8s ease both;
-}
-
-.cake-experience[hidden] {
-  display: none !important;
-}
-
-.cake-topline {
-  color: #f4c7e5;
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-.cake-experience h1 {
-  color: #fff4fb;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 8vw, 58px);
-  font-weight: 500;
-  line-height: 1.05;
-  text-shadow: 0 0 28px #f4a5d544;
-}
-
-.cake-intro {
-  color: #dfc7e8;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.cake-stage {
-  position: relative;
-  width: min(100%, 560px);
-  height: 340px;
-  margin: 8px auto 0;
-  perspective: 900px;
-}
-
-.cake-glow {
-  position: absolute;
-  width: 76%;
-  height: 68%;
-  left: 12%;
-  top: 18%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #f3a2db35, #b878ff12 48%, transparent 72%);
-  filter: blur(18px);
-}
-
-.birthday-cake {
-  position: absolute;
-  width: 270px;
-  height: 180px;
-  left: 50%;
-  bottom: 65px;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 18px 15px #09051288);
-  transition: transform .8s ease;
-}
-
-.cake-top {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 58px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 48% 28%, #fff1e9 0 8%, #ffd3e4 9% 52%, #e89bbd 78%, #b75e91 100%);
-  border: 2px solid #ffe4ed;
-  box-shadow: inset 0 -8px 12px #a64d7933, 0 4px 10px #ffb7d533;
-}
-
-.cake-upper {
-  position: absolute;
-  z-index: 3;
-  left: 3px;
-  top: 27px;
-  width: 264px;
-  height: 62px;
-  background: linear-gradient(90deg,#b95f8b,#f2b5cc 20%,#ffe0e7 48%,#e9a1c0 78%,#a84d7b);
-  border-radius: 0 0 13px 13px;
-  box-shadow: inset 0 -10px 12px #8c3f682b;
-}
-
-.cake-filling {
-  position: absolute;
-  z-index: 2;
-  left: 5px;
-  top: 84px;
-  width: 260px;
-  height: 13px;
-  background: linear-gradient(90deg,#8d4169,#fff0e8 28%,#f6c6a8 50%,#fff0e8 76%,#8d4169);
-  border-radius: 3px;
-}
-
-.cake-lower {
-  position: absolute;
-  z-index: 1;
-  left: 5px;
-  top: 92px;
-  width: 260px;
-  height: 76px;
-  border-radius: 0 0 18px 18px;
-  background: linear-gradient(90deg,#a84e7d,#e89fbd 22%,#ffe0e7 50%,#df91b5 80%,#98436f);
-  box-shadow: inset 0 -12px 14px #81365c44;
-}
-
-.cake-lower::before {
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  top:-5px;
-  height:15px;
-  border-radius:50%;
-  background:linear-gradient(90deg,#d884aa,#fff0f2 50%,#d884aa);
-}
-
-.cake-icing-drip {
-  position:absolute;
-  top:36px;
-  width:17px;
-  height:25px;
-  background:linear-gradient(90deg,#d47da4,#ffe2e9);
-  border-radius:0 0 12px 12px;
-}
-
-.drip-one {
-  left:46px;
-  height:22px;
-}
-
-.drip-two {
-  left:125px;
-  height:30px;
-}
-
-.drip-three {
-  right:42px;
-  height:20px;
-}
-
-.cake-berry {
-  position:absolute;
-  top:12px;
-  width:12px;
-  height:12px;
-  border-radius:50% 50% 45% 45%;
-  background:radial-gradient(circle at 35% 25%,#ffb6c7,#b51f59 72%);
-  box-shadow:0 2px 4px #7b1d4c66;
-}
-
-.berry-one {
-  left:65px;
-}
-
-.berry-two {
-  left:129px;
-  top:5px;
-}
-
-.berry-three {
-  right:64px;
-}
-
-.cake-plate {
-  position:absolute;
-  width:330px;
-  height:35px;
-  left:50%;
-  bottom:48px;
-  transform:translateX(-50%);
-  border-radius:50%;
-  background:linear-gradient(180deg,#fff5fc,#c9a8d9 52%,#785b91);
-  box-shadow:0 12px 24px #07030d88, inset 0 3px 5px #fff;
-}
-
-.cake-candles {
-  position:absolute;
-  z-index:5;
-  left:50%;
-  bottom:239px;
-  transform:translateX(-50%);
-  display:flex;
-  gap:38px;
-}
-
-.cake-candle {
-  position:relative;
-  display:block;
-  width:9px;
-  height:48px;
-  border-radius:3px;
-  background:repeating-linear-gradient(135deg,#fff1f8 0 6px,#d78ab6 6px 10px);
-  box-shadow:inset -2px 0 3px #87436b44;
-}
-
-.cake-candle i {
-  position:absolute;
-  width:12px;
-  height:18px;
-  left:-1.5px;
-  top:-19px;
-  border-radius:50% 50% 50% 0;
-  transform:rotate(-45deg);
-  background:radial-gradient(ellipse at 60% 65%,#fffbd1 0 16%,#ffd56e 35%,#ff8b4d 70%,transparent 73%);
-  filter:drop-shadow(0 0 8px #ffb64d);
-  animation:candleFlicker .8s ease-in-out infinite alternate;
-}
-
-.cake-knife {
-  position:absolute;
-  z-index:8;
-  width:145px;
-  height:13px;
-  top:86px;
-  right:5%;
-  transform:rotate(-34deg) translateX(0);
-  transform-origin:80% 50%;
-  opacity:0;
-  pointer-events:none;
-}
-
-.cake-knife::before {
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  width:102px;
-  height:10px;
-  background:linear-gradient(180deg,#fff,#aeb8ca 55%,#667286);
-  clip-path:polygon(0 0,100% 0,82% 100%,0 100%);
-  border-radius:2px;
-  box-shadow:0 2px 5px #0005;
-}
-
-.cake-knife span {
-  position:absolute;
-  right:0;
-  top:-4px;
-  width:48px;
-  height:18px;
-  border-radius:5px 9px 9px 5px;
-  background:linear-gradient(90deg,#67405d,#b77b9d,#56314f);
-}
-
-.cake-slice {
-  position:absolute;
-  z-index:6;
-  left:50%;
-  top:12px;
-  width:80px;
-  height:155px;
-  opacity:0;
-  transform:translateX(-50%) scale(.9);
-  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .5s ease;
-}
-
-.slice-top {
-  height:31px;
-  border-radius:50%;
-  background:linear-gradient(90deg,#e99ebd,#fff0f2,#d987ac);
-  border:1px solid #ffe6ef;
-}
-
-.slice-cream {
-  height:13px;
-  background:#fff0df;
-}
-
-.slice-base {
-  height:108px;
-  background:linear-gradient(90deg,#a64d78,#f4b7cd,#a64d78);
-  clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
-}
-
-.cake-sparkles {
-  position:absolute;
-  bottom:14px;
-  width:100%;
-  color:#f6c9e6;
-  font-size:18px;
-  letter-spacing:5px;
-  opacity:.7;
-}
-
-.cake-stage.cutting .cake-knife {
-  opacity:1;
-  animation:knifeCut 1.35s .2s ease-in-out forwards;
-}
-
-.cake-stage.cutting .cake-slice {
-  opacity:1;
-  transform:translate(78px,8px) rotate(9deg) scale(1);
-}
-
-.cake-stage.cutting .birthday-cake {
-  transform:translateX(-50%) scale(.985);
-}
-
-.cake-stage.cutting .cake-candle i {
-  animation:none;
-  opacity:.25;
-}
-
-.cake-stage.celebrating .cake-slice {
-  transform:translate(94px,12px) rotate(12deg) scale(1.02);
-}
-
-.cake-celebration-message {
-  min-height:64px;
-  margin:0 auto 6px;
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-
-.cake-celebration-message.show {
-  opacity:1;
-  transform:translateY(0);
-}
-
-.cake-celebration-message span {
-  display:block;
-  color:#ffe0f0;
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(28px,6vw,40px);
-  text-shadow:0 0 22px #ff9ed377;
-}
-
-.cake-celebration-message small {
-  display:block;
-  margin-top:3px;
-  color:#d9c0e8;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-.cake-controls {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:12px;
-  margin-top:8px;
-}
-
-.cake-start-button {
-  max-width:280px;
-  width:100%;
-}
-
-.cake-replay-button {
-  border:1px solid #eeb6df66;
-  border-radius:30px;
-  padding:11px 20px;
-  color:#ffe6f7;
-  background:#ffffff0b;
-  font:inherit;
-  font-size:11px;
-}
-
-.cake-volume-control {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  color:#d9c0e8;
-  font-size:10px;
-}
-
-.cake-volume-control input {
-  width:100px;
-  accent-color:#f1a9d3;
-}
-
-.cake-small-note {
-  color:#bda6cf;
-  font-size:10px;
-  margin-top:10px;
-}
-
-.cake-back-button {
-  margin-top:8px;
-}
-
-@keyframes candleFlicker {
-  from {
-    transform:rotate(-48deg) scale(.92);
-    opacity:.85;
-  }
-  to {
-    transform:rotate(-38deg) scale(1.08);
-    opacity:1;
-  }
-}
-
-@keyframes knifeCut {
-  0% {
-    transform:rotate(-34deg) translate(0,0);
-  }
-  45% {
-    transform:rotate(18deg) translate(-105px,65px);
-  }
-  100% {
-    transform:rotate(18deg) translate(-100px,65px);
-    opacity:.08;
-  }
-}
-
-@keyframes cakeFadeIn {
-  from {
-    opacity:0;
-    transform:translateY(14px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-@media (max-width:600px) {
-  .cake-experience {
-    padding:28px 12px 18px;
-  }
-
-  .cake-stage {
-    height:300px;
-    transform:scale(.92);
-    transform-origin:top center;
-    margin-bottom:-15px;
-    width:108%;
-    margin-left:-4%;
-  }
-
-  .birthday-cake {
-    transform:translateX(-50%) scale(.86);
-    bottom:60px;
-  }
-
-  .cake-candles {
-    bottom:225px;
-    gap:32px;
-  }
-
-  .cake-plate {
-    width:300px;
-    bottom:44px;
-  }
-
-  .cake-knife {
-    right:-1%;
-  }
-
-  .cake-stage.cutting .birthday-cake {
-    transform:translateX(-50%) scale(.84);
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .cake-candle i,
-  .cake-experience {
-    animation:none !important;
-  }
-
-  .cake-stage.cutting .cake-knife {
-    animation:none;
-    opacity:.2;
-  }
-}
-
-.cake-confetti-piece {
-  position:fixed;
-  z-index:9999;
-  top:-18px;
-  width:7px;
-  height:12px;
-  border-radius:2px;
-  pointer-events:none;
-  animation:cakeConfettiFall var(--fall-time) cubic-bezier(.2,.65,.35,1) forwards;
-}
-
-@keyframes cakeConfettiFall {
-  0% {
-    transform:translate3d(0,-20px,0) rotate(0deg);
-    opacity:1;
-  }
-  100% {
-    transform:translate3d(var(--drift),110vh,0) rotate(720deg);
-    opacity:0;
-  }
-}
