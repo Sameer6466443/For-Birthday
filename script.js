@@ -1,6 +1,7 @@
+
 /* =========================================
    FOR BANI — MAGICAL BIRTHDAY EXPERIENCE
-   COMPLETE VERSION + MAGICAL STAR TRAIL
+   COMPLETE VERSION + SUPABASE SECRET DOOR
    ========================================= */
 
 const starsContainer = document.querySelector(".stars");
@@ -95,7 +96,7 @@ if (starsContainer) {
       animation:twinkle ${2 + Math.random() * 4}s infinite ease-in-out;
     `;
 
-    starsContainer.appendChild(star);
+    starsContainer?.appendChild(star);
   }
 }
 
@@ -108,7 +109,6 @@ function createShootingStar() {
   if (!starsContainer) return;
 
   const star = document.createElement("span");
-
   star.className = "shooting-star";
 
   star.style.cssText = `
@@ -124,7 +124,6 @@ function createShootingStar() {
   `;
 
   starsContainer.appendChild(star);
-
   setTimeout(() => star.remove(), 1600);
 }
 
@@ -138,7 +137,6 @@ setInterval(createShootingStar, 2200);
 const flowerStyles = document.createElement("style");
 
 flowerStyles.textContent = `
-
   .falling-flower {
     position:absolute;
     top:-70px;
@@ -281,7 +279,6 @@ function createFlower() {
   flower.style.animationDuration = (9 + Math.random() * 7) + "s";
 
   petalsContainer.appendChild(flower);
-
   setTimeout(() => flower.remove(), 17000);
 }
 
@@ -296,7 +293,6 @@ function createRosePetal() {
   rose.style.animationDuration = (8 + Math.random() * 7) + "s";
 
   petalsContainer.appendChild(rose);
-
   setTimeout(() => rose.remove(), 16000);
 }
 
@@ -311,7 +307,6 @@ setInterval(createRosePetal, 850);
 const tapEffectStyles = document.createElement("style");
 
 tapEffectStyles.textContent = `
-
   .tap-heart {
     position:fixed;
     z-index:99999;
@@ -377,14 +372,12 @@ tapEffectStyles.textContent = `
 
 document.head.appendChild(tapEffectStyles);
 
-
 let lastTapEffect = 0;
 
 function createTapEffect(x, y) {
   const now = Date.now();
 
   if (now - lastTapEffect < 65) return;
-
   lastTapEffect = now;
 
   const hearts = ["♥", "♡", "❤", "💕"];
@@ -410,7 +403,6 @@ function createTapEffect(x, y) {
     heart.style.setProperty("--rotation", rotation + "deg");
 
     document.body.appendChild(heart);
-
     setTimeout(() => heart.remove(), 1250);
   }
 
@@ -432,7 +424,6 @@ function createTapEffect(x, y) {
     );
 
     document.body.appendChild(sparkle);
-
     setTimeout(() => sparkle.remove(), 900);
   }
 }
@@ -445,7 +436,6 @@ function createTapEffect(x, y) {
 const longPressStyles = document.createElement("style");
 
 longPressStyles.textContent = `
-
   .hold-heart-wrap {
     position:fixed;
     z-index:100000;
@@ -530,7 +520,6 @@ longPressStyles.textContent = `
 
 document.head.appendChild(longPressStyles);
 
-
 const LONG_PRESS_DELAY = 550;
 const LONG_PRESS_MOVE_LIMIT = 18;
 
@@ -558,7 +547,6 @@ function showChargingHeart(x, y) {
   wrap.appendChild(heart);
 
   document.body.appendChild(wrap);
-
   holdElement = wrap;
 }
 
@@ -581,11 +569,8 @@ function createHeartExplosion(x, y) {
   ];
 
   const colors = [
-    "#ff80bd",
-    "#ffc3e5",
-    "#d8a2ff",
-    "#fff0fa",
-    "#ffb6d9"
+    "#ff80bd", "#ffc3e5", "#d8a2ff",
+    "#fff0fa", "#ffb6d9"
   ];
 
   for (let i = 0; i < particles.length; i++) {
@@ -599,7 +584,6 @@ function createHeartExplosion(x, y) {
 
     particle.style.left = x + "px";
     particle.style.top = y + "px";
-
     particle.style.color = colors[Math.floor(Math.random() * colors.length)];
     particle.style.fontSize = (12 + Math.random() * 19) + "px";
 
@@ -612,12 +596,10 @@ function createHeartExplosion(x, y) {
     );
 
     document.body.appendChild(particle);
-
     setTimeout(() => particle.remove(), 950);
   }
 
   const flash = document.createElement("span");
-
   flash.className = "tap-sparkle";
   flash.style.width = "15px";
   flash.style.height = "15px";
@@ -625,7 +607,6 @@ function createHeartExplosion(x, y) {
   flash.style.top = y + "px";
 
   document.body.appendChild(flash);
-
   setTimeout(() => flash.remove(), 900);
 }
 
@@ -643,6 +624,9 @@ function startLongPress(event) {
     return;
   }
 
+  // Don't trigger the hold effect while using the password field.
+  if (event.target.closest("input, textarea")) return;
+
   activePointer = {
     id: event.pointerId,
     startX: event.clientX,
@@ -652,7 +636,6 @@ function startLongPress(event) {
   };
 
   longPressTriggered = false;
-
   clearLongPress();
 
   longPressTimer = setTimeout(() => {
@@ -684,7 +667,6 @@ function moveLongPress(event) {
 
     activePointer = null;
     longPressTriggered = false;
-
     return;
   }
 
@@ -725,7 +707,6 @@ function cancelLongPress(event) {
   }
 }
 
-
 document.addEventListener("pointerdown", startLongPress, {
   passive: true
 });
@@ -750,7 +731,6 @@ document.addEventListener("pointercancel", cancelLongPress, {
 const starTrailStyles = document.createElement("style");
 
 starTrailStyles.textContent = `
-
   .magic-trail-star {
     position:fixed;
     z-index:99998;
@@ -783,7 +763,6 @@ starTrailStyles.textContent = `
       opacity:1;
       transform:translate(-50%,-50%) scale(1.2) rotate(0deg);
     }
-
     100% {
       opacity:0;
       transform:translate(
@@ -796,13 +775,9 @@ starTrailStyles.textContent = `
 
 document.head.appendChild(starTrailStyles);
 
-
 const trailColors = [
-  "#ff9ed6",
-  "#d8a5ff",
-  "#ffffff",
-  "#ffc6e8",
-  "#bba2ff"
+  "#ff9ed6", "#d8a5ff", "#ffffff",
+  "#ffc6e8", "#bba2ff"
 ];
 
 let lastTrailTime = 0;
@@ -810,14 +785,12 @@ let lastTrailTime = 0;
 function createMagicTrail(x, y, force = false) {
   const now = Date.now();
 
-  // A 24ms interval gives a denser, smoother trail on both devices.
   if (!force && now - lastTrailTime < 24) return;
-
   lastTrailTime = now;
 
   const star = document.createElement("span");
-
   star.className = "magic-trail-star";
+
   star.style.left = x + "px";
   star.style.top = y + "px";
 
@@ -832,28 +805,25 @@ function createMagicTrail(x, y, force = false) {
   );
 
   document.body.appendChild(star);
-
   setTimeout(() => star.remove(), 900);
 }
 
 
-// DESKTOP: smooth mouse trail
-// MOBILE: touch events are handled separately below so finger movement
-// continues to create stars even when the browser emits touch events.
+// Desktop mouse trail
 document.addEventListener("pointermove", event => {
   if (event.pointerType === "touch") return;
 
   createMagicTrail(event.clientX, event.clientY);
 }, { passive: true });
 
-// MOBILE: create a star as soon as the finger touches the screen.
+
+// Mobile touch trail
 document.addEventListener("touchstart", event => {
   for (const touch of event.changedTouches) {
     createMagicTrail(touch.clientX, touch.clientY, true);
   }
 }, { passive: true });
 
-// MOBILE: keep creating stars for the entire time the finger moves.
 document.addEventListener("touchmove", event => {
   for (const touch of event.changedTouches) {
     createMagicTrail(touch.clientX, touch.clientY);
@@ -866,15 +836,8 @@ document.addEventListener("touchmove", event => {
 // =========================================
 
 function moveGlow(x, y) {
-  document.documentElement.style.setProperty(
-    "--mouse-x",
-    x + "px"
-  );
-
-  document.documentElement.style.setProperty(
-    "--mouse-y",
-    y + "px"
-  );
+  document.documentElement.style.setProperty("--mouse-x", x + "px");
+  document.documentElement.style.setProperty("--mouse-y", y + "px");
 }
 
 document.addEventListener("mousemove", event => {
@@ -915,16 +878,10 @@ function updateMusicDisplay() {
   }
 }
 
-
-// INITIAL DURATION DISPLAY
-
 if (durationDisplay) {
-  durationDisplay.textContent =
-    formatTime(FALLBACK_DURATION);
+  durationDisplay.textContent = formatTime(FALLBACK_DURATION);
 }
 
-
-// PLAY AND PAUSE
 
 if (musicToggle && homeSong) {
   musicToggle.addEventListener("click", async () => {
@@ -941,8 +898,6 @@ if (musicToggle && homeSong) {
   });
 }
 
-
-// PLAY EVENTS
 
 if (homeSong) {
   homeSong.addEventListener("play", () => {
@@ -974,8 +929,6 @@ if (homeSong) {
 }
 
 
-// SEEK THROUGH THE SONG
-
 if (musicProgress && homeSong) {
   musicProgress.addEventListener("input", () => {
     const duration = getSongDuration();
@@ -989,7 +942,284 @@ if (musicProgress && homeSong) {
 
 
 // =========================================
-// 11. READY
+// 11. SUPABASE SECRET DOOR CONNECTION
 // =========================================
 
-console.log("For Bani — Magical Birthday World Ready ❤️✨");
+const BIRTHDAY_SUPABASE_URL =
+  "https://dfhitwpjwdhzevraftut.supabase.co";
+
+const BIRTHDAY_SUPABASE_KEY =
+  "sb_publishable_w2LeDdIMeq_I-VG8ALR_bQ_ryH7whbb";
+
+const BIRTHDAY_FUNCTION_URL =
+  BIRTHDAY_SUPABASE_URL + "/functions/v1/birthday-gate";
+
+
+const birthdayHomepage = document.getElementById("homepage");
+const birthdayLoginPage = document.getElementById("loginPage");
+const birthdayPrivatePage = document.getElementById("privatePage");
+
+const birthdayEnterButton = document.getElementById("enterButton");
+const birthdayBackButton = document.getElementById("backHomeButton");
+const birthdayLoginForm = document.getElementById("loginForm");
+
+const birthdayPasswordInput =
+  document.getElementById("secretPassword");
+
+const birthdayLoginMessage =
+  document.getElementById("loginMessage");
+
+const birthdayUnlockButton =
+  document.getElementById("unlockButton");
+
+const birthdaySecretDoor =
+  document.getElementById("secretDoor");
+
+const birthdayLogoutButton =
+  document.getElementById("logoutButton");
+
+const birthdayExploreButton =
+  document.getElementById("exploreButton");
+
+const birthdayPrivateNote =
+  document.querySelector(".private-note");
+
+const BIRTHDAY_SESSION_KEY = "bani_birthday_session";
+
+
+/* PAGE NAVIGATION */
+
+function showBirthdayPage(page) {
+  birthdayHomepage.hidden = page !== "home";
+  birthdayLoginPage.hidden = page !== "login";
+  birthdayPrivatePage.hidden = page !== "private";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+/* OPEN SECRET DOOR SCREEN */
+
+if (birthdayEnterButton) {
+  birthdayEnterButton.addEventListener("click", () => {
+    if (homeSong) {
+      homeSong.pause();
+    }
+
+    if (birthdayLoginMessage) {
+      birthdayLoginMessage.textContent = "";
+    }
+
+    if (birthdayPasswordInput) {
+      birthdayPasswordInput.value = "";
+    }
+
+    showBirthdayPage("login");
+  });
+}
+
+
+/* RETURN TO HOMEPAGE */
+
+if (birthdayBackButton) {
+  birthdayBackButton.addEventListener("click", () => {
+    showBirthdayPage("home");
+  });
+}
+
+
+/* AUTOMATIC UPPERCASE INPUT */
+
+if (birthdayPasswordInput) {
+  birthdayPasswordInput.addEventListener("input", () => {
+    const start = birthdayPasswordInput.selectionStart;
+    const end = birthdayPasswordInput.selectionEnd;
+
+    birthdayPasswordInput.value =
+      birthdayPasswordInput.value.toUpperCase();
+
+    birthdayPasswordInput.setSelectionRange(start, end);
+  });
+}
+
+
+/* SUPABASE REQUEST */
+
+async function birthdayGateRequest(data) {
+  const response = await fetch(BIRTHDAY_FUNCTION_URL, {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": BIRTHDAY_SUPABASE_KEY,
+      "Authorization": "Bearer " + BIRTHDAY_SUPABASE_KEY
+    },
+
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.error || "Something went wrong."
+    );
+  }
+
+  return result;
+}
+
+
+/* DOOR UNLOCK ANIMATION */
+
+function openBirthdayDoor() {
+  const doorFrame =
+    birthdaySecretDoor?.querySelector(".door-frame");
+
+  if (doorFrame) {
+    doorFrame.style.transition =
+      "transform 1.2s ease, opacity 1.2s ease";
+
+    doorFrame.style.transform = "rotateY(-100deg)";
+    doorFrame.style.opacity = "0.2";
+  }
+
+  setTimeout(() => {
+    showBirthdayPage("private");
+
+    if (doorFrame) {
+      doorFrame.style.transition = "";
+      doorFrame.style.transform = "";
+      doorFrame.style.opacity = "";
+    }
+  }, 1200);
+}
+
+
+/* PASSWORD LOGIN */
+
+if (birthdayLoginForm) {
+  birthdayLoginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const password =
+      birthdayPasswordInput.value.trim().toUpperCase();
+
+    if (!password) {
+      birthdayLoginMessage.textContent =
+        "Please enter your secret star code.";
+      return;
+    }
+
+    birthdayUnlockButton.disabled = true;
+    birthdayUnlockButton.textContent =
+      "Unlocking your world... ✨";
+
+    birthdayLoginMessage.textContent =
+      "Checking your secret code...";
+
+    try {
+      const result = await birthdayGateRequest({
+        action: "login",
+        password: password
+      });
+
+      if (!result.success || !result.token) {
+        throw new Error("Unable to unlock the door.");
+      }
+
+      sessionStorage.setItem(
+        BIRTHDAY_SESSION_KEY,
+        result.token
+      );
+
+      birthdayLoginMessage.textContent =
+        "The magic is beginning... ♡";
+
+      openBirthdayDoor();
+
+    } catch (error) {
+      console.error("Birthday login error:", error);
+
+      birthdayLoginMessage.textContent =
+        error.message === "Failed to fetch"
+          ? "Connection problem. Please try again."
+          : error.message;
+
+    } finally {
+      birthdayUnlockButton.disabled = false;
+      birthdayUnlockButton.textContent =
+        "Unlock My Little World ♡";
+    }
+  });
+}
+
+
+/* VERIFY EXISTING SESSION */
+
+async function checkBirthdaySession() {
+  const token = sessionStorage.getItem(
+    BIRTHDAY_SESSION_KEY
+  );
+
+  if (!token) return;
+
+  try {
+    const result = await birthdayGateRequest({
+      action: "verify",
+      token: token
+    });
+
+    if (result.authorized) {
+      showBirthdayPage("private");
+    } else {
+      sessionStorage.removeItem(BIRTHDAY_SESSION_KEY);
+      showBirthdayPage("home");
+    }
+
+  } catch (error) {
+    console.error("Session verification error:", error);
+
+    sessionStorage.removeItem(BIRTHDAY_SESSION_KEY);
+    showBirthdayPage("home");
+  }
+}
+
+
+/* LOCK THE PRIVATE WORLD */
+
+if (birthdayLogoutButton) {
+  birthdayLogoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem(BIRTHDAY_SESSION_KEY);
+    showBirthdayPage("home");
+  });
+}
+
+
+/* EXPLORE BUTTON */
+
+if (birthdayExploreButton) {
+  birthdayExploreButton.addEventListener("click", () => {
+    if (birthdayPrivateNote) {
+      birthdayPrivateNote.textContent =
+        "Your birthday surprises are waiting to be added. ♡";
+    }
+  });
+}
+
+
+/* INITIAL SESSION CHECK */
+
+checkBirthdaySession();
+
+
+// =========================================
+// 12. READY
+// =========================================
+
+console.log(
+  "For Bani — Magical Birthday World + Supabase Ready ❤️✨"
+);
