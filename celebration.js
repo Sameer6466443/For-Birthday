@@ -1,4 +1,3 @@
-
 /* =========================================
    FOR BANI — CUTE WISH + CAKE CELEBRATION
    Homepage, login and existing theme untouched.
@@ -895,7 +894,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (finalMessage) finalMessage.hidden = true;
 
-    stage.classList.remove("cake-enter", "candles-out", "cake-cut");
+    stage.classList.remove("cake-enter", "candles-out", "cake-cut", "cake-cut-ready");
+    stage.querySelectorAll(".cake-cut-half, .cake-cut-knife, .cake-cut-crumb")
+      .forEach(element => element.remove());
 
     if (guitarSong) {
       guitarSong.pause();
@@ -1172,6 +1173,165 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(fragment);
   }
 
+
+  /*
+   * Build two visible cake halves from the existing cake elements.
+   * This keeps the original HTML structure intact while making the cut
+   * visibly split the cake on screen.
+   */
+  function prepareCakeCutAnimation() {
+    stage.querySelectorAll(".cake-cut-half, .cake-cut-knife, .cake-cut-crumb")
+      .forEach(element => element.remove());
+
+    const stageRect = stage.getBoundingClientRect();
+
+    const makeHalf = (source, side, layer) => {
+      if (!source) return null;
+
+      const rect = source.getBoundingClientRect();
+      const half = source.cloneNode(true);
+      half.classList.add("cake-cut-half", `cake-cut-${layer}-${side}`);
+      half.removeAttribute("id");
+      half.setAttribute("aria-hidden", "true");
+
+      Object.assign(half.style, {
+        position: "absolute",
+        left: `${rect.left - stageRect.left}px`,
+        top: `${rect.top - stageRect.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+        margin: "0",
+        pointerEvents: "none",
+        boxSizing: "border-box"
+      });
+
+      half.style.clipPath = side === "left"
+        ? "inset(0 50% 0 0)"
+        : "inset(0 0 0 50%)";
+
+      stage.appendChild(half);
+      return half;
+    };
+
+    const body = stage.querySelector(".cake-body");
+    const top = stage.querySelector(".cake-top");
+
+    if (!body) {
+      console.warn("Cake cutting: .cake-body was not found.");
+      return;
+    }
+
+    makeHalf(body, "left", "body");
+    makeHalf(body, "right", "body");
+    if (top) {
+      makeHalf(top, "left", "top");
+      makeHalf(top, "right", "top");
+    }
+
+    const knife = document.createElement("div");
+    knife.className = "cake-cut-knife";
+    knife.setAttribute("aria-hidden", "true");
+    stage.appendChild(knife);
+
+    for (let i = 0; i < 12; i++) {
+      const crumb = document.createElement("span");
+      crumb.className = "cake-cut-crumb";
+      crumb.setAttribute("aria-hidden", "true");
+      crumb.style.setProperty("--crumb-x", `${(Math.random() - 0.5) * 100}px`);
+      crumb.style.setProperty("--crumb-y", `${-15 - Math.random() * 55}px`);
+      crumb.style.setProperty("--crumb-delay", `${Math.random() * 0.18}s`);
+      stage.appendChild(crumb);
+    }
+
+    stage.classList.add("cake-cut-ready");
+  }
+
+  if (!document.getElementById("cakeCutAnimationStyles")) {
+    const cutStyles = document.createElement("style");
+    cutStyles.id = "cakeCutAnimationStyles";
+    cutStyles.textContent = `
+      #cakeStage { isolation: isolate; }
+      #cakeStage.cake-cut-ready > .cake-body,
+      #cakeStage.cake-cut-ready > .cake-top { opacity: 0 !important; }
+      #cakeStage .cake-cut-half {
+        z-index: 8;
+        transform-origin: center center;
+        will-change: transform, opacity;
+      }
+      #cakeStage .cake-cut-body-left {
+        animation: cakeCutLeft 1.45s cubic-bezier(.2,.75,.25,1) forwards;
+      }
+      #cakeStage .cake-cut-body-right {
+        animation: cakeCutRight 1.45s cubic-bezier(.2,.75,.25,1) forwards;
+      }
+      #cakeStage .cake-cut-top-left {
+        z-index: 10;
+        animation: cakeCutTopLeft 1.45s cubic-bezier(.2,.75,.25,1) forwards;
+      }
+      #cakeStage .cake-cut-top-right {
+        z-index: 10;
+        animation: cakeCutTopRight 1.45s cubic-bezier(.2,.75,.25,1) forwards;
+      }
+      #cakeStage .cake-cut-knife {
+        position: absolute;
+        z-index: 15;
+        left: 50%;
+        top: 13%;
+        width: 3px;
+        height: 72%;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #fff, #c9d0df 45%, #fff);
+        box-shadow: 0 0 8px rgba(255,255,255,.65);
+        transform: translateX(-50%) rotate(18deg) scaleY(0);
+        transform-origin: top center;
+        animation: cakeKnifeSlice .8s ease-in-out .08s forwards;
+        pointer-events: none;
+      }
+      #cakeStage .cake-cut-crumb {
+        position: absolute;
+        z-index: 16;
+        left: 50%;
+        top: 54%;
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        background: #ffd2a6;
+        opacity: 0;
+        pointer-events: none;
+        animation: cakeCrumbPop .7s ease-out .35s forwards;
+        animation-delay: var(--crumb-delay);
+      }
+      @keyframes cakeCutLeft {
+        to { transform: translate(-17px, 5px) rotate(-7deg); }
+      }
+      @keyframes cakeCutRight {
+        to { transform: translate(17px, 5px) rotate(7deg); }
+      }
+      @keyframes cakeCutTopLeft {
+        to { transform: translate(-19px, -2px) rotate(-8deg); }
+      }
+      @keyframes cakeCutTopRight {
+        to { transform: translate(19px, -2px) rotate(8deg); }
+      }
+      @keyframes cakeKnifeSlice {
+        0% { transform: translateX(-50%) rotate(18deg) scaleY(0); }
+        55% { transform: translateX(-50%) rotate(18deg) scaleY(1); }
+        100% { transform: translateX(-50%) rotate(18deg) scaleY(0); opacity: 0; }
+      }
+      @keyframes cakeCrumbPop {
+        0% { opacity: 0; transform: translate(0,0) scale(.4); }
+        20% { opacity: 1; }
+        100% { opacity: 0; transform: translate(var(--crumb-x), var(--crumb-y)) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #cakeStage .cake-cut-half,
+        #cakeStage .cake-cut-knife,
+        #cakeStage .cake-cut-crumb { animation-duration: .01ms !important; }
+      }
+    `;
+    document.head.appendChild(cutStyles);
+  }
+
   /* Cake cutting — guitar music only */
   if (cutButton) {
     cutButton.addEventListener("click", () => {
@@ -1180,6 +1340,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cakeCut = true;
       cutButton.hidden = true;
 
+      prepareCakeCutAnimation();
       stage.classList.add("cake-cut");
 
       instruction.textContent =
