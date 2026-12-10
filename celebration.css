@@ -43,6 +43,13 @@
   width: 285px; height: 20px; transform: translateX(-50%); border-radius: 50%;
   background: rgba(5,1,14,.48); filter: blur(12px);
 }
+/* Keep the original HTML cake layers visible when the stage enters. */
+.cake-stage.cake-enter .cake-body,
+.cake-stage.cake-enter .cake-top {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
 .cake-stage.cake-enter { animation: cakeEntrance 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
 .cake-sparkle { position: absolute; color: #ffdbf0; text-shadow: 0 0 12px #ff9ed3, 0 0 25px #b98aff; animation: cakeTwinkle 2s ease-in-out infinite; pointer-events: none; }
 .cake-sparkle-one { left: 9%; top: 24%; font-size: 25px; }
