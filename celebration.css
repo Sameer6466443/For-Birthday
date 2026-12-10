@@ -1,4 +1,3 @@
-
 /* Birthday cake celebration — polished galaxy dessert scene.
    All selectors are namespaced with cake- so the existing site theme stays untouched. */
 .cake-page[hidden] { display: none !important; }
@@ -104,9 +103,93 @@
   background: linear-gradient(180deg, #fff0fa 0%, #e7c4e8 42%, #a978b5 100%);
   border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 20px #0005, 0 0 22px #e7a1d544, inset 0 2px 4px #fff;
 }
-.cake-stage.cake-cut .cake-body { animation: cakeCut .8s ease forwards; }
-.cake-stage.cake-cut .cake-top { animation: cakeTopSplit .8s ease forwards; }
-.cake-stage.cake-cut .cake-candles { opacity: 0; transition: opacity .3s ease; }
+/* Real cake split: the JavaScript creates clipped left/right copies of both layers. */
+.cake-stage.cake-cut .cake-body:not(.cake-cut-piece),
+.cake-stage.cake-cut .cake-top:not(.cake-cut-piece) {
+  opacity: 0;
+}
+.cake-stage .cake-cut-piece {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cake-stage .cake-body.cake-cut-piece {
+  z-index: 3;
+  bottom: 50px;
+  transform-origin: center bottom;
+  animation: cakeHalfSettle .9s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.cake-stage .cake-top.cake-cut-piece {
+  z-index: 4;
+  bottom: 176px;
+  transform-origin: center center;
+  animation: cakeTopHalfSettle .9s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.cake-stage .cake-cut-piece.cake-cut-left {
+  margin-left: -127.5px;
+  clip-path: inset(0 50% 0 0);
+}
+.cake-stage .cake-cut-piece.cake-cut-right {
+  margin-left: -127.5px;
+  clip-path: inset(0 0 0 50%);
+}
+.cake-stage .cake-body.cake-cut-piece.cake-cut-left {
+  animation-name: cakeHalfLeft;
+}
+.cake-stage .cake-body.cake-cut-piece.cake-cut-right {
+  animation-name: cakeHalfRight;
+}
+.cake-stage .cake-top.cake-cut-piece.cake-cut-left {
+  animation-name: cakeTopLeft;
+}
+.cake-stage .cake-top.cake-cut-piece.cake-cut-right {
+  animation-name: cakeTopRight;
+}
+.cake-stage.cake-cut .cake-candles {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.cake-cut-knife {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 78px;
+  width: 7px;
+  height: 145px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(90deg, #9c8cae, #fff8ff 48%, #b7a4c5);
+  box-shadow: 0 0 12px rgba(255,220,244,.5);
+  transform-origin: 50% 8px;
+  animation: cakeKnifeSlice .72s ease-in forwards;
+  pointer-events: none;
+}
+.cake-cut-knife::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -34px;
+  width: 15px;
+  height: 42px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(90deg, #6e3d75, #e5a6d4, #754276);
+  box-shadow: 0 0 9px rgba(255,170,220,.28);
+}
+.cake-cut-crumb {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 205px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe0ef;
+  box-shadow: 0 0 8px rgba(255,200,230,.65);
+  pointer-events: none;
+  animation: cakeCrumbScatter .85s ease-out var(--crumb-delay) forwards;
+}
 .cake-instruction {
   min-height: 26px; margin: 8px auto 14px; color: #ffe0f1; font-size: 14px;
   font-weight: 600; letter-spacing: .15px; text-shadow: 0 0 18px rgba(255,166,215,.18);
@@ -129,8 +212,37 @@
 @keyframes cakeEntrance { 0% { opacity: 0; transform: translateY(45px) scale(.78); } 65% { opacity: 1; transform: translateY(-8px) scale(1.035); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes candleFlicker { from { transform: rotate(-5deg) scale(.96); } to { transform: rotate(5deg) scale(1.05); } }
 @keyframes cakeTwinkle { 0%,100% { opacity: .35; transform: scale(.75) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(20deg); } }
-@keyframes cakeCut { 0%,100% { transform: skew(0); } 35% { transform: skew(-5deg) translateX(-7px); } 70% { transform: skew(5deg) translateX(7px); } }
-@keyframes cakeTopSplit { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px) rotate(3deg); } }
+@keyframes cakeHalfSettle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cakeHalfLeft {
+  0% { transform: translateX(0) translateY(0) rotate(0) scale(var(--cake-half-scale, 1)); }
+  35% { transform: translateX(-4px) translateY(1px) rotate(-1deg) scale(var(--cake-half-scale, 1)); }
+  100% { transform: translateX(-17px) translateY(7px) rotate(-5deg) scale(var(--cake-half-scale, 1)); }
+}
+@keyframes cakeHalfRight {
+  0% { transform: translateX(0) translateY(0) rotate(0) scale(var(--cake-half-scale, 1)); }
+  35% { transform: translateX(4px) translateY(1px) rotate(1deg) scale(var(--cake-half-scale, 1)); }
+  100% { transform: translateX(17px) translateY(7px) rotate(5deg) scale(var(--cake-half-scale, 1)); }
+}
+@keyframes cakeTopHalfSettle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cakeTopLeft {
+  0% { transform: translateX(0) translateY(0) rotate(0); }
+  100% { transform: translateX(-20px) translateY(-4px) rotate(-8deg); }
+}
+@keyframes cakeTopRight {
+  0% { transform: translateX(0) translateY(0) rotate(0); }
+  100% { transform: translateX(20px) translateY(-4px) rotate(8deg); }
+}
+@keyframes cakeKnifeSlice {
+  0% { opacity: 0; transform: translateX(46px) rotate(32deg); }
+  18% { opacity: 1; }
+  58% { transform: translateX(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateX(-5px) translateY(78px) rotate(-8deg); }
+}
+@keyframes cakeCrumbScatter {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--crumb-x), calc(35px + var(--crumb-y))) scale(.25); }
+}
 @keyframes cakeMessageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes cakeConfettiFall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); opacity: .1; } }
 @media (max-width: 480px) {
@@ -145,7 +257,12 @@
   .cake-instruction { padding: 0 8px; font-size: 12px; }
   .cake-actions { gap: 10px; }
   .cake-action-button { width: min(100%, 300px); }
+  .cake-stage .cake-body.cake-cut-piece { --cake-half-scale: .92; }
+  .cake-stage .cake-top.cake-cut-piece { bottom: 158px; }
+  .cake-stage .cake-cut-knife { top: 63px; height: 135px; }
+  .cake-stage .cake-cut-crumb { top: 185px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cake-page, .cake-stage.cake-enter, .cake-sparkle, .flame { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .cake-stage .cake-cut-piece, .cake-cut-knife, .cake-cut-crumb { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
