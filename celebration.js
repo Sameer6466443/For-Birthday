@@ -1180,7 +1180,10 @@ document.addEventListener("DOMContentLoaded", () => {
    * never opens on an empty plate. Existing cake markup is left untouched.
    */
   function ensureVisibleCake() {
-    if (stage.querySelector(".cake-body")) return;
+    // Always provide a visible fallback cake. Some existing .cake-body
+    // elements are present in the HTML but hidden by old CSS, so checking
+    // only whether the element exists can leave the plate empty.
+    if (stage.querySelector(".birthday-fallback-cake-body")) return;
 
     if (!document.getElementById("birthdayFallbackCakeStyles")) {
       const fallbackStyles = document.createElement("style");
@@ -1188,7 +1191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fallbackStyles.textContent = `
         #cakeStage { position: relative; min-height: 230px; overflow: visible; }
         #cakeStage > .birthday-fallback-cake-body {
-          position: absolute; z-index: 3; left: 25%; bottom: 20%;
+          position: absolute; z-index: 30; left: 25%; bottom: 20%;
           width: 50%; height: 34%; min-height: 64px; box-sizing: border-box;
           border: 2px solid rgba(255,225,245,.82); border-radius: 13px 13px 18px 18px;
           background: linear-gradient(90deg, #b95f9a 0%, #f2a8d4 18%, #d879b5 52%, #a94d91 100%);
@@ -1200,7 +1203,7 @@ document.addEventListener("DOMContentLoaded", () => {
           background: linear-gradient(180deg, #fff0fa, #f4b9df 75%, #e58bc5);
         }
         #cakeStage > .birthday-fallback-cake-top {
-          position: absolute; z-index: 4; left: 25%; bottom: 48%;
+          position: absolute; z-index: 31; left: 25%; bottom: 48%;
           width: 50%; height: 15%; min-height: 27px; box-sizing: border-box;
           border: 2px solid rgba(255,238,250,.95); border-radius: 50%;
           background: radial-gradient(ellipse at 35% 25%, #fff7fd, #ffc8e8 58%, #e88bc7);
@@ -1229,7 +1232,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const top = document.createElement("div");
     top.className = "cake-top birthday-fallback-cake-top";
     top.setAttribute("aria-hidden", "true");
-    stage.append(body, top);
+    // Put the fallback first so cake-cutting finds and animates it even
+    // when the page has an older, invisible .cake-body element.
+    stage.prepend(body, top);
   }
 
   ensureVisibleCake();
