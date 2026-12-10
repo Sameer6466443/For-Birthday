@@ -1032,6 +1032,23 @@ document.addEventListener("DOMContentLoaded", () => {
         loadingScreen.hidden = true;
 
         stage.hidden = false;
+
+        // Remove the replacement cake from older versions and restore the
+        // original cake elements already present in index.html.
+        stage.querySelectorAll(".birthday-fallback-cake-body, .birthday-fallback-cake-top")
+          .forEach(element => element.remove());
+        stage.classList.remove("cake-cut", "cake-cut-ready", "candles-out");
+        stage.querySelectorAll(".cake-body, .cake-top").forEach(element => {
+          element.hidden = false;
+          element.style.removeProperty("display");
+          element.style.removeProperty("visibility");
+          element.style.removeProperty("opacity");
+          element.style.removeProperty("z-index");
+        });
+        stage.style.removeProperty("opacity");
+        stage.style.removeProperty("visibility");
+        stage.classList.remove("cake-enter");
+        void stage.offsetWidth;
         stage.classList.add("cake-enter");
 
         if (instruction) {
@@ -1175,71 +1192,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /*
-   * Some versions of the homepage contain the plate but omit the actual
-   * cake markup. Add a self-contained cake in that case so the celebration
-   * never opens on an empty plate. Existing cake markup is left untouched.
-   */
-  function ensureVisibleCake() {
-    // Always provide a visible fallback cake. Some existing .cake-body
-    // elements are present in the HTML but hidden by old CSS, so checking
-    // only whether the element exists can leave the plate empty.
-    if (stage.querySelector(".birthday-fallback-cake-body")) return;
-
-    if (!document.getElementById("birthdayFallbackCakeStyles")) {
-      const fallbackStyles = document.createElement("style");
-      fallbackStyles.id = "birthdayFallbackCakeStyles";
-      fallbackStyles.textContent = `
-        #cakeStage { position: relative; min-height: 230px; overflow: visible; }
-        #cakeStage > .birthday-fallback-cake-body {
-          position: absolute; z-index: 30; left: 25%; bottom: 20%;
-          width: 50%; height: 34%; min-height: 64px; box-sizing: border-box;
-          border: 2px solid rgba(255,225,245,.82); border-radius: 13px 13px 18px 18px;
-          background: linear-gradient(90deg, #b95f9a 0%, #f2a8d4 18%, #d879b5 52%, #a94d91 100%);
-          box-shadow: inset 0 8px 0 rgba(255,235,248,.25), 0 8px 18px rgba(18,5,30,.3);
-        }
-        #cakeStage > .birthday-fallback-cake-body::before {
-          content: ""; position: absolute; left: -2px; right: -2px; top: -8px;
-          height: 17px; border: 2px solid rgba(255,238,250,.9); border-radius: 50%;
-          background: linear-gradient(180deg, #fff0fa, #f4b9df 75%, #e58bc5);
-        }
-        #cakeStage > .birthday-fallback-cake-top {
-          position: absolute; z-index: 31; left: 25%; bottom: 48%;
-          width: 50%; height: 15%; min-height: 27px; box-sizing: border-box;
-          border: 2px solid rgba(255,238,250,.95); border-radius: 50%;
-          background: radial-gradient(ellipse at 35% 25%, #fff7fd, #ffc8e8 58%, #e88bc7);
-          box-shadow: 0 2px 8px rgba(255,186,225,.3);
-        }
-        #cakeStage > .birthday-fallback-cake-top::before {
-          content: "✦  ♥  ✦"; position: absolute; inset: 0; display: grid;
-          place-items: center; color: #b64f91; font-size: clamp(9px, 2.5vw, 15px);
-          letter-spacing: 2px; text-shadow: 0 1px rgba(255,255,255,.7);
-        }
-        #cakeStage > .birthday-fallback-cake-body,
-        #cakeStage > .birthday-fallback-cake-top { pointer-events: none; }
-        #cakeStage.candles-out > .birthday-fallback-cake-top::before { content: "✦  ♡  ✦"; }
-        @media (max-width: 420px) {
-          #cakeStage { min-height: 205px; }
-          #cakeStage > .birthday-fallback-cake-body { left: 21%; width: 58%; }
-          #cakeStage > .birthday-fallback-cake-top { left: 21%; width: 58%; }
-        }
-      `;
-      document.head.appendChild(fallbackStyles);
-    }
-
-    const body = document.createElement("div");
-    body.className = "cake-body birthday-fallback-cake-body";
-    body.setAttribute("aria-label", "Pink birthday cake");
-    const top = document.createElement("div");
-    top.className = "cake-top birthday-fallback-cake-top";
-    top.setAttribute("aria-hidden", "true");
-    // Put the fallback first so cake-cutting finds and animates it even
-    // when the page has an older, invisible .cake-body element.
-    stage.prepend(body, top);
-  }
-
-  ensureVisibleCake();
-
-  /*
    * Build two visible cake halves from the existing cake elements.
    * This keeps the original HTML structure intact while making the cut
    * visibly split the cake on screen.
@@ -1278,8 +1230,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return half;
     };
 
-    const body = stage.querySelector(".cake-body");
-    const top = stage.querySelector(".cake-top");
+    const body = stage.querySelector(".cake-body:not(.birthday-fallback-cake-body)");
+    const top = stage.querySelector(".cake-top:not(.birthday-fallback-cake-top)");
+
+    [body, top].filter(Boolean).forEach(element => {
+      element.hidden = false;
+      element.style.removeProperty("display");
+      element.style.removeProperty("visibility");
+      element.style.removeProperty("opacity");
+    });
 
     if (!body) {
       console.warn("Cake cutting: .cake-body was not found.");
@@ -1342,11 +1301,13 @@ document.addEventListener("DOMContentLoaded", () => {
         z-index: 15;
         left: 50%;
         top: 13%;
-        width: 3px;
+        width: 8px;
         height: 72%;
-        border-radius: 8px;
-        background: linear-gradient(90deg, #fff, #c9d0df 45%, #fff);
-        box-shadow: 0 0 8px rgba(255,255,255,.65);
+        border: 1px solid rgba(255,255,255,.85);
+        border-radius: 3px 3px 8px 8px;
+        clip-path: polygon(8% 0, 92% 0, 82% 88%, 50% 100%, 18% 88%);
+        background: linear-gradient(90deg, #8f9bad, #fff 42%, #d3dbe8 72%, #fff);
+        box-shadow: 0 0 10px rgba(255,255,255,.75);
         transform: translateX(-50%) rotate(18deg) scaleY(0);
         transform-origin: top center;
         animation: cakeKnifeSlice .8s ease-in-out .08s forwards;
