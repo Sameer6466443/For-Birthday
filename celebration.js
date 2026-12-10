@@ -1078,33 +1078,98 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function launchConfetti(amount) {
+  /*
+   * Continuous birthday decoration rain.
+   * A fixed pool of lightweight elements keeps the page smooth
+   * instead of creating hundreds of new DOM nodes at once.
+   */
+  let birthdayRainStarted = false;
+
+  function launchConfetti() {
+    if (birthdayRainStarted) return;
+    birthdayRainStarted = true;
+
+    if (!document.getElementById("birthdayRainStyles")) {
+      const rainStyles = document.createElement("style");
+      rainStyles.id = "birthdayRainStyles";
+      rainStyles.textContent = `
+        .birthday-rain-piece {
+          position: fixed;
+          z-index: 9998;
+          top: -35px;
+          left: 0;
+          display: block;
+          width: var(--rain-width);
+          height: var(--rain-height);
+          border-radius: var(--rain-radius);
+          opacity: 0;
+          pointer-events: none;
+          will-change: transform, opacity;
+          animation: birthdayRainFall var(--rain-duration) linear var(--rain-delay) infinite;
+        }
+
+        @keyframes birthdayRainFall {
+          0% {
+            transform: translate3d(0, -5vh, 0) rotate(0deg);
+            opacity: 0;
+          }
+          7% {
+            opacity: var(--rain-opacity);
+          }
+          90% {
+            opacity: var(--rain-opacity);
+          }
+          100% {
+            transform: translate3d(var(--rain-drift), 110vh, 0) rotate(var(--rain-spin));
+            opacity: 0;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .birthday-rain-piece {
+            animation-duration: 18s;
+          }
+        }
+      `;
+      document.head.appendChild(rainStyles);
+    }
+
     const colors = [
       "#ffacd8", "#bd8cff", "#fff1c9",
-      "#f58bc5", "#d9c2ff"
+      "#f58bc5", "#d9c2ff", "#ffd7ed",
+      "#e8c5ff"
     ];
 
-    for (let i = 0; i < amount; i++) {
+    // 90 continuously recycled decorations for a steady, lighter rain.
+    const decorationCount = 90;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < decorationCount; i++) {
       const piece = document.createElement("span");
-      piece.className = "cake-confetti";
+      piece.className = "birthday-rain-piece";
+
+      const shape = i % 5;
+      const width = shape === 0 ? 5 : shape === 1 ? 7 : 4 + Math.random() * 4;
+      const height = shape === 0 ? 13 : shape === 1 ? 7 : 8 + Math.random() * 8;
+
       piece.style.left = Math.random() * 100 + "vw";
       piece.style.background = colors[i % colors.length];
-      piece.style.setProperty(
-        "--drift",
-        ((Math.random() - 0.5) * 220) + "px"
-      );
-      piece.style.setProperty(
-        "--spin",
-        (Math.random() * 900 + 360) + "deg"
-      );
-      piece.style.setProperty(
-        "--fall-time",
-        (2.8 + Math.random() * 2.7) + "s"
-      );
+      piece.style.borderRadius = shape === 1 ? "50%" : "2px";
+      piece.style.width = width + "px";
+      piece.style.height = height + "px";
+      piece.style.setProperty("--rain-width", width + "px");
+      piece.style.setProperty("--rain-height", height + "px");
+      piece.style.setProperty("--rain-radius", shape === 1 ? "50%" : "2px");
+      piece.style.setProperty("--rain-duration", (6.5 + Math.random() * 3.5) + "s");
+      piece.style.setProperty("--rain-delay", (-Math.random() * 9) + "s");
+      piece.style.setProperty("--rain-drift", ((Math.random() - 0.5) * 150) + "px");
+      piece.style.setProperty("--rain-spin", (360 + Math.random() * 900) + "deg");
+      piece.style.setProperty("--rain-opacity", (0.65 + Math.random() * 0.3).toFixed(2));
 
-      document.body.appendChild(piece);
-      setTimeout(() => piece.remove(), 5700);
+      fragment.appendChild(piece);
     }
+
+    document.body.appendChild(fragment);
   }
 
   /* Cake cutting — guitar music only */
@@ -1120,7 +1185,7 @@ document.addEventListener("DOMContentLoaded", () => {
       instruction.textContent =
         "A little celebration, made with all my love. ♡";
 
-      launchConfetti(1430);
+      launchConfetti();
 
       if (guitarSong) {
         guitarSong.currentTime = 0;
