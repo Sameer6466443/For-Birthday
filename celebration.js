@@ -218,10 +218,12 @@ document.addEventListener("DOMContentLoaded", () => {
       border: 1px solid rgba(255,190,226,.55);
       border-radius: 30px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255,196,229,.22), transparent 48%),
+        radial-gradient(circle at 50% 0%, rgba(255,196,229,.24), transparent 48%),
+        radial-gradient(circle at 100% 100%, rgba(178,137,255,.12), transparent 42%),
         linear-gradient(145deg, #392047, #211632 72%);
       box-shadow: 0 20px 75px rgba(0,0,0,.48),
-                  0 0 35px rgba(255,151,211,.19);
+                  0 0 35px rgba(255,151,211,.22),
+                  inset 0 1px 0 rgba(255,255,255,.10);
       text-align: center;
       transform: translateY(22px) scale(.91);
       transition: transform .35s cubic-bezier(.2,.8,.2,1);
@@ -246,30 +248,41 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     .birthday-popup-heart {
-      display: block;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
       margin: 0 auto 10px;
-      color: #ffacd8;
-      font-size: 48px;
-      line-height: 1.2;
-      filter: drop-shadow(0 0 13px rgba(255,132,199,.5));
-      animation: birthdayHeartBeat 1.3s ease-in-out infinite;
+      border: 1px solid rgba(255,203,232,.34);
+      border-radius: 50%;
+      color: #ffd0e9;
+      background: radial-gradient(circle, rgba(255,173,218,.18), rgba(255,173,218,.035) 72%);
+      font-size: 43px;
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(255,132,199,.7);
+      box-shadow: 0 0 25px rgba(255,132,199,.13), inset 0 0 15px rgba(255,255,255,.06);
+      animation: birthdayHeartBeat 1.6s ease-in-out infinite;
     }
 
     .birthday-popup-card h3 {
       margin: 0 0 13px;
-      color: #ffd0e9;
+      color: #ffe0f0;
       font-family: 'Dancing Script', cursive;
       font-size: 36px;
       font-weight: 700;
+      line-height: 1.15;
+      text-shadow: 0 0 18px rgba(255,166,215,.22);
     }
 
     .birthday-popup-card p {
       margin: 0;
-      color: #f5e5f3;
+      color: #f7eaf5;
       font-family: 'Nunito', sans-serif;
       font-size: 14px;
       font-weight: 600;
       line-height: 1.85;
+      text-wrap: pretty;
     }
 
     .birthday-popup-button {
@@ -277,15 +290,26 @@ document.addEventListener("DOMContentLoaded", () => {
       min-height: 48px;
       margin-top: 23px;
       padding: 11px 15px;
-      border: 0;
+      border: 1px solid rgba(255,255,255,.42);
       border-radius: 50px;
-      color: #542648;
-      background: linear-gradient(110deg, #ffd2e9, #e9c4ff);
-      box-shadow: 0 7px 20px rgba(255,165,216,.2);
+      color: #512747;
+      background: linear-gradient(110deg, #ffe0ef 0%, #f4c9ee 52%, #dfd0ff 100%);
+      box-shadow: 0 8px 23px rgba(255,165,216,.24), inset 0 1px 0 rgba(255,255,255,.65);
       font-family: 'Nunito', sans-serif;
       font-size: 13px;
       font-weight: 800;
+      letter-spacing: .15px;
       cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .birthday-popup-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 27px rgba(255,165,216,.32), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .birthday-popup-button:active {
+      transform: scale(.98);
     }
 
     .birthday-popup-sparkle {
@@ -317,8 +341,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     .birthday-wish-success {
+      position: relative;
       padding: 12px 3px 5px;
       text-align: center;
+      animation: birthdaySuccessReveal .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .birthday-success-kicker {
+      margin: 0 0 10px;
+      color: #d9b9ee;
+      font-family: 'Nunito', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+    }
+
+    .birthday-success-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 10px;
+      color: #eac3ed;
+      font-size: 13px;
+      text-shadow: 0 0 12px rgba(255,177,220,.55);
+    }
+
+    .birthday-success-ornament::before,
+    .birthday-success-ornament::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,195,229,.62));
+    }
+
+    .birthday-success-ornament::after {
+      transform: rotate(180deg);
+    }
+
+    @keyframes birthdaySuccessReveal {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .birthday-wish-success[hidden],
@@ -329,27 +393,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     .birthday-success-heart {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       color: #ffc3e5;
-      font-size: 43px;
-      animation: birthdayHeartBeat 1.4s ease-in-out infinite;
+      font-size: 45px;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(255,150,211,.55);
+      animation: birthdayHeartBeat 1.6s ease-in-out infinite;
       filter: drop-shadow(0 0 12px rgba(255,150,211,.4));
     }
 
     .birthday-success-title {
-      margin: 0 0 10px;
-      color: #ffd0e9;
+      margin: 0 0 11px;
+      color: #ffe0f0;
       font-family: 'Dancing Script', cursive;
       font-size: 35px;
       line-height: 1.2;
+      text-shadow: 0 0 17px rgba(255,166,215,.2);
     }
 
     .birthday-success-copy {
-      margin: 0;
-      color: #e8d8ef;
+      max-width: 340px;
+      margin: 0 auto;
+      color: #eee0f2;
       font-family: 'Nunito', sans-serif;
       font-size: 13px;
-      line-height: 1.8;
+      font-weight: 600;
+      line-height: 1.85;
+      text-wrap: pretty;
     }
 
     /* Full-screen magical transition */
@@ -509,6 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
     @media (prefers-reduced-motion: reduce) {
       .birthday-popup-heart,
       .birthday-success-heart,
+      .birthday-wish-success,
       .birthday-loading-orbit,
       .birthday-loading-core,
       .birthday-loading-float {
@@ -527,7 +598,6 @@ document.addEventListener("DOMContentLoaded", () => {
   wishBox.className = "birthday-wish-box";
   wishBox.innerHTML = `
     <h2 class="birthday-wish-heading">A little wish, just for you ♡</h2>
-
     <p class="birthday-wish-subtitle">
       Before the birthday magic begins, tell the universe one thing
       your heart wishes for. ✨
@@ -569,11 +639,14 @@ document.addEventListener("DOMContentLoaded", () => {
   successPanel.className = "birthday-wish-success";
   successPanel.hidden = true;
   successPanel.innerHTML = `
+    <p class="birthday-success-kicker">A wish made under the stars</p>
+    <span class="birthday-success-ornament" aria-hidden="true">✧</span>
     <span class="birthday-success-heart" aria-hidden="true">♡</span>
-    <h2 class="birthday-success-title">Your wish is safe, Bani!</h2>
+    <h2 class="birthday-success-title">The stars heard you, Bani...</h2>
     <p class="birthday-success-copy">
-      A little wish has reached the stars. Now, there's something special
-      waiting for you. Are you ready, birthday girl? ♡
+      Your little wish has found its place in this universe.
+      And now, a birthday surprise is waiting to unfold.
+      Ready to make a little magic, birthday girl?
     </p>
   `;
   wishBox.appendChild(successPanel);
@@ -600,16 +673,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <span class="birthday-popup-heart">♡</span>
 
-      <h3 id="birthdayPopupTitle">Ohooo, Bani! 😏</h3>
+      <h3 id="birthdayPopupTitle">Ohooo, Bani!</h3>
 
       <p>
         Madam, you can't just look this cute, skip the wish and
         expect the magic to happen! At least give me one little
-        wish to work with. 😂💕
+        wish to work with.
       </p>
 
       <button type="button" class="birthday-popup-button">
-        Okay, I'll make a wish 💕
+        Alright, let me make a wish
       </button>
     </div>
   `;
