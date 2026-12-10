@@ -1,3 +1,4 @@
+
 /* =========================================
    FOR BANI — CUTE WISH + CAKE CELEBRATION
    Homepage, login and existing theme untouched.
@@ -753,6 +754,83 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  /*
+   * A short applause sound for the candle-blowing moment.
+   * It is synthesized locally so no extra audio file or network request is needed.
+   */
+  let applauseAudioContext = null;
+
+  function playApplauseSound() {
+    try {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return;
+
+      if (!applauseAudioContext) {
+        applauseAudioContext = new AudioContextClass();
+      }
+
+      const context = applauseAudioContext;
+
+      const playClap = (when, volume) => {
+        const duration = 0.12 + Math.random() * 0.055;
+        const frameCount = Math.ceil(context.sampleRate * duration);
+        const noiseBuffer = context.createBuffer(
+          1,
+          frameCount,
+          context.sampleRate
+        );
+        const channel = noiseBuffer.getChannelData(0);
+
+        for (let i = 0; i < frameCount; i++) {
+          const fade = Math.pow(1 - i / frameCount, 2.2);
+          channel[i] = (Math.random() * 2 - 1) * fade;
+        }
+
+        const noise = context.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = context.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1450 + Math.random() * 850;
+        filter.Q.value = 0.7;
+
+        const gain = context.createGain();
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(volume, when + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(context.destination);
+
+        noise.start(when);
+        noise.stop(when + duration);
+      };
+
+      const playApplauseBurst = () => {
+        const begin = context.currentTime + 0.03;
+        for (let i = 0; i < 13; i++) {
+          playClap(
+            begin + i * (0.105 + Math.random() * 0.045),
+            0.22 + Math.random() * 0.13
+          );
+        }
+      };
+
+      if (context.state === "suspended") {
+        context.resume().then(playApplauseBurst).catch(error => {
+          console.warn("Applause audio unavailable:", error);
+        });
+      } else {
+        playApplauseBurst();
+      }
+    } catch (error) {
+      console.warn("Applause audio unavailable:", error);
+    }
+  }
+
   let wishSaved = false;
   let candlesBlown = false;
   let cakeCut = false;
@@ -985,6 +1063,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!wishSaved || candlesBlown) return;
 
       candlesBlown = true;
+      playApplauseSound();
       stage.classList.add("candles-out");
 
       blowButton.hidden = true;
@@ -1041,7 +1120,7 @@ document.addEventListener("DOMContentLoaded", () => {
       instruction.textContent =
         "A little celebration, made with all my love. ♡";
 
-      launchConfetti(260);
+      launchConfetti(1430);
 
       if (guitarSong) {
         guitarSong.currentTime = 0;
@@ -1057,6 +1136,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showFinalMessage() {
     if (!finalMessage || !finalMessage.hidden) return;
+
+    // The guitar song belongs only to the cake-cutting celebration.
+    if (guitarSong) {
+      guitarSong.pause();
+      guitarSong.currentTime = 0;
+    }
 
     if (finalTimer) clearTimeout(finalTimer);
     finalTimer = null;
