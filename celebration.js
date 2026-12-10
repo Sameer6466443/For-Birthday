@@ -316,9 +316,207 @@ document.addEventListener("DOMContentLoaded", () => {
       display: none !important;
     }
 
+    .birthday-wish-success {
+      padding: 12px 3px 5px;
+      text-align: center;
+    }
+
+    .birthday-wish-success[hidden],
+    .birthday-wish-form[hidden],
+    .birthday-loading-screen[hidden] {
+      display: none !important;
+    }
+
+    .birthday-success-heart {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffc3e5;
+      font-size: 43px;
+      animation: birthdayHeartBeat 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(255,150,211,.4));
+    }
+
+    .birthday-success-title {
+      margin: 0 0 10px;
+      color: #ffd0e9;
+      font-family: 'Dancing Script', cursive;
+      font-size: 35px;
+      line-height: 1.2;
+    }
+
+    .birthday-success-copy {
+      margin: 0;
+      color: #e8d8ef;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* Full-screen magical transition */
+    .birthday-loading-screen {
+      position: fixed;
+      z-index: 1000000;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+      box-sizing: border-box;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(135,74,160,.36), transparent 48%),
+        radial-gradient(ellipse at 15% 10%, rgba(255,129,195,.13), transparent 40%),
+        linear-gradient(145deg, #10091f, #21102f 55%, #10091f);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+
+    .birthday-loading-screen.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .birthday-loading-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 390px);
+      text-align: center;
+    }
+
+    .birthday-loading-orbit {
+      position: relative;
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 27px;
+      border: 1px solid rgba(255,194,229,.22);
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(231,143,208,.12), inset 0 0 30px rgba(231,143,208,.08);
+      animation: birthdayOrbit 8s linear infinite;
+    }
+
+    .birthday-loading-orbit::before,
+    .birthday-loading-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(255,205,235,.32);
+      border-radius: 50%;
+    }
+
+    .birthday-loading-orbit::after {
+      inset: 27px;
+      border-style: solid;
+      border-color: rgba(191,160,255,.28);
+    }
+
+    .birthday-loading-core {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #ffd0e9;
+      font-size: 54px;
+      text-shadow: 0 0 25px rgba(255,156,214,.75);
+      animation: birthdayCorePulse 1.6s ease-in-out infinite;
+    }
+
+    .birthday-loading-title {
+      margin: 0 0 11px;
+      color: #ffd4eb;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(31px, 8vw, 39px);
+      font-weight: 700;
+    }
+
+    .birthday-loading-message {
+      min-height: 27px;
+      margin: 0 0 25px;
+      color: #e8d9f1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .birthday-progress-track {
+      width: min(100%, 285px);
+      height: 7px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid rgba(255,211,239,.2);
+      border-radius: 30px;
+      background: rgba(255,255,255,.09);
+    }
+
+    .birthday-progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #e9a5d7, #ffd4e9, #c9b4ff);
+      box-shadow: 0 0 15px rgba(255,176,221,.6);
+    }
+
+    .birthday-loading-screen.show .birthday-progress-fill {
+      animation: birthdayProgress 4s linear forwards;
+    }
+
+    .birthday-loading-caption {
+      margin: 15px 0 0;
+      color: rgba(235,215,245,.68);
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .birthday-loading-float {
+      position: absolute;
+      z-index: 1;
+      bottom: -45px;
+      color: rgba(255,190,225,.55);
+      pointer-events: none;
+      animation: birthdayFloatUp 4.5s ease-in infinite;
+    }
+
+    .birthday-loading-float:nth-child(1) { left: 8%; font-size: 21px; animation-delay: 0s; }
+    .birthday-loading-float:nth-child(2) { left: 22%; font-size: 14px; animation-delay: .8s; }
+    .birthday-loading-float:nth-child(3) { left: 76%; font-size: 23px; animation-delay: .3s; }
+    .birthday-loading-float:nth-child(4) { left: 90%; font-size: 16px; animation-delay: 1.2s; }
+    .birthday-loading-float:nth-child(5) { left: 48%; font-size: 13px; animation-delay: 1.6s; }
+
+    @keyframes birthdayOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes birthdayCorePulse {
+      0%, 100% { transform: scale(.94); opacity: .85; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    @keyframes birthdayProgress {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes birthdayFloatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      15% { opacity: .8; }
+      85% { opacity: .7; }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .birthday-popup-heart {
+      .birthday-popup-heart,
+      .birthday-success-heart,
+      .birthday-loading-orbit,
+      .birthday-loading-core,
+      .birthday-loading-float {
         animation: none;
+      }
+      .birthday-loading-screen.show .birthday-progress-fill {
+        animation: none;
+        width: 100%;
       }
     }
   `;
@@ -361,6 +559,25 @@ document.addEventListener("DOMContentLoaded", () => {
   stage.before(wishBox);
   stage.hidden = true;
 
+  const wishForm = document.createElement("div");
+  wishForm.className = "birthday-wish-form";
+  wishForm.innerHTML = wishBox.innerHTML;
+  wishBox.innerHTML = "";
+  wishBox.appendChild(wishForm);
+
+  const successPanel = document.createElement("div");
+  successPanel.className = "birthday-wish-success";
+  successPanel.hidden = true;
+  successPanel.innerHTML = `
+    <span class="birthday-success-heart" aria-hidden="true">♡</span>
+    <h2 class="birthday-success-title">Your wish is safe, Bani!</h2>
+    <p class="birthday-success-copy">
+      A little wish has reached the stars. Now, there's something special
+      waiting for you. Are you ready, birthday girl? ♡
+    </p>
+  `;
+  wishBox.appendChild(successPanel);
+
   const wishInput = wishBox.querySelector("#baniBirthdayWish");
   const wishSubmit = wishBox.querySelector("#birthdayWishSubmit");
   const status = wishBox.querySelector("#birthdayWishStatus");
@@ -401,6 +618,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const popupClose = popupOverlay.querySelector(".birthday-popup-close");
   const popupOkay = popupOverlay.querySelector(".birthday-popup-button");
+
+  /* Full-screen transition shown only after she taps Begin */
+  const loadingScreen = document.createElement("div");
+  loadingScreen.className = "birthday-loading-screen";
+  loadingScreen.hidden = true;
+  loadingScreen.setAttribute("aria-hidden", "true");
+  loadingScreen.innerHTML = `
+    <span class="birthday-loading-float" aria-hidden="true">♡</span>
+    <span class="birthday-loading-float" aria-hidden="true">✧</span>
+    <span class="birthday-loading-float" aria-hidden="true">♡</span>
+    <span class="birthday-loading-float" aria-hidden="true">✦</span>
+    <span class="birthday-loading-float" aria-hidden="true">♡</span>
+    <div class="birthday-loading-card" role="status" aria-live="polite">
+      <div class="birthday-loading-orbit">
+        <div class="birthday-loading-core">♡</div>
+      </div>
+      <h2 class="birthday-loading-title">A little magic for you</h2>
+      <p class="birthday-loading-message" id="birthdayLoadingMessage">
+        Preparing something special for you...
+      </p>
+      <div class="birthday-progress-track">
+        <div class="birthday-progress-fill"></div>
+      </div>
+      <p class="birthday-loading-caption">Made with love, just for Bani</p>
+    </div>
+  `;
+  document.body.appendChild(loadingScreen);
+
+  let loadingTimer = null;
+  let messageTimerOne = null;
+  let messageTimerTwo = null;
 
   function openWishPopup() {
     popupOverlay.hidden = false;
@@ -462,7 +710,18 @@ document.addEventListener("DOMContentLoaded", () => {
     popupOverlay.setAttribute("aria-hidden", "true");
 
     wishBox.hidden = false;
+    wishForm.hidden = false;
+    successPanel.hidden = true;
     stage.hidden = true;
+
+    loadingScreen.classList.remove("show");
+    loadingScreen.hidden = true;
+    loadingScreen.setAttribute("aria-hidden", "true");
+
+    if (loadingTimer) clearTimeout(loadingTimer);
+    if (messageTimerOne) clearTimeout(messageTimerOne);
+    if (messageTimerTwo) clearTimeout(messageTimerTwo);
+    loadingTimer = messageTimerOne = messageTimerTwo = null;
 
     if (intro) {
       intro.textContent =
@@ -475,7 +734,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Your birthday wish is waiting. ♡";
     }
 
-    startButton.hidden = false;
+    startButton.hidden = true;
     startButton.disabled = false;
     startButton.textContent = "Begin the surprise ♡";
 
@@ -552,36 +811,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     wishSubmit.disabled = true;
     wishSubmit.textContent = "Sending your wish to the stars... ✨";
-    startButton.disabled = true;
-    startButton.textContent = "Saving your wish... ♡";
     status.textContent = "A little magic is on its way...";
 
     try {
       await saveWishToSupabase(wish);
 
       wishSaved = true;
-      status.textContent = "Your wish is saved. Let the magic begin! ♡";
+      wishForm.hidden = true;
+      successPanel.hidden = false;
 
-      wishBox.hidden = true;
-
-      if (intro) intro.hidden = true;
-
-      stage.hidden = false;
-      stage.classList.add("cake-enter");
+      if (intro) {
+        intro.textContent = "Your little wish has been safely sent to the stars. ♡";
+      }
 
       if (instruction) {
         instruction.textContent =
-          "Your wish is safe. Now blow out your birthday candles! ♡";
+          "Your wish is saved. Tap below when you're ready for your surprise. ♡";
       }
 
-      startButton.hidden = true;
+      startButton.hidden = false;
+      startButton.disabled = false;
+      startButton.textContent = "Begin the surprise ♡";
 
-      if (blowButton) {
-        blowButton.hidden = false;
-        blowButton.disabled = false;
-      }
-
-      stage.scrollIntoView({
+      wishBox.scrollIntoView({
         behavior: "smooth",
         block: "center"
       });
@@ -592,9 +844,6 @@ document.addEventListener("DOMContentLoaded", () => {
       wishSubmit.disabled = false;
       wishSubmit.textContent = "Try again, pretty girl ♡";
 
-      startButton.disabled = false;
-      startButton.textContent = "Try again ♡";
-
       status.textContent =
         "Oops! Your wish couldn't reach the stars. Check your internet and try again. 💗";
     }
@@ -602,8 +851,73 @@ document.addEventListener("DOMContentLoaded", () => {
 
   wishSubmit.addEventListener("click", submitBirthdayWish);
 
-  /* Keep the original cake intro button working too */
-  startButton.addEventListener("click", submitBirthdayWish);
+  /* Begin button starts the magical loading screen, not wish submission */
+  function startMagicalJourney() {
+    if (!wishSaved || startButton.disabled) return;
+
+    startButton.disabled = true;
+    startButton.hidden = true;
+
+    if (intro) intro.hidden = true;
+    wishBox.hidden = true;
+
+    if (blowButton) blowButton.hidden = true;
+    if (cutButton) cutButton.hidden = true;
+    if (finalMessage) finalMessage.hidden = true;
+
+    const loadingMessage = loadingScreen.querySelector("#birthdayLoadingMessage");
+
+    loadingScreen.hidden = false;
+    loadingScreen.setAttribute("aria-hidden", "false");
+
+    requestAnimationFrame(() => {
+      loadingScreen.classList.add("show");
+    });
+
+    loadingMessage.textContent = "Preparing something special for you...";
+
+    messageTimerOne = setTimeout(() => {
+      loadingMessage.textContent = "Adding a little birthday magic...";
+    }, 1300);
+
+    messageTimerTwo = setTimeout(() => {
+      loadingMessage.textContent = "Almost there, birthday girl...";
+    }, 2650);
+
+    loadingTimer = setTimeout(() => {
+      loadingScreen.classList.remove("show");
+      loadingScreen.setAttribute("aria-hidden", "true");
+
+      setTimeout(() => {
+        loadingScreen.hidden = true;
+
+        stage.hidden = false;
+        stage.classList.add("cake-enter");
+
+        if (instruction) {
+          instruction.textContent =
+            "Your wish is safe. Now blow out your birthday candles! ♡";
+        }
+
+        if (blowButton) {
+          blowButton.hidden = false;
+          blowButton.disabled = false;
+        }
+
+        if (intro) intro.hidden = true;
+
+        stage.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 450);
+
+      loadingTimer = null;
+      messageTimerOne = messageTimerTwo = null;
+    }, 4000);
+  }
+
+  startButton.addEventListener("click", startMagicalJourney);
 
   /* Blow candles */
   if (blowButton) {
