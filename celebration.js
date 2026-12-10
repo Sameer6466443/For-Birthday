@@ -1175,6 +1175,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /*
+   * Some versions of the homepage contain the plate but omit the actual
+   * cake markup. Add a self-contained cake in that case so the celebration
+   * never opens on an empty plate. Existing cake markup is left untouched.
+   */
+  function ensureVisibleCake() {
+    if (stage.querySelector(".cake-body")) return;
+
+    if (!document.getElementById("birthdayFallbackCakeStyles")) {
+      const fallbackStyles = document.createElement("style");
+      fallbackStyles.id = "birthdayFallbackCakeStyles";
+      fallbackStyles.textContent = `
+        #cakeStage { position: relative; min-height: 230px; overflow: visible; }
+        #cakeStage > .birthday-fallback-cake-body {
+          position: absolute; z-index: 3; left: 25%; bottom: 20%;
+          width: 50%; height: 34%; min-height: 64px; box-sizing: border-box;
+          border: 2px solid rgba(255,225,245,.82); border-radius: 13px 13px 18px 18px;
+          background: linear-gradient(90deg, #b95f9a 0%, #f2a8d4 18%, #d879b5 52%, #a94d91 100%);
+          box-shadow: inset 0 8px 0 rgba(255,235,248,.25), 0 8px 18px rgba(18,5,30,.3);
+        }
+        #cakeStage > .birthday-fallback-cake-body::before {
+          content: ""; position: absolute; left: -2px; right: -2px; top: -8px;
+          height: 17px; border: 2px solid rgba(255,238,250,.9); border-radius: 50%;
+          background: linear-gradient(180deg, #fff0fa, #f4b9df 75%, #e58bc5);
+        }
+        #cakeStage > .birthday-fallback-cake-top {
+          position: absolute; z-index: 4; left: 25%; bottom: 48%;
+          width: 50%; height: 15%; min-height: 27px; box-sizing: border-box;
+          border: 2px solid rgba(255,238,250,.95); border-radius: 50%;
+          background: radial-gradient(ellipse at 35% 25%, #fff7fd, #ffc8e8 58%, #e88bc7);
+          box-shadow: 0 2px 8px rgba(255,186,225,.3);
+        }
+        #cakeStage > .birthday-fallback-cake-top::before {
+          content: "✦  ♥  ✦"; position: absolute; inset: 0; display: grid;
+          place-items: center; color: #b64f91; font-size: clamp(9px, 2.5vw, 15px);
+          letter-spacing: 2px; text-shadow: 0 1px rgba(255,255,255,.7);
+        }
+        #cakeStage > .birthday-fallback-cake-body,
+        #cakeStage > .birthday-fallback-cake-top { pointer-events: none; }
+        #cakeStage.candles-out > .birthday-fallback-cake-top::before { content: "✦  ♡  ✦"; }
+        @media (max-width: 420px) {
+          #cakeStage { min-height: 205px; }
+          #cakeStage > .birthday-fallback-cake-body { left: 21%; width: 58%; }
+          #cakeStage > .birthday-fallback-cake-top { left: 21%; width: 58%; }
+        }
+      `;
+      document.head.appendChild(fallbackStyles);
+    }
+
+    const body = document.createElement("div");
+    body.className = "cake-body birthday-fallback-cake-body";
+    body.setAttribute("aria-label", "Pink birthday cake");
+    const top = document.createElement("div");
+    top.className = "cake-top birthday-fallback-cake-top";
+    top.setAttribute("aria-hidden", "true");
+    stage.append(body, top);
+  }
+
+  ensureVisibleCake();
+
+  /*
    * Build two visible cake halves from the existing cake elements.
    * This keeps the original HTML structure intact while making the cut
    * visibly split the cake on screen.
