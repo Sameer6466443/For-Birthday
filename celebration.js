@@ -1,4 +1,3 @@
-
 /* =========================================
    FOR BANI — CUTE WISH + CAKE CELEBRATION
    Homepage, login and existing theme untouched.
@@ -28,11 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  /* Remove old back buttons */
   document.getElementById("cakeReturnButton")?.remove();
   document.getElementById("cakeBackButton")?.remove();
 
-  /* Load cute fonts */
   if (!document.getElementById("birthdayCuteFonts")) {
     const fontLink = document.createElement("link");
     fontLink.id = "birthdayCuteFonts";
@@ -42,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.appendChild(fontLink);
   }
 
-  /* Cute wish box and proper popup styling */
   const styles = document.createElement("style");
   styles.textContent = `
     .birthday-wish-box {
@@ -184,7 +180,6 @@ document.addEventListener("DOMContentLoaded", () => {
       text-align: center;
     }
 
-    /* Full-screen popup backdrop */
     .birthday-popup-overlay {
       position: fixed;
       z-index: 999999;
@@ -422,7 +417,6 @@ document.addEventListener("DOMContentLoaded", () => {
       text-wrap: pretty;
     }
 
-    /* Full-screen magical transition */
     .birthday-loading-screen {
       position: fixed;
       z-index: 1000000;
@@ -593,7 +587,6 @@ document.addEventListener("DOMContentLoaded", () => {
   `;
   document.head.appendChild(styles);
 
-  /* Create the wish form */
   const wishBox = document.createElement("div");
   wishBox.className = "birthday-wish-box";
   wishBox.innerHTML = `
@@ -655,7 +648,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const wishSubmit = wishBox.querySelector("#birthdayWishSubmit");
   const status = wishBox.querySelector("#birthdayWishStatus");
 
-  /* Create a real popup outside the wish box */
   const popupOverlay = document.createElement("div");
   popupOverlay.className = "birthday-popup-overlay";
   popupOverlay.id = "birthdayWishPopup";
@@ -692,7 +684,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const popupClose = popupOverlay.querySelector(".birthday-popup-close");
   const popupOkay = popupOverlay.querySelector(".birthday-popup-button");
 
-  /* Full-screen transition shown only after she taps Begin */
   const loadingScreen = document.createElement("div");
   loadingScreen.className = "birthday-loading-screen";
   loadingScreen.hidden = true;
@@ -844,7 +835,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* Save wish to Supabase */
   function saveWishToSupabase(wish) {
     return fetch(SUPABASE_URL + "/rest/v1/birthday_wishes", {
       method: "POST",
@@ -865,7 +855,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* Save the wish before unlocking the cake */
   async function submitBirthdayWish() {
     const wish = wishInput.value.trim();
 
@@ -924,7 +913,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   wishSubmit.addEventListener("click", submitBirthdayWish);
 
-  /* Begin button starts the magical loading screen, not wish submission */
   function startMagicalJourney() {
     if (!wishSaved || startButton.disabled) return;
 
@@ -992,7 +980,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   startButton.addEventListener("click", startMagicalJourney);
 
-  /* Blow candles */
   if (blowButton) {
     blowButton.addEventListener("click", () => {
       if (!wishSaved || candlesBlown) return;
@@ -1012,7 +999,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* Confetti */
   function launchConfetti(amount) {
     const colors = [
       "#ffacd8", "#bd8cff", "#fff1c9",
@@ -1042,73 +1028,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* Applause */
-  function playClappingSound() {
-    try {
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!AudioContextClass) return;
-
-      const context = new AudioContextClass();
-
-      for (let i = 0; i < 34; i++) {
-        const start = context.currentTime + Math.random() * 2.2;
-        const duration = 0.04;
-
-        const buffer = context.createBuffer(
-          1,
-          Math.floor(context.sampleRate * duration),
-          context.sampleRate
-        );
-
-        const data = buffer.getChannelData(0);
-
-        for (let j = 0; j < data.length; j++) {
-          data[j] =
-            (Math.random() * 2 - 1) * (1 - j / data.length);
-        }
-
-        const source = context.createBufferSource();
-        const filter = context.createBiquadFilter();
-        const gain = context.createGain();
-
-        source.buffer = buffer;
-        filter.type = "highpass";
-        filter.frequency.value = 1000;
-        gain.gain.value = 0.12;
-
-        source.connect(filter);
-        filter.connect(gain);
-        gain.connect(context.destination);
-        source.start(start);
-      }
-
-      setTimeout(() => context.close(), 2800);
-
-    } catch (error) {
-      console.warn("Applause unavailable:", error);
-    }
-  }
-
-  /* Spoken birthday wish */
-  function playBirthdayVoice() {
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(
-      "Happy Birthday, Bani! May your life always be filled with love, happiness and beautiful moments. You deserve all the happiness in the world."
-    );
-
-    speech.rate = 0.9;
-    speech.pitch = 1.12;
-    speech.volume = 1;
-
-    window.speechSynthesis.speak(speech);
-  }
-
-  /* Cake cutting */
+  /* Cake cutting — guitar music only */
   if (cutButton) {
     cutButton.addEventListener("click", () => {
       if (!candlesBlown || cakeCut) return;
@@ -1121,9 +1041,7 @@ document.addEventListener("DOMContentLoaded", () => {
       instruction.textContent =
         "A little celebration, made with all my love. ♡";
 
-      launchConfetti(95);
-      playClappingSound();
-      playBirthdayVoice();
+      launchConfetti(260);
 
       if (guitarSong) {
         guitarSong.currentTime = 0;
@@ -1154,9 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* Explore button opens the cake and wish screen */
   exploreButton.addEventListener("click", showCakePage);
 
-  /* Initial state */
   resetCelebration();
 });
