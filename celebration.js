@@ -804,7 +804,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (instruction) {
       instruction.textContent =
-        "Your birthday wish is waiting. ♡";
+        "Get ready for a little birthday celebration. ♡";
     }
 
     startButton.hidden = true;
@@ -969,7 +969,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (instruction) {
           instruction.textContent =
-            "Your wish is safe. Now blow out your birthday candles! ♡";
+            "It's your moment, birthday girl. Blow out those candles! ♡";
         }
 
         if (blowButton) {
@@ -1008,7 +1008,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       instruction.textContent =
-        "Wish made! Now let's cut your birthday cake. ♡";
+        "Now for the sweetest part... let's cut your birthday cake. ♡";
     });
   }
 
