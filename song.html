@@ -1,1 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Song for Bani ♡</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+      font-family: Georgia, serif;
+      color: #7a2948;
+      background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7fa);
+    }
 
+    .card {
+      max-width: 420px;
+      padding: 30px 24px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      box-shadow: 0 8px 30px #d98ba533;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    p {
+      line-height: 1.8;
+    }
+
+    button {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 30px;
+      background: #e75480;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>For You, Bani ♡</h1>
+
+    <p>
+      Some songs feel like hugs, and some remind us
+      of someone special. This one is for you. 💗
+    </p>
+
+    <button id="playSong">Play Your Special Song 🎶</button>
+
+    <p id="status">Made with love, just for you. 💌</p>
+  </div>
+
+  <script>
+    document.getElementById("playSong").addEventListener("click", function () {
+      const song = new Audio("assets/bani-custom-song.mp3");
+      song.loop = true;
+
+      song.play().then(() => {
+        document.getElementById("status").textContent =
+          "Playing your special song, Bani. ♡";
+      }).catch(() => {
+        document.getElementById("status").textContent =
+          "Couldn't play the song. Please check the audio file.";
+      });
+    });
+  </script>
+</body>
+</html>
