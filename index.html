@@ -15,6 +15,7 @@
   <script>
     document.documentElement.classList.add("session-checking");
   </script>
+
   <style>
     /* Keep the public homepage visible while Supabase checks a saved session.
        Only private screens stay hidden until the check finishes. */
@@ -193,11 +194,12 @@
     </div>
   </main>
 
-  <!-- BIRTHDAY CAKE CELEBRATION: separate section, existing theme preserved -->
+  <!-- BIRTHDAY CAKE CELEBRATION -->
   <main id="cakeCelebration" class="cake-page" hidden>
     <div class="cake-content">
       <p class="eyebrow">✧ A LITTLE SURPRISE FOR YOU ✧</p>
       <h1 class="cake-heading">Let's cut the cake, <span>Bani ♡</span></h1>
+
       <p class="cake-intro" id="cakeIntro">
         I made a little birthday moment just for you.
       </p>
@@ -231,14 +233,23 @@
         <button class="surprise-button cake-action-button" id="cakeStartButton" type="button">
           Begin the surprise ♡
         </button>
+
         <button class="surprise-button cake-action-button" id="blowCandlesButton"
-          type="button" hidden>Blow out the candles ✨</button>
+          type="button" hidden>
+          Blow out the candles ✨
+        </button>
+
         <button class="surprise-button cake-action-button" id="cutCakeButton"
-          type="button" hidden>Let's cut the cake ♡</button>
+          type="button" hidden>
+          Let's cut the cake ♡
+        </button>
       </div>
 
+      <!-- FINAL BIRTHDAY MESSAGE -->
       <section class="cake-final-message" id="cakeFinalMessage" hidden>
+
         <p class="eyebrow">✧ TO MY FAVOURITE PERSON ✧</p>
+
         <h2>Happy Birthday, Bani ♡</h2>
 
         <p>
@@ -262,7 +273,28 @@
           soul you are. ♡
         </p>
 
-        <p class="cake-signature">With lots of love,<br>Saksham ♡</p>
+        <p class="cake-signature">
+          With lots of love,<br>
+          Saksham ♡
+        </p>
+
+        <!-- SPECIAL SONG PAGE BUTTON -->
+        <div class="song-page-button-wrapper">
+
+          <a
+            href="song.html"
+            class="surprise-button song-page-button"
+            style="display:inline-block; text-decoration:none;"
+          >
+            ♫ A Song Is Waiting for You, Bani ♡
+          </a>
+
+          <p class="song-button-subtitle">
+            A little melody, made just for you. 🎶
+          </p>
+
+        </div>
+
       </section>
 
       <audio id="birthdayGuitarSong" preload="auto" playsinline>
@@ -286,9 +318,15 @@
       if (toggle && password) {
         toggle.addEventListener("click", () => {
           const showing = password.type === "password";
+
           password.type = showing ? "text" : "password";
           toggle.textContent = showing ? "♥" : "♡";
-          toggle.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+
+          toggle.setAttribute(
+            "aria-label",
+            showing ? "Hide password" : "Show password"
+          );
+
           toggle.setAttribute("aria-pressed", String(showing));
           password.focus();
         });
@@ -297,12 +335,16 @@
       if (particles) {
         for (let i = 0; i < 32; i++) {
           const star = document.createElement("span");
+
           star.className = "login-particle";
           star.textContent = ["✦", "✧", "·", "♡"][i % 4];
+
           star.style.left = Math.random() * 100 + "%";
           star.style.top = Math.random() * 100 + "%";
+
           star.style.setProperty("--delay", Math.random() * 5 + "s");
           star.style.setProperty("--duration", (3 + Math.random() * 5) + "s");
+
           particles.appendChild(star);
         }
       }
@@ -314,7 +356,9 @@
       }
 
       if (form && button) {
-        form.addEventListener("submit", () => button.classList.add("unlocking"));
+        form.addEventListener("submit", () => {
+          button.classList.add("unlocking");
+        });
       }
     })();
   </script>
