@@ -13,14 +13,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html {
-  min-height: 100%;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
   padding: 25px 17px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: Georgia, serif;
   color: #f8eaff;
   background:
@@ -53,19 +52,17 @@ body {
 
 .player {
   width: 100%;
-  padding: 16px 13px 21px;
+  padding: 16px 13px 22px;
   border: 1px solid #c16bff55;
   border-radius: 27px;
-  background:
-    linear-gradient(145deg, #1b0b2beF, #0a0615f5);
-  box-shadow:
-    0 15px 50px #000a,
-    0 0 35px #a343d522,
-    inset 0 0 25px #ffffff08;
+  background: linear-gradient(145deg, #1b0b2bef, #0a0615f5);
+  box-shadow: 0 15px 50px #000a,
+              0 0 35px #a343d522,
+              inset 0 0 25px #ffffff08;
   overflow: hidden;
 }
 
-/* ALBUM ART */
+/* ALBUM PHOTO */
 
 .album-frame {
   width: 100%;
@@ -73,9 +70,7 @@ body {
   padding: 5px;
   border-radius: 20px;
   background: linear-gradient(135deg, #ffb4f5, #a43cff, #ff8acb);
-  box-shadow:
-    0 0 14px #e78affaa,
-    0 0 38px #a43cff66;
+  box-shadow: 0 0 14px #e78affaa, 0 0 38px #a43cff66;
   animation: albumGlow 3s ease-in-out infinite;
 }
 
@@ -90,84 +85,22 @@ body {
 
 @keyframes albumGlow {
   50% {
-    box-shadow:
-      0 0 24px #e78affcc,
-      0 0 55px #a43cff88;
+    box-shadow: 0 0 24px #e78affcc, 0 0 55px #a43cff88;
   }
 }
 
-/* SONG TITLE */
+/* TITLE */
 
 .song-title {
-  margin: 23px 0 13px;
+  margin: 23px 0 24px;
   text-align: center;
   font-size: clamp(25px, 7vw, 35px);
   font-weight: normal;
   color: #f9e5ff;
-  text-shadow:
-    0 0 10px #d77aff,
-    0 0 25px #a74ce9;
+  text-shadow: 0 0 10px #d77aff, 0 0 25px #a74ce9;
 }
 
-/* LYRIC AREA — DIRECTLY ABOVE PROGRESS */
-
-.lyric-area {
-  min-height: 86px;
-  padding: 13px 8px;
-  margin: 0 0 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 16px;
-  background: linear-gradient(
-    135deg,
-    #b54ce91a,
-    #ff9bdc0d
-  );
-  border: 1px solid #d58aff25;
-  overflow: hidden;
-}
-
-#currentLyric {
-  min-height: 29px;
-  color: #f8caff;
-  font-size: clamp(16px, 4.5vw, 20px);
-  line-height: 1.5;
-  font-weight: bold;
-  text-shadow:
-    0 0 8px #e28cff,
-    0 0 20px #c05aff88;
-  transition: opacity .3s, transform .3s;
-}
-
-#nextLyric {
-  min-height: 21px;
-  margin-top: 5px;
-  color: #a98ab9;
-  opacity: .65;
-  font-size: 13px;
-  line-height: 1.5;
-  transition: opacity .3s;
-}
-
-.lyric-change {
-  animation: lyricAppear .45s ease;
-}
-
-@keyframes lyricAppear {
-  from {
-    opacity: .15;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* PROGRESS BAR */
+/* PROGRESS */
 
 .time-row {
   display: flex;
@@ -185,32 +118,32 @@ body {
   margin: 0;
 }
 
-/* MUSIC CONTROLS */
+/* CONTROLS */
 
 .controls {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  margin: 25px 3px 14px;
+  gap: 30px;
+  margin: 27px 3px 8px;
 }
 
 .control {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   border: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: #e8c5ff;
   background: transparent;
-  font-size: 23px;
+  font-size: 24px;
   cursor: pointer;
   transition: transform .2s, color .2s;
 }
 
 .control:active {
-  transform: scale(.78);
+  transform: scale(.8);
   color: white;
 }
 
@@ -219,13 +152,10 @@ body {
   height: 70px;
   flex-shrink: 0;
   border: 2px solid #f5d6ff;
-  border-radius: 50%;
   color: #260b39;
   background: linear-gradient(145deg, #f3c1ff, #b85aff);
   font-size: 27px;
-  box-shadow:
-    0 0 15px #e9a0ff,
-    0 0 35px #b44dff88;
+  box-shadow: 0 0 15px #e9a0ff, 0 0 35px #b44dff88;
 }
 
 .play-button:active {
@@ -237,38 +167,12 @@ body {
   text-shadow: 0 0 12px #ff78d0;
 }
 
-/* STATUS AND FOOTER */
-
 #status {
-  min-height: 17px;
+  min-height: 16px;
   text-align: center;
   color: #c5a1dc;
   font-size: 11px;
-  margin: 5px 0 14px;
-}
-
-.footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 17px;
-  color: #e1b0f7;
-  font-size: 13px;
-  font-style: italic;
-  text-shadow: 0 0 10px #c36cff;
-}
-
-.footer::before,
-.footer::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, #d58aff);
-}
-
-.footer::after {
-  background: linear-gradient(90deg, #d58aff, transparent);
+  margin: 17px 0 0;
 }
 
 /* BACKGROUND EFFECTS */
@@ -322,7 +226,7 @@ body {
   }
 }
 
-/* TAP HEARTS */
+/* TAP EFFECTS */
 
 .tap-heart {
   position: fixed;
@@ -343,13 +247,10 @@ body {
   }
   100% {
     opacity: 0;
-    transform:
-      translate(
-        calc(-50% + var(--dx)),
-        calc(-50% - var(--dy))
-      )
-      scale(.5)
-      rotate(var(--rot));
+    transform: translate(
+      calc(-50% + var(--dx)),
+      calc(-50% - var(--dy))
+    ) scale(.5) rotate(var(--rot));
   }
 }
 
@@ -368,13 +269,9 @@ body {
 @keyframes sparkle {
   to {
     opacity: 0;
-    transform:
-      translate(var(--sx), var(--sy))
-      scale(0);
+    transform: translate(var(--sx), var(--sy)) scale(0);
   }
 }
-
-/* LONG PRESS */
 
 .hold-heart {
   position: fixed;
@@ -387,15 +284,20 @@ body {
 }
 
 @keyframes holdPulse {
-  from { transform: translate(-50%, -50%) scale(.2); opacity: .3; }
-  to { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  from {
+    transform: translate(-50%, -50%) scale(.2);
+    opacity: .3;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
 }
 
 @media(max-width:380px) {
   body { padding: 17px 12px 25px; }
   .player { padding: 13px 11px 18px; }
-  .controls { gap: 3px; }
-  .control { width: 37px; height: 40px; }
+  .controls { gap: 23px; }
   .play-button { width: 62px; height: 62px; }
 }
 </style>
@@ -409,24 +311,16 @@ body {
 <main class="page">
 <section class="player">
 
-  <!-- ALBUM PHOTO -->
   <div class="album-frame">
     <img
       src="assets/song-cover.jpg"
-      alt="Elvis Presley with the Royal Philharmonic Orchestra"
+      alt=""
+      onerror="this.style.visibility='hidden'; document.getElementById('status').textContent='Cover photo not found. Check assets/song-cover.jpg';"
     >
   </div>
 
-  <!-- SONG TITLE -->
   <h1 class="song-title">Wherever You Are ♡</h1>
 
-  <!-- LIVE LYRICS -->
-  <div class="lyric-area">
-    <div id="currentLyric">Your song is waiting for you. ♡</div>
-    <div id="nextLyric">Press play to begin...</div>
-  </div>
-
-  <!-- SONG PROGRESS -->
   <div class="time-row">
     <span id="currentTime">0:00</span>
     <span id="duration">0:00</span>
@@ -441,36 +335,13 @@ body {
     aria-label="Song progress"
   >
 
-  <!-- CONTROLS -->
   <div class="controls">
-
-    <button class="control" id="previous" aria-label="Previous lyric">
-      ◀
-    </button>
-
-    <button class="control" id="restart" aria-label="Restart song">
-      ↺
-    </button>
-
-    <button class="control play-button" id="play" aria-label="Play">
-      ▶
-    </button>
-
-    <button class="control" id="next" aria-label="Next lyric">
-      ▶
-    </button>
-
-    <button class="control" id="repeat" aria-label="Repeat">
-      ↻
-    </button>
-
+    <button class="control" id="restart" aria-label="Restart">↺</button>
+    <button class="control play-button" id="play" aria-label="Play">▶</button>
+    <button class="control" id="repeat" aria-label="Repeat">↻</button>
   </div>
 
   <p id="status">Made with a little magic. ♡</p>
-
-  <div class="footer">
-    Made with love, just for you ♡
-  </div>
 
 </section>
 </main>
@@ -480,9 +351,7 @@ body {
 </audio>
 
 <script>
-// =========================================
 // GALAXY BACKGROUND
-// =========================================
 
 const stars = document.getElementById("stars");
 const petals = document.getElementById("petals");
@@ -490,7 +359,6 @@ const petals = document.getElementById("petals");
 for (let i = 0; i < 100; i++) {
   const star = document.createElement("span");
   star.className = "twinkle";
-
   const size = Math.random() * 3 + 1;
 
   star.style.width = size + "px";
@@ -498,7 +366,6 @@ for (let i = 0; i < 100; i++) {
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
   star.style.opacity = Math.random();
-
   star.style.animationDelay = Math.random() * 4 + "s";
 
   stars.appendChild(star);
@@ -507,12 +374,9 @@ for (let i = 0; i < 100; i++) {
 function createShootingStar() {
   const star = document.createElement("span");
   star.className = "shooting-star";
-
   star.style.top = Math.random() * 60 + "%";
   star.style.left = Math.random() * 100 + "%";
-
   stars.appendChild(star);
-
   setTimeout(() => star.remove(), 1600);
 }
 
@@ -521,129 +385,28 @@ setInterval(createShootingStar, 2500);
 function createRose() {
   const rose = document.createElement("span");
   rose.className = "rose";
-
   rose.style.left = Math.random() * 100 + "%";
   rose.style.animationDuration = (8 + Math.random() * 7) + "s";
-
   petals.appendChild(rose);
-
   setTimeout(() => rose.remove(), 16000);
 }
 
 setInterval(createRose, 1400);
 
 
-// =========================================
-// COMPLETE SONG LYRICS
-// =========================================
-
-const lyrics = [
-"If I could stop the hands of time,",
-"I'd spend forever by your side.",
-"No fancy places, nothing new,",
-"My favourite world is time with you.",
-"Those little moments, just us two,",
-"The silly things you always do.",
-"And every time you make me smile,",
-"I wish I could stay there for a while.",
-
-"Do you remember that pineapple cake?",
-"Those little memories I'll never trade.",
-"You called me monkey, laughed at me,",
-"And somehow that's where I feel so free.",
-
-"Happy birthday, my Bani, my light,",
-"You're my favourite thought every night.",
-"If I had a thousand lives to live,",
-"A thousand times, my heart I'd give.",
-"And when the stars forget to shine,",
-"I'll still be yours, you'll still be mine.",
-"No matter where this world may go,",
-"You're my favourite story, the one I know.",
-
-"I don't need diamonds, I don't need gold,",
-"Just your hand to hold when we're growing old.",
-"I want those talks that never end,",
-"My lover, my soulmate, my best friend.",
-"You call me monkey, I pretend to be mad,",
-"But secretly, it's the cutest name I've ever had.",
-"Keep teasing me just like you do,",
-"Because even my silly side belongs to you.",
-
-"If I could go back and live those days,",
-"I'd choose the same moments in every way.",
-"The cake, your smile, the time we share,",
-"I find my happiness whenever you're there.",
-
-"Happy birthday, my Bani, my heart,",
-"Even distance can't keep us apart.",
-"If life is a song, you're my favourite tune,",
-"My brightest sunshine, my sweetest moon.",
-"So make a wish and close your eyes,",
-"I hope your dreams reach beyond the skies.",
-"And if there's one thing I want you to know,",
-"I'll keep choosing you, wherever we go.",
-
-"Maybe one day we'll look behind,",
-"And miss these moments frozen in time.",
-"The pineapple cake, the laughter, the silly fights,",
-"Our little conversations late at night.",
-"And if you ever wonder what you mean to me,",
-"You're more than words could ever make me see.",
-"I don't know what tomorrow holds,",
-"But I want your hand through every road.",
-
-"Happy birthday, my Bani, my forever,",
-"I hope we stay this way together.",
-"Through every season, every change,",
-"My love for you will stay the same.",
-"And when we're old, I hope we'll see,",
-"Those same two people we used to be.",
-"You'll still call me monkey, I'll still smile,",
-"And I'll still fall for you every once in a while.",
-
-"Happy birthday, Bani...",
-"Thank you for every little moment,",
-"Every laugh, every memory.",
-"And if I get to live this life again,",
-"I'd still want to be your monkey.",
-"Because my favourite place in this whole world...",
-"Is wherever you are. ❤️"
-];
-
-
-// =========================================
-// AUDIO ELEMENTS
-// =========================================
+// MUSIC PLAYER
 
 const song = document.getElementById("specialSong");
 const playButton = document.getElementById("play");
 const restartButton = document.getElementById("restart");
-const previousButton = document.getElementById("previous");
-const nextButton = document.getElementById("next");
 const repeatButton = document.getElementById("repeat");
-
 const progress = document.getElementById("progress");
 const currentTime = document.getElementById("currentTime");
 const duration = document.getElementById("duration");
 const status = document.getElementById("status");
 
-const currentLyric = document.getElementById("currentLyric");
-const nextLyric = document.getElementById("nextLyric");
-
-let timings = [];
-let activeLyric = -1;
-let repeatEnabled = false;
-
-
-// =========================================
-// TIME FORMAT
-// =========================================
-
 function formatTime(seconds) {
-  if (!Number.isFinite(seconds) || seconds < 0) {
-    return "0:00";
-  }
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
 
   const minutes = Math.floor(seconds / 60);
   const remaining = Math.floor(seconds % 60);
@@ -651,97 +414,15 @@ function formatTime(seconds) {
   return minutes + ":" + String(remaining).padStart(2, "0");
 }
 
-
-// =========================================
-// CALCULATE ESTIMATED LYRIC TIMINGS
-// =========================================
-
-function calculateTimings() {
-  if (!Number.isFinite(song.duration) || song.duration <= 0) {
-    return;
-  }
-
-  const weights = lyrics.map(line =>
-    Math.max(5, line.split(/\s+/).length)
-  );
-
-  const totalWeight = weights.reduce((a, b) => a + b, 0);
-
-  let cursor = 0;
-  timings = [];
-
-  lyrics.forEach((line, index) => {
-    const start = cursor;
-
-    cursor += song.duration * weights[index] / totalWeight;
-
-    timings.push({
-      start,
-      end: cursor
-    });
-  });
-
-  updateLyrics();
-}
-
-
-// =========================================
-// UPDATE LYRIC DISPLAY
-// =========================================
-
-function updateLyrics() {
-  if (!timings.length) return;
-
-  let found = -1;
-
-  for (let i = 0; i < timings.length; i++) {
-    if (
-      song.currentTime >= timings[i].start &&
-      song.currentTime < timings[i].end
-    ) {
-      found = i;
-      break;
-    }
-  }
-
-  if (song.currentTime >= song.duration) {
-    found = lyrics.length - 1;
-  }
-
-  if (found < 0) return;
-
-  if (found !== activeLyric) {
-    activeLyric = found;
-
-    currentLyric.textContent = lyrics[found];
-
-    nextLyric.textContent =
-      lyrics[found + 1] || "♡";
-
-    currentLyric.classList.remove("lyric-change");
-    void currentLyric.offsetWidth;
-    currentLyric.classList.add("lyric-change");
-  }
-}
-
-
-// =========================================
-// AUDIO PLAYER EVENTS
-// =========================================
-
 song.addEventListener("loadedmetadata", () => {
   duration.textContent = formatTime(song.duration);
-
   progress.max = song.duration;
-
-  calculateTimings();
 });
 
 song.addEventListener("durationchange", () => {
   if (Number.isFinite(song.duration)) {
     duration.textContent = formatTime(song.duration);
     progress.max = song.duration;
-    calculateTimings();
   }
 });
 
@@ -750,10 +431,7 @@ song.addEventListener("canplay", () => {
 });
 
 song.addEventListener("error", () => {
-  status.textContent =
-    "Please check assets/bani-custom-song.mp3";
-
-  duration.textContent = "--:--";
+  status.textContent = "Please check assets/bani-custom-song.mp3";
 });
 
 playButton.addEventListener("click", async () => {
@@ -780,54 +458,24 @@ song.addEventListener("pause", () => {
 song.addEventListener("timeupdate", () => {
   currentTime.textContent = formatTime(song.currentTime);
   progress.value = song.currentTime;
-
-  updateLyrics();
 });
 
 progress.addEventListener("input", () => {
   song.currentTime = Number(progress.value);
-  updateLyrics();
 });
 
 restartButton.addEventListener("click", () => {
   song.currentTime = 0;
-
   song.play().catch(() => {
     status.textContent = "Tap play to start your song. ♡";
   });
-
-  updateLyrics();
-});
-
-function jumpToLyric(direction) {
-  if (!timings.length) return;
-
-  let index = activeLyric;
-
-  if (index < 0) index = 0;
-  else index += direction;
-
-  index = Math.max(0, Math.min(lyrics.length - 1, index));
-
-  song.currentTime = timings[index].start;
-  updateLyrics();
-}
-
-previousButton.addEventListener("click", () => {
-  jumpToLyric(-1);
-});
-
-nextButton.addEventListener("click", () => {
-  jumpToLyric(1);
 });
 
 repeatButton.addEventListener("click", () => {
-  repeatEnabled = !repeatEnabled;
-  song.loop = repeatEnabled;
+  song.loop = !song.loop;
+  repeatButton.classList.toggle("active", song.loop);
 
-  repeatButton.classList.toggle("active", repeatEnabled);
-
-  status.textContent = repeatEnabled
+  status.textContent = song.loop
     ? "Your song will repeat. ♡"
     : "Repeat turned off. ♡";
 });
@@ -838,82 +486,54 @@ song.addEventListener("ended", () => {
 });
 
 
-// =========================================
-// TAP EFFECT — FLOATING HEARTS AND SPARKLES
-// =========================================
+// TAP HEARTS AND SPARKLES
 
 const heartSymbols = ["♥", "♡", "❤", "💕"];
-const heartColors = [
-  "#ff91c8",
-  "#ffc1e2",
-  "#d7a0ff",
-  "#fff0fb"
-];
-
+const heartColors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
 let lastTap = 0;
 
 function createTapEffect(x, y) {
   const now = Date.now();
-
   if (now - lastTap < 60) return;
   lastTap = now;
 
   for (let i = 0; i < 5; i++) {
     const heart = document.createElement("span");
-
     heart.className = "tap-heart";
-    heart.textContent =
-      heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-
+    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
     heart.style.left = x + "px";
     heart.style.top = y + "px";
-
-    heart.style.color =
-      heartColors[Math.floor(Math.random() * heartColors.length)];
-
+    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
     heart.style.setProperty("--dx", (Math.random() - .5) * 100 + "px");
     heart.style.setProperty("--dy", (65 + Math.random() * 90) + "px");
     heart.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
-
     document.body.appendChild(heart);
-
     setTimeout(() => heart.remove(), 1250);
   }
 
   for (let i = 0; i < 5; i++) {
     const sparkle = document.createElement("span");
-
     sparkle.className = "tap-sparkle";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
-
     sparkle.style.setProperty("--sx", (Math.random() - .5) * 90 + "px");
     sparkle.style.setProperty("--sy", (Math.random() - .5) * 90 + "px");
-
     document.body.appendChild(sparkle);
-
     setTimeout(() => sparkle.remove(), 900);
   }
 }
 
 
-// =========================================
-// LONG PRESS HEART EFFECT
-// =========================================
+// LONG-PRESS HEART
 
 let pressTimer = null;
 let pressPosition = null;
-let holdHeart = null;
 let longPressed = false;
 
 document.addEventListener("pointerdown", event => {
   if (event.pointerType === "mouse" && event.button !== 0) return;
 
-  pressPosition = {
-    x: event.clientX,
-    y: event.clientY
-  };
-
+  pressPosition = { x: event.clientX, y: event.clientY };
   longPressed = false;
 
   pressTimer = setTimeout(() => {
@@ -921,95 +541,32 @@ document.addEventListener("pointerdown", event => {
 
     longPressed = true;
 
-    holdHeart = document.createElement("span");
-    holdHeart.className = "hold-heart";
-    holdHeart.textContent = "♥";
+    const heart = document.createElement("span");
+    heart.className = "hold-heart";
+    heart.textContent = "♥";
+    heart.style.left = pressPosition.x + "px";
+    heart.style.top = pressPosition.y + "px";
+    document.body.appendChild(heart);
 
-    holdHeart.style.left = pressPosition.x + "px";
-    holdHeart.style.top = pressPosition.y + "px";
-
-    document.body.appendChild(holdHeart);
+    setTimeout(() => heart.remove(), 650);
   }, 550);
-}, { passive: true });
-
-document.addEventListener("pointermove", event => {
-  if (!pressPosition) return;
-
-  const distance = Math.hypot(
-    event.clientX - pressPosition.x,
-    event.clientY - pressPosition.y
-  );
-
-  if (distance > 18) {
-    clearTimeout(pressTimer);
-    pressTimer = null;
-
-    if (holdHeart) {
-      holdHeart.remove();
-      holdHeart = null;
-    }
-
-    pressPosition = null;
-    longPressed = false;
-  }
-}, { passive: true });
+});
 
 document.addEventListener("pointerup", event => {
-  if (!pressPosition) return;
-
   clearTimeout(pressTimer);
-  pressTimer = null;
 
-  if (holdHeart) {
-    holdHeart.remove();
-    holdHeart = null;
-  }
-
-  if (!longPressed) {
-    createTapEffect(event.clientX, event.clientY);
-  } else {
+  if (pressPosition && !longPressed) {
     createTapEffect(event.clientX, event.clientY);
   }
 
   pressPosition = null;
-  longPressed = false;
-}, { passive: true });
+});
 
 document.addEventListener("pointercancel", () => {
   clearTimeout(pressTimer);
-  pressTimer = null;
-
-  if (holdHeart) {
-    holdHeart.remove();
-    holdHeart = null;
-  }
-
   pressPosition = null;
-  longPressed = false;
-}, { passive: true });
-
-
-// =========================================
-// PREVENT LONG-PRESS CHROME MENU
-// =========================================
-
-document.addEventListener("contextmenu", event => {
-  event.preventDefault();
 });
 
-document.addEventListener("selectstart", event => {
-  event.preventDefault();
-});
-
-
-// =========================================
-// INITIAL LOAD
-// =========================================
-
-song.load();
-
-console.log("Wherever You Are — Song Player Ready ♡");
 </script>
-
 </body>
 </html>
