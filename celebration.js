@@ -980,13 +980,27 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
     } catch (error) {
-      console.error("Birthday wish save error:", error);
+      // The cake celebration should still work if the optional wish database is offline.
+      console.error("Birthday wish save error (celebration will continue):", error);
 
+      wishSaved = true;
+      wishForm.hidden = true;
+      successPanel.hidden = false;
+      status.textContent = "Your wish is here with us for this visit. Let's continue the surprise. ♡";
+
+      if (intro) {
+        intro.textContent = "Your little wish is safe here with us. ♡";
+      }
+      if (instruction) {
+        instruction.textContent = "Your wish is made. Tap below when you're ready for your surprise. ♡";
+      }
+
+      startButton.hidden = false;
+      startButton.disabled = false;
+      startButton.textContent = "Begin the surprise ♡";
       wishSubmit.disabled = false;
-      wishSubmit.textContent = "Try again, pretty girl ♡";
 
-      status.textContent =
-        "Oops! Your wish couldn't reach the stars. Check your internet and try again. 💗";
+      wishBox.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
@@ -1197,59 +1211,43 @@ document.addEventListener("DOMContentLoaded", () => {
    * visibly split the cake on screen.
    */
   function prepareCakeCutAnimation() {
-    stage.querySelectorAll(".cake-cut-half, .cake-cut-knife, .cake-cut-crumb")
+    stage.querySelectorAll(".cake-cut-piece, .cake-cut-half, .cake-cut-knife, .cake-cut-crumb")
       .forEach(element => element.remove());
 
-    const stageRect = stage.getBoundingClientRect();
-
-    const makeHalf = (source, side, layer) => {
+    const makeHalf = (source, side) => {
       if (!source) return null;
-
-      const rect = source.getBoundingClientRect();
       const half = source.cloneNode(true);
-      half.classList.add("cake-cut-half", `cake-cut-${layer}-${side}`);
+      half.classList.add("cake-cut-piece", `cake-cut-${side}`);
       half.removeAttribute("id");
       half.setAttribute("aria-hidden", "true");
-
-      Object.assign(half.style, {
-        position: "absolute",
-        left: `${rect.left - stageRect.left}px`,
-        top: `${rect.top - stageRect.top}px`,
-        width: `${rect.width}px`,
-        height: `${rect.height}px`,
-        margin: "0",
-        pointerEvents: "none",
-        boxSizing: "border-box"
-      });
-
-      half.style.clipPath = side === "left"
-        ? "inset(0 50% 0 0)"
-        : "inset(0 0 0 50%)";
-
+      half.hidden = false;
+      half.style.removeProperty("display");
+      half.style.removeProperty("visibility");
+      half.style.removeProperty("opacity");
+      half.style.removeProperty("left");
+      half.style.removeProperty("top");
+      half.style.removeProperty("width");
+      half.style.removeProperty("height");
+      half.style.removeProperty("margin");
+      half.style.removeProperty("position");
+      half.style.pointerEvents = "none";
       stage.appendChild(half);
       return half;
     };
 
-    const body = stage.querySelector(".cake-body:not(.birthday-fallback-cake-body)");
-    const top = stage.querySelector(".cake-top:not(.birthday-fallback-cake-top)");
-
-    [body, top].filter(Boolean).forEach(element => {
-      element.hidden = false;
-      element.style.removeProperty("display");
-      element.style.removeProperty("visibility");
-      element.style.removeProperty("opacity");
-    });
+    const body = stage.querySelector(".cake-body:not(.birthday-fallback-cake-body):not(.cake-cut-piece)");
+    const top = stage.querySelector(".cake-top:not(.birthday-fallback-cake-top):not(.cake-cut-piece)");
 
     if (!body) {
       console.warn("Cake cutting: .cake-body was not found.");
       return;
     }
 
-    makeHalf(body, "left", "body");
-    makeHalf(body, "right", "body");
+    makeHalf(body, "left");
+    makeHalf(body, "right");
     if (top) {
-      makeHalf(top, "left", "top");
-      makeHalf(top, "right", "top");
+      makeHalf(top, "left");
+      makeHalf(top, "right");
     }
 
     const knife = document.createElement("div");
@@ -1275,8 +1273,8 @@ document.addEventListener("DOMContentLoaded", () => {
     cutStyles.id = "cakeCutAnimationStyles";
     cutStyles.textContent = `
       #cakeStage { isolation: isolate; }
-      #cakeStage.cake-cut-ready > .cake-body,
-      #cakeStage.cake-cut-ready > .cake-top { opacity: 0 !important; }
+      #cakeStage.cake-cut-ready > .cake-body:not(.cake-cut-piece),
+      #cakeStage.cake-cut-ready > .cake-top:not(.cake-cut-piece) { opacity: 0 !important; }
       #cakeStage .cake-cut-half {
         z-index: 8;
         transform-origin: center center;
