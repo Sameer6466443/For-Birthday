@@ -43,13 +43,6 @@
   width: 285px; height: 20px; transform: translateX(-50%); border-radius: 50%;
   background: rgba(5,1,14,.48); filter: blur(12px);
 }
-/* Keep the original HTML cake layers visible when the stage enters. */
-.cake-stage.cake-enter .cake-body,
-.cake-stage.cake-enter .cake-top {
-  display: block;
-  visibility: visible;
-  opacity: 1;
-}
 .cake-stage.cake-enter { animation: cakeEntrance 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
 .cake-sparkle { position: absolute; color: #ffdbf0; text-shadow: 0 0 12px #ff9ed3, 0 0 25px #b98aff; animation: cakeTwinkle 2s ease-in-out infinite; pointer-events: none; }
 .cake-sparkle-one { left: 9%; top: 24%; font-size: 25px; }
@@ -222,22 +215,22 @@
 @keyframes cakeHalfSettle { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cakeHalfLeft {
   0% { transform: translateX(0) translateY(0) rotate(0) scale(var(--cake-half-scale, 1)); }
-  35% { transform: translateX(-4px) translateY(1px) rotate(-1deg) scale(var(--cake-half-scale, 1)); }
-  100% { transform: translateX(-17px) translateY(7px) rotate(-5deg) scale(var(--cake-half-scale, 1)); }
+  45% { transform: translateX(-2px) translateY(0) rotate(-.3deg) scale(var(--cake-half-scale, 1)); }
+  100% { transform: translateX(-3px) translateY(1px) rotate(-.6deg) scale(var(--cake-half-scale, 1)); }
 }
 @keyframes cakeHalfRight {
   0% { transform: translateX(0) translateY(0) rotate(0) scale(var(--cake-half-scale, 1)); }
-  35% { transform: translateX(4px) translateY(1px) rotate(1deg) scale(var(--cake-half-scale, 1)); }
-  100% { transform: translateX(17px) translateY(7px) rotate(5deg) scale(var(--cake-half-scale, 1)); }
+  45% { transform: translateX(2px) translateY(0) rotate(.3deg) scale(var(--cake-half-scale, 1)); }
+  100% { transform: translateX(3px) translateY(1px) rotate(.6deg) scale(var(--cake-half-scale, 1)); }
 }
 @keyframes cakeTopHalfSettle { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cakeTopLeft {
   0% { transform: translateX(0) translateY(0) rotate(0); }
-  100% { transform: translateX(-20px) translateY(-4px) rotate(-8deg); }
+  100% { transform: translateX(-3px) translateY(-1px) rotate(-.6deg); }
 }
 @keyframes cakeTopRight {
   0% { transform: translateX(0) translateY(0) rotate(0); }
-  100% { transform: translateX(20px) translateY(-4px) rotate(8deg); }
+  100% { transform: translateX(3px) translateY(-1px) rotate(.6deg); }
 }
 @keyframes cakeKnifeSlice {
   0% { opacity: 0; transform: translateX(46px) rotate(32deg); }
