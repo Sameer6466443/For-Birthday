@@ -1236,19 +1236,16 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const body = stage.querySelector(".cake-body:not(.birthday-fallback-cake-body):not(.cake-cut-piece)");
-    const top = stage.querySelector(".cake-top:not(.birthday-fallback-cake-top):not(.cake-cut-piece)");
 
     if (!body) {
       console.warn("Cake cutting: .cake-body was not found.");
       return;
     }
 
+    // Only split the cake body. The oval above it is a decorative plate/topper
+    // and should disappear during the cut instead of splitting into two pieces.
     makeHalf(body, "left");
     makeHalf(body, "right");
-    if (top) {
-      makeHalf(top, "left");
-      makeHalf(top, "right");
-    }
 
     const knife = document.createElement("div");
     knife.className = "cake-cut-knife";
