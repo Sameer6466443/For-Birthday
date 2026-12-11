@@ -2,728 +2,945 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#190d20">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020108">
+<title>Wherever You Are ♡</title>
 
-  <title>Wherever You Are ♡</title>
+<style>
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+body {
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px 45px;
+  font-family:Georgia,serif;
+  color:#f7eaff;
+  background:
+    radial-gradient(ellipse at 50% 0%,#32134b 0%,transparent 55%),
+    linear-gradient(160deg,#020108,#10051c 55%,#1c092b);
+  overflow-x:hidden;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 25px 15px 50px;
-      font-family: Georgia, serif;
-      color: #fff1f7;
-      background:
-        radial-gradient(circle at 15% 10%, #63304f 0, transparent 35%),
-        radial-gradient(circle at 90% 80%, #47234f 0, transparent 35%),
-        linear-gradient(145deg, #170d20, #291329, #100c19);
-    }
+#stars,#petals {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
 
-    .container {
-      width: 100%;
-      max-width: 520px;
-      margin: auto;
-    }
+#stars { z-index:0; }
+#petals { z-index:2; }
 
-    .back-link {
-      display: inline-block;
-      margin-bottom: 22px;
-      color: #f6b7d0;
-      text-decoration: none;
-      font-size: 14px;
-    }
+.page {
+  position:relative;
+  z-index:3;
+  max-width:500px;
+  margin:auto;
+}
 
-    .player-card {
-      padding: 27px 22px;
-      border: 1px solid #ffffff18;
-      border-radius: 25px;
-      background: #ffffff0d;
-      box-shadow: 0 15px 50px #00000055;
-      backdrop-filter: blur(15px);
-      text-align: center;
-    }
+.back {
+  display:block;
+  width:fit-content;
+  margin:0 auto 18px;
+  color:#d5a9f5;
+  text-decoration:none;
+  font-size:13px;
+}
 
-    .cover {
-      width: 210px;
-      height: 210px;
-      margin: 0 auto 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 30% 25%, #ffcfdf, transparent 35%),
-        linear-gradient(145deg, #e66b9c, #783c78, #302044);
-      box-shadow: 0 12px 35px #e7548050;
-      font-size: 75px;
-      animation: coverGlow 4s ease-in-out infinite;
-    }
+.card {
+  padding:25px 19px;
+  border:1px solid #b47be844;
+  border-radius:25px;
+  background:linear-gradient(145deg,#180d29eF,#0b0719f2);
+  box-shadow:0 12px 45px #0008,0 0 25px #9a48d522;
+}
 
-    @keyframes coverGlow {
-      50% {
-        box-shadow: 0 12px 48px #e7548080;
-      }
-    }
+.eyebrow {
+  text-align:center;
+  color:#c99bea;
+  letter-spacing:3px;
+  font-size:10px;
+  text-transform:uppercase;
+}
 
-    .eyebrow {
-      color: #e8a9c5;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
+h1 {
+  text-align:center;
+  font-weight:normal;
+  font-size:clamp(27px,7vw,35px);
+  margin:12px 0 7px;
+  color:#f5d9ff;
+  text-shadow:0 0 18px #c47aff77;
+}
 
-    h1 {
-      margin: 12px 0 8px;
-      font-size: clamp(27px, 7vw, 35px);
-      font-weight: normal;
-    }
+.subtitle {
+  text-align:center;
+  color:#c7a9dc;
+  font-size:13px;
+  margin:0 0 23px;
+}
 
-    .subtitle {
-      margin: 0;
-      color: #d9b5c8;
-      font-size: 15px;
-    }
+.cover {
+  width:180px;
+  height:180px;
+  margin:0 auto 23px;
+  border-radius:25px;
+  display:grid;
+  place-items:center;
+  font-size:75px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 30% 25%,#e8b7ff,transparent 35%),
+    linear-gradient(145deg,#8c45c4,#46216e,#180e35);
+  box-shadow:0 0 35px #a64ce966,inset 0 0 25px #ffffff20;
+  animation:floatCover 4s ease-in-out infinite;
+}
 
-    .player-controls {
-      margin-top: 28px;
-    }
+@keyframes floatCover {
+  50% { transform:translateY(-7px) rotate(2deg); }
+}
 
-    .time-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 9px;
-      color: #dcb8ca;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-    }
+.cover.playing {
+  animation:floatCover 4s ease-in-out infinite,coverGlow 2s infinite;
+}
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: #f17eac;
-      cursor: pointer;
-    }
+@keyframes coverGlow {
+  50% { box-shadow:0 0 48px #d17cffaa; }
+}
 
-    .buttons {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 20px;
-    }
+.song-name {
+  text-align:center;
+  font-size:17px;
+  color:#f3d9ff;
+}
 
-    .control-button {
-      width: 48px;
-      height: 48px;
-      border: 1px solid #ffffff25;
-      border-radius: 50%;
-      color: white;
-      background: #ffffff12;
-      font-size: 19px;
-      cursor: pointer;
-      transition: transform .2s, background .2s;
-      -webkit-tap-highlight-color: transparent;
-    }
+.song-caption {
+  text-align:center;
+  font-size:12px;
+  color:#bda0d3;
+}
 
-    .control-button:active {
-      transform: scale(.91);
-      background: #e7548060;
-    }
+.time-row {
+  display:flex;
+  justify-content:space-between;
+  color:#c6a7dc;
+  font:12px Arial,sans-serif;
+  margin:23px 0 8px;
+}
 
-    .play-button {
-      width: 62px;
-      height: 62px;
-      border: none;
-      color: #542039;
-      background: #f5b4ce;
-      font-size: 25px;
-    }
+input[type=range] {
+  width:100%;
+  accent-color:#c879ff;
+  cursor:pointer;
+}
 
-    #status {
-      min-height: 20px;
-      margin: 17px 0 0;
-      color: #efb9d0;
-      font-size: 13px;
-    }
+.controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:23px;
+  margin:17px 0;
+}
 
-    .lyrics-card {
-      margin-top: 25px;
-      padding: 25px 20px;
-      border: 1px solid #ffffff18;
-      border-radius: 25px;
-      background: #ffffff0d;
-      box-shadow: 0 12px 35px #00000035;
-    }
+.control {
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  border:1px solid #b67be855;
+  color:#ead4ff;
+  background:#ffffff0d;
+  font-size:19px;
+  cursor:pointer;
+  transition:transform .2s,background .2s;
+}
 
-    .lyrics-heading {
-      margin: 0 0 6px;
-      text-align: center;
-      font-size: 24px;
-      font-weight: normal;
-    }
+.control:active {
+  transform:scale(.86);
+  background:#9b4edb55;
+}
 
-    .lyrics-caption {
-      margin: 0 0 25px;
-      color: #d5a9bf;
-      text-align: center;
-      font-size: 13px;
-    }
+.play {
+  width:61px;
+  height:61px;
+  border:0;
+  background:linear-gradient(145deg,#d99aff,#9947d1);
+  color:white;
+  font-size:24px;
+  box-shadow:0 0 22px #a84be866;
+}
 
-    #lyrics {
-      max-height: 440px;
-      overflow-y: auto;
-      padding: 5px 4px;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: #b75c88 transparent;
-    }
+#status {
+  text-align:center;
+  min-height:18px;
+  color:#caa5e5;
+  font-size:12px;
+}
 
-    .section-title {
-      margin: 25px 0 12px;
-      color: #f1a9c7;
-      text-align: center;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+.divider {
+  height:1px;
+  margin:22px 0;
+  background:linear-gradient(90deg,transparent,#a66bce88,transparent);
+}
 
-    .lyric-line {
-      margin: 13px 0;
-      color: #987b8d;
-      text-align: center;
-      font-size: 16px;
-      line-height: 1.7;
-      opacity: .55;
-      transition: color .35s, opacity .35s, transform .35s;
-    }
+.lyrics-title {
+  text-align:center;
+  font-size:23px;
+  font-weight:normal;
+  margin:0 0 6px;
+  color:#efd8ff;
+}
 
-    .lyric-line.active {
-      color: #ffb5d1;
-      opacity: 1;
-      font-size: 18px;
-      font-weight: bold;
-      text-shadow: 0 0 18px #ff73ae99;
-      transform: scale(1.025);
-    }
+.lyrics-subtitle {
+  text-align:center;
+  color:#b99acb;
+  font-size:12px;
+  margin-bottom:18px;
+}
 
-    .lyric-line.past {
-      color: #c18ca6;
-      opacity: .48;
-    }
+#lyrics {
+  max-height:420px;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:#9255bd transparent;
+  padding:5px 3px;
+}
 
-    .footer-note {
-      margin-top: 25px;
-      color: #d9a9c0;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
+.section-title {
+  text-align:center;
+  color:#d29af4;
+  font-size:11px;
+  letter-spacing:1.7px;
+  margin:23px 0 12px;
+  text-transform:uppercase;
+}
 
-    @media (max-width: 380px) {
-      .cover {
-        width: 175px;
-        height: 175px;
-      }
+.line {
+  text-align:center;
+  color:#a18aaE;
+  opacity:.6;
+  font-size:15px;
+  line-height:1.7;
+  margin:10px 0;
+  padding:3px;
+  border-radius:9px;
+  transition:.35s;
+  cursor:pointer;
+}
 
-      .player-card {
-        padding: 23px 16px;
-      }
+.line.past { opacity:.35; }
 
-      .lyrics-card {
-        padding: 22px 14px;
-      }
-    }
-  </style>
+.line.active {
+  color:#f0c4ff;
+  opacity:1;
+  font-weight:bold;
+  font-size:17px;
+  background:#a64edb20;
+  text-shadow:0 0 13px #d78bff;
+  transform:scale(1.02);
+}
+
+.footer {
+  text-align:center;
+  color:#b99acb;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:22px;
+}
+
+/* ORIGINAL BIRTHDAY TAP EFFECT */
+
+.tap-heart {
+  position:fixed;z-index:99999;pointer-events:none;
+  font-size:20px;line-height:1;user-select:none;
+  will-change:transform,opacity;
+  animation:heartBubble 1.15s ease-out forwards;
+}
+.tap-sparkle {
+  position:fixed;z-index:99999;width:5px;height:5px;
+  border-radius:50%;background:#fff0fb;
+  box-shadow:0 0 8px #ff8ed4,0 0 15px #c88aff;
+  pointer-events:none;
+  animation:sparklePop .8s ease-out forwards;
+}
+@keyframes heartBubble {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}
+  20%{opacity:1;transform:translate(-50%,-65%) scale(1.25) rotate(10deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--drift)),calc(-50% - var(--rise))) scale(.55) rotate(var(--rotation))}
+}
+@keyframes sparklePop {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0)}
+  30%{opacity:1;transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) scale(1.5)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) scale(0)}
+}
+
+/* ORIGINAL LONG-PRESS HEART */
+
+.hold-heart-wrap {
+  position:fixed;z-index:100000;width:76px;height:76px;
+  display:grid;place-items:center;pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+.hold-heart-ring {
+  position:absolute;inset:0;border:2px solid #ffc0e6;
+  border-radius:50%;box-shadow:0 0 18px #ff8acb,inset 0 0 15px #e99aff55;
+  animation:ringCharge .55s ease-out forwards;
+}
+.hold-heart-symbol {
+  position:relative;font-size:42px;color:#ff8acb;
+  text-shadow:0 0 8px #fff,0 0 18px #ff69b4,0 0 35px #c477ff;
+  animation:heartCharge .55s ease-out forwards;
+}
+@keyframes ringCharge {
+  0%{transform:scale(.15);opacity:0}
+  40%{opacity:1}
+  100%{transform:scale(1.15);opacity:.85}
+}
+@keyframes heartCharge {
+  0%{transform:scale(.2);opacity:.3}
+  65%{transform:scale(1.35);opacity:1}
+  100%{transform:scale(1.05);opacity:1}
+}
+.burst-particle {
+  position:fixed;z-index:100001;pointer-events:none;
+  user-select:none;line-height:1;transform:translate(-50%,-50%);
+  animation:heartBurst .85s cubic-bezier(.15,.7,.25,1) forwards;
+}
+@keyframes heartBurst {
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.2) rotate(0)}
+  70%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(.25) rotate(var(--burst-rotation))}
+}
+
+/* ORIGINAL MAGICAL STAR TRAIL */
+
+.magic-trail-star {
+  position:fixed;z-index:99998;pointer-events:none;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--trail-color);
+  box-shadow:0 0 6px var(--trail-color),0 0 14px var(--trail-color);
+  transform:translate(-50%,-50%);
+  animation:trailFade 850ms ease-out forwards;
+}
+.magic-trail-star::before {
+  content:"✦";position:absolute;left:50%;top:50%;
+  font-size:13px;color:var(--trail-color);
+  transform:translate(-50%,-50%);
+  text-shadow:0 0 8px var(--trail-color);
+}
+@keyframes trailFade {
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(0)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--trail-drift)),calc(-50% - 25px)) scale(0) rotate(100deg)}
+}
+
+@media(max-width:380px) {
+  .card {padding:22px 14px}
+  .cover {width:155px;height:155px}
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<div id="stars"></div>
+<div id="petals"></div>
 
-    <a href="index.html" class="back-link">← Back to the birthday surprise</a>
+<main class="page">
+<a class="back" href="index.html">← Back to the birthday surprise</a>
 
-    <section class="player-card">
+<section class="card">
 
-      <div class="cover" aria-label="Pink heart artwork">
-        ♡
-      </div>
+  <div class="eyebrow">A little melody, made for you</div>
+  <h1>Wherever You Are ♡</h1>
+  <p class="subtitle">A Birthday Song for Bani</p>
 
-      <p class="eyebrow">A little melody, made for you</p>
+  <div class="cover" id="cover">♡</div>
 
-      <h1>Wherever You Are ♡</h1>
+  <div class="song-name">Wherever You Are</div>
+  <p class="song-caption">Every note holds a little piece of my heart. ♡</p>
 
-      <p class="subtitle">A Birthday Song for Bani</p>
+  <div class="time-row">
+    <span id="currentTime">0:00</span>
+    <span id="duration">Loading...</span>
+  </div>
 
-      <div class="player-controls">
+  <input id="progress" type="range" min="0" max="100" value="0">
 
-        <div class="time-row">
-          <span id="currentTime">0:00</span>
-          <span id="duration">0:00</span>
-        </div>
+  <div class="controls">
+    <button class="control" id="restart" aria-label="Restart">↺</button>
+    <button class="control play" id="play" aria-label="Play">▶</button>
+    <button class="control" id="stop" aria-label="Stop">■</button>
+  </div>
 
-        <input
-          type="range"
-          id="progress"
-          min="0"
-          max="100"
-          value="0"
-          aria-label="Song progress"
-        >
+  <p id="status">Preparing your song... ♡</p>
 
-        <div class="buttons">
+  <div class="divider"></div>
 
-          <button
-            class="control-button"
-            id="restartButton"
-            aria-label="Restart song"
-          >
-            ↺
-          </button>
+  <h2 class="lyrics-title">Lyrics ♡</h2>
+  <p class="lyrics-subtitle">A few words from my heart.</p>
 
-          <button
-            class="control-button play-button"
-            id="playButton"
-            aria-label="Play song"
-          >
-            ▶
-          </button>
+  <div id="lyrics"></div>
 
-          <button
-            class="control-button"
-            id="stopButton"
-            aria-label="Stop song"
-          >
-            ■
-          </button>
+  <div class="footer">
+    Made with care, just for you, Bani. ♡<br>
+    Some memories deserve their own melody. ✨
+  </div>
 
-        </div>
+</section>
+</main>
 
-        <p id="status">A little song, just for you. 💌</p>
+<audio id="specialSong" preload="metadata" playsinline>
+  <source src="assets/bani-custom-song.mp3" type="audio/mpeg">
+</audio>
 
-      </div>
-    </section>
+<script>
+// =========================================
+// ORIGINAL GALAXY BACKGROUND
+// =========================================
 
-    <section class="lyrics-card">
+const stars = document.getElementById("stars");
+const petals = document.getElementById("petals");
 
-      <h2 class="lyrics-heading">Lyrics ♡</h2>
+for(let i=0;i<100;i++){
+  const star=document.createElement("span");
+  star.style.cssText=`
+    position:absolute;width:${Math.random()*3+1}px;
+    height:${Math.random()*3+1}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    background:white;border-radius:50%;
+    opacity:${Math.random()};
+    animation:twinkle ${2+Math.random()*4}s infinite ease-in-out;
+  `;
+  stars.appendChild(star);
+}
 
-      <p class="lyrics-caption">
-        Every word holds a little memory.
-      </p>
+const bgStyle=document.createElement("style");
+bgStyle.textContent=`
+@keyframes twinkle {
+  0%,100%{opacity:.2;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.5)}
+}
+.shooting-star {
+  position:absolute;width:120px;height:2px;
+  background:linear-gradient(90deg,transparent,#fff,#ffb6e6);
+  box-shadow:0 0 12px #ffb6e6;
+  transform:rotate(-35deg);
+  animation:shoot 1.5s linear forwards;
+}
+@keyframes shoot {
+  from{transform:translate(0,0) rotate(-35deg);opacity:1}
+  to{transform:translate(-300px,250px) rotate(-35deg);opacity:0}
+}
+.falling-rose {
+  position:absolute;top:-35px;width:17px;height:24px;
+  border-radius:85% 10% 85% 15%;
+  background:linear-gradient(140deg,#ffd0e2,#ed5c98,#a91d57);
+  pointer-events:none;
+  animation:roseFall linear forwards;
+}
+@keyframes roseFall {
+  0%{transform:translateY(-5vh) rotate(0);opacity:0}
+  15%{opacity:.95}
+  100%{transform:translate(65px,110vh) rotate(650deg);opacity:0}
+}
+`;
+document.head.appendChild(bgStyle);
 
-      <div id="lyrics"></div>
+function createShootingStar(){
+  const star=document.createElement("span");
+  star.className="shooting-star";
+  star.style.top=Math.random()*60+"%";
+  star.style.left=Math.random()*100+"%";
+  stars.appendChild(star);
+  setTimeout(()=>star.remove(),1600);
+}
+setInterval(createShootingStar,2200);
 
-    </section>
+function createRose(){
+  const rose=document.createElement("span");
+  rose.className="falling-rose";
+  rose.style.left=Math.random()*100+"%";
+  rose.style.animationDuration=(8+Math.random()*7)+"s";
+  petals.appendChild(rose);
+  setTimeout(()=>rose.remove(),16000);
+}
+setInterval(createRose,1100);
 
-    <p class="footer-note">
-      Made with care, just for you, Bani. 💗<br>
-      Some memories deserve their own melody.
-    </p>
 
-  </main>
+// =========================================
+// COMPLETE LYRICS
+// =========================================
 
-  <audio id="specialSong" preload="metadata" playsinline>
-    <source src="assets/bani-custom-song.mp3" type="audio/mpeg">
-    Your browser does not support audio playback.
-  </audio>
+const sections=[
+["Verse 1 – Soft Piano",[
+"If I could stop the hands of time,",
+"I'd spend forever by your side.",
+"No fancy places, nothing new,",
+"My favourite world is time with you.",
+"Those little moments, just us two,",
+"The silly things you always do.",
+"And every time you make me smile,",
+"I wish I could stay there for a while."
+]],
+["Pre-Chorus",[
+"Do you remember that pineapple cake?",
+"Those little memories I'll never trade.",
+"You called me monkey, laughed at me,",
+"And somehow that's where I feel so free."
+]],
+["Chorus – Romantic",[
+"Happy birthday, my Bani, my light,",
+"You're my favourite thought every night.",
+"If I had a thousand lives to live,",
+"A thousand times, my heart I'd give.",
+"And when the stars forget to shine,",
+"I'll still be yours, you'll still be mine.",
+"No matter where this world may go,",
+"You're my favourite story, the one I know."
+]],
+["Verse 2 – Sweet and Playful",[
+"I don't need diamonds, I don't need gold,",
+"Just your hand to hold when we're growing old.",
+"I want those talks that never end,",
+"My lover, my soulmate, my best friend.",
+"You call me monkey, I pretend to be mad,",
+"But secretly, it's the cutest name I've ever had.",
+"Keep teasing me just like you do,",
+"Because even my silly side belongs to you."
+]],
+["Pre-Chorus 2",[
+"If I could go back and live those days,",
+"I'd choose the same moments in every way.",
+"The cake, your smile, the time we share,",
+"I find my happiness whenever you're there."
+]],
+["Chorus – More Emotional",[
+"Happy birthday, my Bani, my heart,",
+"Even distance can't keep us apart.",
+"If life is a song, you're my favourite tune,",
+"My brightest sunshine, my sweetest moon.",
+"So make a wish and close your eyes,",
+"I hope your dreams reach beyond the skies.",
+"And if there's one thing I want you to know,",
+"I'll keep choosing you, wherever we go."
+]],
+["Bridge – Piano Only, Emotional",[
+"Maybe one day we'll look behind,",
+"And miss these moments frozen in time.",
+"The pineapple cake, the laughter, the silly fights,",
+"Our little conversations late at night.",
+"And if you ever wonder what you mean to me,",
+"You're more than words could ever make me see.",
+"I don't know what tomorrow holds,",
+"But I want your hand through every road."
+]],
+["Final Chorus – Soft and Heartfelt",[
+"Happy birthday, my Bani, my forever,",
+"I hope we stay this way together.",
+"Through every season, every change,",
+"My love for you will stay the same.",
+"And when we're old, I hope we'll see,",
+"Those same two people we used to be.",
+"You'll still call me monkey, I'll still smile,",
+"And I'll still fall for you every once in a while."
+]],
+["Outro – Whispered, Almost Like a Promise",[
+"Happy birthday, Bani...",
+"Thank you for every little moment,",
+"Every laugh, every memory.",
+"And if I get to live this life again,",
+"I'd still want to be your monkey.",
+"Because my favourite place in this whole world...",
+"Is wherever you are. ❤️"
+]]
+];
 
-  <script>
-    // =========================================
-    // 1. SONG ELEMENTS
-    // =========================================
+const lyrics=document.getElementById("lyrics");
+const entries=[];
 
-    const song = document.getElementById("specialSong");
-    const playButton = document.getElementById("playButton");
-    const restartButton = document.getElementById("restartButton");
-    const stopButton = document.getElementById("stopButton");
-    const progress = document.getElementById("progress");
+sections.forEach(([heading,lines])=>{
+  const h=document.createElement("div");
+  h.className="section-title";
+  h.textContent=heading;
+  lyrics.appendChild(h);
 
-    const currentTimeDisplay = document.getElementById("currentTime");
-    const durationDisplay = document.getElementById("duration");
-    const status = document.getElementById("status");
-    const lyricsContainer = document.getElementById("lyrics");
+  lines.forEach(text=>{
+    const p=document.createElement("p");
+    p.className="line";
+    p.textContent=text;
+    lyrics.appendChild(p);
+    entries.push({text,element:p});
+  });
+});
 
-    // =========================================
-    // 2. COMPLETE LYRICS
-    // =========================================
 
-    const lyricSections = [
-      {
-        title: "Verse 1 – Soft Piano",
-        lines: [
-          "If I could stop the hands of time,",
-          "I'd spend forever by your side.",
-          "No fancy places, nothing new,",
-          "My favourite world is time with you.",
-          "Those little moments, just us two,",
-          "The silly things you always do.",
-          "And every time you make me smile,",
-          "I wish I could stay there for a while."
-        ]
-      },
-      {
-        title: "Pre-Chorus",
-        lines: [
-          "Do you remember that pineapple cake?",
-          "Those little memories I'll never trade.",
-          "You called me monkey, laughed at me,",
-          "And somehow that's where I feel so free."
-        ]
-      },
-      {
-        title: "Chorus – Romantic",
-        lines: [
-          "Happy birthday, my Bani, my light,",
-          "You're my favourite thought every night.",
-          "If I had a thousand lives to live,",
-          "A thousand times, my heart I'd give.",
-          "And when the stars forget to shine,",
-          "I'll still be yours, you'll still be mine.",
-          "No matter where this world may go,",
-          "You're my favourite story, the one I know."
-        ]
-      },
-      {
-        title: "Verse 2 – Sweet and Playful",
-        lines: [
-          "I don't need diamonds, I don't need gold,",
-          "Just your hand to hold when we're growing old.",
-          "I want those talks that never end,",
-          "My lover, my soulmate, my best friend.",
-          "You call me monkey, I pretend to be mad,",
-          "But secretly, it's the cutest name I've ever had.",
-          "Keep teasing me just like you do,",
-          "Because even my silly side belongs to you."
-        ]
-      },
-      {
-        title: "Pre-Chorus 2",
-        lines: [
-          "If I could go back and live those days,",
-          "I'd choose the same moments in every way.",
-          "The cake, your smile, the time we share,",
-          "I find my happiness whenever you're there."
-        ]
-      },
-      {
-        title: "Chorus – More Emotional",
-        lines: [
-          "Happy birthday, my Bani, my heart,",
-          "Even distance can't keep us apart.",
-          "If life is a song, you're my favourite tune,",
-          "My brightest sunshine, my sweetest moon.",
-          "So make a wish and close your eyes,",
-          "I hope your dreams reach beyond the skies.",
-          "And if there's one thing I want you to know,",
-          "I'll keep choosing you, wherever we go."
-        ]
-      },
-      {
-        title: "Bridge – Piano Only, Emotional",
-        lines: [
-          "Maybe one day we'll look behind,",
-          "And miss these moments frozen in time.",
-          "The pineapple cake, the laughter, the silly fights,",
-          "Our little conversations late at night.",
-          "And if you ever wonder what you mean to me,",
-          "You're more than words could ever make me see.",
-          "I don't know what tomorrow holds,",
-          "But I want your hand through every road."
-        ]
-      },
-      {
-        title: "Final Chorus – Soft and Heartfelt",
-        lines: [
-          "Happy birthday, my Bani, my forever,",
-          "I hope we stay this way together.",
-          "Through every season, every change,",
-          "My love for you will stay the same.",
-          "And when we're old, I hope we'll see,",
-          "Those same two people we used to be.",
-          "You'll still call me monkey, I'll still smile,",
-          "And I'll still fall for you every once in a while."
-        ]
-      },
-      {
-        title: "Outro – Whispered, Almost Like a Promise",
-        lines: [
-          "Happy birthday, Bani...",
-          "Thank you for every little moment,",
-          "Every laugh, every memory.",
-          "And if I get to live this life again,",
-          "I'd still want to be your monkey.",
-          "Because my favourite place in this whole world...",
-          "Is wherever you are. ❤️"
-        ]
-      }
-    ];
+// =========================================
+// AUDIO PLAYER
+// =========================================
 
-    // =========================================
-    // 3. DISPLAY ALL LYRICS
-    // =========================================
+const song=document.getElementById("specialSong");
+const play=document.getElementById("play");
+const restart=document.getElementById("restart");
+const stop=document.getElementById("stop");
+const progress=document.getElementById("progress");
+const current=document.getElementById("currentTime");
+const duration=document.getElementById("duration");
+const status=document.getElementById("status");
+const cover=document.getElementById("cover");
 
-    const lyricElements = [];
-    const lyricEntries = [];
+function fmt(t){
+  if(!Number.isFinite(t)||t<0)return "0:00";
+  return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+}
 
-    lyricSections.forEach(section => {
+function loadDuration(){
+  if(!Number.isFinite(song.duration)||song.duration<=0)return;
+  duration.textContent=fmt(song.duration);
+  progress.max=song.duration;
+  calculateTimings();
+}
 
-      const heading = document.createElement("h3");
-      heading.className = "section-title";
-      heading.textContent = section.title;
-      lyricsContainer.appendChild(heading);
+song.addEventListener("loadedmetadata",loadDuration);
+song.addEventListener("durationchange",loadDuration);
 
-      section.lines.forEach(line => {
+song.addEventListener("canplay",()=>{
+  status.textContent="Your song is ready, Bani. ♡";
+});
 
-        const paragraph = document.createElement("p");
-        paragraph.className = "lyric-line";
-        paragraph.textContent = line;
+song.addEventListener("error",()=>{
+  duration.textContent="--:--";
+  status.textContent="Song file not found. Check assets/bani-custom-song.mp3";
+});
 
-        lyricsContainer.appendChild(paragraph);
-
-        lyricElements.push(paragraph);
-
-        lyricEntries.push({
-          text: line,
-          element: paragraph
-        });
-
-      });
-
-    });
-
-    // =========================================
-    // 4. ESTIMATED LYRIC TIMING
-    // =========================================
-
-    // The recording is 4 minutes 26.52 seconds.
-    // These timings distribute the lyrics across the
-    // song based on line length. They are estimates,
-    // not detected vocal timestamps.
-
-    const EXPECTED_DURATION = 266.52;
-
-    function calculateLyricTimings() {
-
-      const totalWeight = lyricEntries.reduce((sum, entry) => {
-        return sum + Math.max(5, entry.text.split(/\s+/).length);
-      }, 0);
-
-      let elapsed = 0;
-
-      lyricEntries.forEach(entry => {
-
-        const weight = Math.max(5, entry.text.split(/\s+/).length);
-
-        const lineDuration =
-          EXPECTED_DURATION * (weight / totalWeight);
-
-        entry.start = elapsed;
-        entry.end = elapsed + lineDuration;
-
-        elapsed += lineDuration;
-
-      });
+play.addEventListener("click",async()=>{
+  if(song.paused){
+    try{
+      await song.play();
+    }catch(error){
+      status.textContent="Couldn't play the song. Check the MP3 file. 💗";
+      console.error(error);
     }
+  }else{
+    song.pause();
+  }
+});
 
-    calculateLyricTimings();
+song.addEventListener("play",()=>{
+  play.textContent="Ⅱ";
+  cover.classList.add("playing");
+  status.textContent="Your song is playing. ♡";
+});
 
-    // =========================================
-    // 5. FORMAT TIME
-    // =========================================
+song.addEventListener("pause",()=>{
+  play.textContent="▶";
+  cover.classList.remove("playing");
+});
 
-    function formatTime(seconds) {
+restart.addEventListener("click",()=>{
+  song.currentTime=0;
+  song.play().catch(()=>status.textContent="Tap play to start. ♡");
+  updateLyrics();
+});
 
-      if (!Number.isFinite(seconds)) return "0:00";
+stop.addEventListener("click",()=>{
+  song.pause();
+  song.currentTime=0;
+  progress.value=0;
+  current.textContent="0:00";
+  updateLyrics();
+  status.textContent="Stopped at the beginning. ♡";
+});
 
-      const minutes = Math.floor(seconds / 60);
-      const remainingSeconds = Math.floor(seconds % 60);
+song.addEventListener("timeupdate",()=>{
+  current.textContent=fmt(song.currentTime);
+  progress.value=song.currentTime;
+  updateLyrics();
+});
 
-      return minutes + ":" +
-        String(remainingSeconds).padStart(2, "0");
+progress.addEventListener("input",()=>{
+  song.currentTime=Number(progress.value);
+  updateLyrics();
+});
+
+song.addEventListener("ended",()=>{
+  play.textContent="▶";
+  cover.classList.remove("playing");
+  status.textContent="I hope this song made you smile. ❤️";
+});
+
+
+// =========================================
+// ESTIMATED LYRIC TIMINGS
+// =========================================
+
+function calculateTimings(){
+  if(!Number.isFinite(song.duration)||song.duration<=0)return;
+
+  const weights=entries.map(e=>Math.max(5,e.text.split(/\s+/).length));
+  const total=weights.reduce((a,b)=>a+b,0);
+  let cursor=0;
+
+  entries.forEach((entry,i)=>{
+    entry.start=cursor;
+    cursor+=song.duration*weights[i]/total;
+    entry.end=cursor;
+  });
+}
+
+let activeIndex=-1;
+
+function updateLyrics(){
+  let found=-1;
+
+  entries.forEach((entry,i)=>{
+    if(song.currentTime>=entry.start&&song.currentTime<entry.end)found=i;
+  });
+
+  if(found===activeIndex)return;
+  activeIndex=found;
+
+  entries.forEach((entry,i)=>{
+    entry.element.classList.remove("active","past");
+    if(i<found)entry.element.classList.add("past");
+    if(i===found){
+      entry.element.classList.add("active");
+      entry.element.scrollIntoView({behavior:"smooth",block:"center"});
     }
+  });
+}
 
-    // =========================================
-    // 6. HIGHLIGHT CURRENT LYRIC
-    // =========================================
-
-    let activeLyricIndex = -1;
-
-    function updateLyrics() {
-
-      const current = song.currentTime;
-
-      let newIndex = -1;
-
-      for (let i = 0; i < lyricEntries.length; i++) {
-
-        if (
-          current >= lyricEntries[i].start &&
-          current < lyricEntries[i].end
-        ) {
-          newIndex = i;
-          break;
-        }
-
-      }
-
-      if (newIndex === activeLyricIndex) return;
-
-      activeLyricIndex = newIndex;
-
-      lyricElements.forEach((element, index) => {
-
-        element.classList.remove("active", "past");
-
-        if (index < newIndex) {
-          element.classList.add("past");
-        }
-
-        if (index === newIndex) {
-          element.classList.add("active");
-
-          element.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          });
-        }
-
-      });
-
+entries.forEach(entry=>{
+  entry.element.addEventListener("click",()=>{
+    if(Number.isFinite(entry.start)){
+      song.currentTime=entry.start;
+      updateLyrics();
     }
+  });
+});
 
-    // =========================================
-    // 7. PLAY / PAUSE
-    // =========================================
 
-    playButton.addEventListener("click", async () => {
+// =========================================
+// ORIGINAL TAP HEART EFFECT — 5 + 5
+// =========================================
 
-      try {
+const hearts=["♥","♡","❤","💕"];
+const colors=["#ff91c8","#ffc1e2","#d7a0ff","#fff0fb"];
+let lastTapEffect=0;
 
-        if (song.paused) {
+function createTapEffect(x,y){
+  const now=Date.now();
+  if(now-lastTapEffect<65)return;
+  lastTapEffect=now;
 
-          await song.play();
+  for(let i=0;i<5;i++){
+    const heart=document.createElement("span");
+    heart.className="tap-heart";
+    heart.textContent=hearts[Math.floor(Math.random()*hearts.length)];
 
-        } else {
+    const drift=(Math.random()-.5)*110;
+    const rise=65+Math.random()*95;
+    const rotation=(Math.random()-.5)*65;
 
-          song.pause();
+    heart.style.left=x+"px";
+    heart.style.top=y+"px";
+    heart.style.color=colors[Math.floor(Math.random()*colors.length)];
+    heart.style.fontSize=(13+Math.random()*17)+"px";
+    heart.style.setProperty("--drift",drift+"px");
+    heart.style.setProperty("--rise",rise+"px");
+    heart.style.setProperty("--rotation",rotation+"deg");
 
-        }
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1250);
+  }
 
-      } catch (error) {
+  for(let i=0;i<5;i++){
+    const sparkle=document.createElement("span");
+    sparkle.className="tap-sparkle";
+    sparkle.style.left=x+"px";
+    sparkle.style.top=y+"px";
+    sparkle.style.setProperty("--spark-x",(Math.random()-.5)*85+"px");
+    sparkle.style.setProperty("--spark-y",(Math.random()-.5)*85+"px");
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),900);
+  }
+}
 
-        status.textContent =
-          "Couldn't play the song. Please check the MP3 file. 💗";
 
-      }
+// =========================================
+// ORIGINAL LONG PRESS — 550ms
+// =========================================
 
-    });
+const LONG_PRESS_DELAY=550;
+const LONG_PRESS_MOVE_LIMIT=18;
 
-    song.addEventListener("play", () => {
-      playButton.textContent = "Ⅱ";
-      playButton.setAttribute("aria-label", "Pause song");
-      status.textContent = "Your song is playing, Bani. ♡";
-    });
+let activePointer=null;
+let longPressTimer=null;
+let holdElement=null;
+let longPressTriggered=false;
 
-    song.addEventListener("pause", () => {
-      playButton.textContent = "▶";
-      playButton.setAttribute("aria-label", "Play song");
-    });
+function showChargingHeart(x,y){
+  const wrap=document.createElement("div");
+  wrap.className="hold-heart-wrap";
+  wrap.style.left=x+"px";
+  wrap.style.top=y+"px";
 
-    // =========================================
-    // 8. RESTART SONG
-    // =========================================
+  const ring=document.createElement("span");
+  ring.className="hold-heart-ring";
 
-    restartButton.addEventListener("click", () => {
+  const heart=document.createElement("span");
+  heart.className="hold-heart-symbol";
+  heart.textContent="♥";
 
-      song.currentTime = 0;
+  wrap.append(ring,heart);
+  document.body.appendChild(wrap);
+  holdElement=wrap;
+}
 
-      song.play().catch(() => {
-        status.textContent = "Tap play to start your song. 💗";
-      });
+function removeChargingHeart(){
+  if(holdElement){holdElement.remove();holdElement=null;}
+}
 
-      updateLyrics();
+function createHeartExplosion(x,y){
+  const particles=["♥","♡","❤","💕","✦","✧","✨","♥","♡","✦","❤","✧","💕","♥","✨","♡","✦","❤"];
+  const burstColors=["#ff80bd","#ffc3e5","#d8a2ff","#fff0fa","#ffb6d9"];
 
-    });
+  particles.forEach((symbol,i)=>{
+    const particle=document.createElement("span");
+    particle.className="burst-particle";
+    particle.textContent=symbol;
 
-    // =========================================
-    // 9. STOP SONG
-    // =========================================
+    const angle=Math.PI*2*i/particles.length;
+    const distance=65+Math.random()*100;
 
-    stopButton.addEventListener("click", () => {
+    particle.style.left=x+"px";
+    particle.style.top=y+"px";
+    particle.style.color=burstColors[Math.floor(Math.random()*burstColors.length)];
+    particle.style.fontSize=(12+Math.random()*19)+"px";
+    particle.style.setProperty("--burst-x",Math.cos(angle)*distance+"px");
+    particle.style.setProperty("--burst-y",Math.sin(angle)*distance+"px");
+    particle.style.setProperty("--burst-rotation",(Math.random()*180-90)+"deg");
 
-      song.pause();
-      song.currentTime = 0;
+    document.body.appendChild(particle);
+    setTimeout(()=>particle.remove(),950);
+  });
+}
 
-      updateLyrics();
+function clearLongPress(){
+  if(longPressTimer!==null){
+    clearTimeout(longPressTimer);
+    longPressTimer=null;
+  }
+}
 
-      status.textContent = "The song has been stopped. ♡";
+function startLongPress(event){
+  if(event.pointerType==="mouse"&&event.button!==0)return;
 
-    });
+  activePointer={
+    id:event.pointerId,
+    startX:event.clientX,
+    startY:event.clientY,
+    x:event.clientX,
+    y:event.clientY
+  };
 
-    // =========================================
-    // 10. SONG PROGRESS
-    // =========================================
+  longPressTriggered=false;
+  clearLongPress();
 
-    song.addEventListener("loadedmetadata", () => {
+  longPressTimer=setTimeout(()=>{
+    if(!activePointer)return;
+    longPressTriggered=true;
+    showChargingHeart(activePointer.x,activePointer.y);
+  },LONG_PRESS_DELAY);
+}
 
-      durationDisplay.textContent =
-        formatTime(song.duration);
+function moveLongPress(event){
+  if(!activePointer||event.pointerId!==activePointer.id)return;
 
-      progress.max = song.duration || EXPECTED_DURATION;
+  const distance=Math.hypot(
+    event.clientX-activePointer.startX,
+    event.clientY-activePointer.startY
+  );
 
-    });
+  if(distance>LONG_PRESS_MOVE_LIMIT){
+    clearLongPress();
+    removeChargingHeart();
+    activePointer=null;
+    longPressTriggered=false;
+    return;
+  }
 
-    song.addEventListener("timeupdate", () => {
+  activePointer.x=event.clientX;
+  activePointer.y=event.clientY;
+}
 
-      currentTimeDisplay.textContent =
-        formatTime(song.currentTime);
+function finishLongPress(event){
+  if(!activePointer||event.pointerId!==activePointer.id)return;
 
-      progress.value = song.currentTime;
+  clearLongPress();
+  const x=event.clientX;
+  const y=event.clientY;
 
-      updateLyrics();
+  if(longPressTriggered){
+    removeChargingHeart();
+    createHeartExplosion(x,y);
+  }else{
+    createTapEffect(x,y);
+  }
 
-    });
+  activePointer=null;
+  longPressTriggered=false;
+}
 
-    progress.addEventListener("input", () => {
+function cancelLongPress(event){
+  if(activePointer&&event.pointerId===activePointer.id){
+    clearLongPress();
+    removeChargingHeart();
+    activePointer=null;
+    longPressTriggered=false;
+  }
+}
 
-      song.currentTime = Number(progress.value);
+document.addEventListener("pointerdown",startLongPress,{passive:true});
+document.addEventListener("pointermove",moveLongPress,{passive:true});
+document.addEventListener("pointerup",finishLongPress,{passive:true});
+document.addEventListener("pointercancel",cancelLongPress,{passive:true});
 
-      updateLyrics();
 
-    });
+// =========================================
+// ORIGINAL MAGICAL STAR TRAIL
+// =========================================
 
-    // =========================================
-    // 11. SONG END
-    // =========================================
+const trailColors=["#ff9ed6","#d8a5ff","#ffffff","#ffc6e8","#bba2ff"];
+let lastTrailTime=0;
 
-    song.addEventListener("ended", () => {
+function createMagicTrail(x,y){
+  const now=Date.now();
+  if(now-lastTrailTime<24)return;
+  lastTrailTime=now;
 
-      playButton.textContent = "▶";
+  const star=document.createElement("span");
+  star.className="magic-trail-star";
+  star.style.left=x+"px";
+  star.style.top=y+"px";
+  star.style.setProperty("--trail-color",trailColors[Math.floor(Math.random()*trailColors.length)]);
+  star.style.setProperty("--trail-drift",(Math.random()-.5)*45+"px");
 
-      status.textContent =
-        "I hope this little song made you smile. ❤️";
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),900);
+}
 
-      activeLyricIndex = -1;
+document.addEventListener("pointermove",event=>{
+  createMagicTrail(event.clientX,event.clientY);
+},{passive:true});
 
-    });
 
-    // =========================================
-    // 12. AUDIO ERROR
-    // =========================================
+// =========================================
+// INITIAL AUDIO LOAD
+// =========================================
 
-    song.addEventListener("error", () => {
-
-      status.textContent =
-        "Song file not found. Check assets/bani-custom-song.mp3";
-
-    });
-
-  </script>
+song.load();
+console.log("Wherever You Are — Magical Song Page Ready ♡");
+</script>
 
 </body>
 </html>
