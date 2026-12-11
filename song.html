@@ -1,83 +1,728 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Song for Bani ♡</title>
+  <meta name="theme-color" content="#190d20">
+
+  <title>Wherever You Are ♡</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      box-sizing: border-box;
-      text-align: center;
+      padding: 25px 15px 50px;
       font-family: Georgia, serif;
-      color: #7a2948;
-      background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7fa);
+      color: #fff1f7;
+      background:
+        radial-gradient(circle at 15% 10%, #63304f 0, transparent 35%),
+        radial-gradient(circle at 90% 80%, #47234f 0, transparent 35%),
+        linear-gradient(145deg, #170d20, #291329, #100c19);
     }
 
-    .card {
-      max-width: 420px;
-      padding: 30px 24px;
-      background: #ffffffcc;
-      border-radius: 24px;
-      box-shadow: 0 8px 30px #d98ba533;
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
     }
 
-    button {
-      padding: 14px 22px;
-      border: none;
-      border-radius: 30px;
-      background: #e75480;
-      color: white;
-      font-size: 16px;
+    .back-link {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: #f6b7d0;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .player-card {
+      padding: 27px 22px;
+      border: 1px solid #ffffff18;
+      border-radius: 25px;
+      background: #ffffff0d;
+      box-shadow: 0 15px 50px #00000055;
+      backdrop-filter: blur(15px);
+      text-align: center;
+    }
+
+    .cover {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 30% 25%, #ffcfdf, transparent 35%),
+        linear-gradient(145deg, #e66b9c, #783c78, #302044);
+      box-shadow: 0 12px 35px #e7548050;
+      font-size: 75px;
+      animation: coverGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes coverGlow {
+      50% {
+        box-shadow: 0 12px 48px #e7548080;
+      }
+    }
+
+    .eyebrow {
+      color: #e8a9c5;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(27px, 7vw, 35px);
+      font-weight: normal;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #d9b5c8;
+      font-size: 15px;
+    }
+
+    .player-controls {
+      margin-top: 28px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: #dcb8ca;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #f17eac;
       cursor: pointer;
     }
 
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .control-button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #ffffff25;
+      border-radius: 50%;
+      color: white;
+      background: #ffffff12;
+      font-size: 19px;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .control-button:active {
+      transform: scale(.91);
+      background: #e7548060;
+    }
+
+    .play-button {
+      width: 62px;
+      height: 62px;
+      border: none;
+      color: #542039;
+      background: #f5b4ce;
+      font-size: 25px;
+    }
+
     #status {
-      margin-top: 16px;
+      min-height: 20px;
+      margin: 17px 0 0;
+      color: #efb9d0;
+      font-size: 13px;
+    }
+
+    .lyrics-card {
+      margin-top: 25px;
+      padding: 25px 20px;
+      border: 1px solid #ffffff18;
+      border-radius: 25px;
+      background: #ffffff0d;
+      box-shadow: 0 12px 35px #00000035;
+    }
+
+    .lyrics-heading {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    .lyrics-caption {
+      margin: 0 0 25px;
+      color: #d5a9bf;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    #lyrics {
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 5px 4px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #b75c88 transparent;
+    }
+
+    .section-title {
+      margin: 25px 0 12px;
+      color: #f1a9c7;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .lyric-line {
+      margin: 13px 0;
+      color: #987b8d;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.7;
+      opacity: .55;
+      transition: color .35s, opacity .35s, transform .35s;
+    }
+
+    .lyric-line.active {
+      color: #ffb5d1;
+      opacity: 1;
+      font-size: 18px;
+      font-weight: bold;
+      text-shadow: 0 0 18px #ff73ae99;
+      transform: scale(1.025);
+    }
+
+    .lyric-line.past {
+      color: #c18ca6;
+      opacity: .48;
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      color: #d9a9c0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 380px) {
+      .cover {
+        width: 175px;
+        height: 175px;
+      }
+
+      .player-card {
+        padding: 23px 16px;
+      }
+
+      .lyrics-card {
+        padding: 22px 14px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="card">
-    <h1>For You, Bani ♡</h1>
+  <main class="container">
 
-    <p>
-      Some songs feel like hugs, and some remind us
-      of someone special. This one is for you. 💗
+    <a href="index.html" class="back-link">← Back to the birthday surprise</a>
+
+    <section class="player-card">
+
+      <div class="cover" aria-label="Pink heart artwork">
+        ♡
+      </div>
+
+      <p class="eyebrow">A little melody, made for you</p>
+
+      <h1>Wherever You Are ♡</h1>
+
+      <p class="subtitle">A Birthday Song for Bani</p>
+
+      <div class="player-controls">
+
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+
+        <input
+          type="range"
+          id="progress"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Song progress"
+        >
+
+        <div class="buttons">
+
+          <button
+            class="control-button"
+            id="restartButton"
+            aria-label="Restart song"
+          >
+            ↺
+          </button>
+
+          <button
+            class="control-button play-button"
+            id="playButton"
+            aria-label="Play song"
+          >
+            ▶
+          </button>
+
+          <button
+            class="control-button"
+            id="stopButton"
+            aria-label="Stop song"
+          >
+            ■
+          </button>
+
+        </div>
+
+        <p id="status">A little song, just for you. 💌</p>
+
+      </div>
+    </section>
+
+    <section class="lyrics-card">
+
+      <h2 class="lyrics-heading">Lyrics ♡</h2>
+
+      <p class="lyrics-caption">
+        Every word holds a little memory.
+      </p>
+
+      <div id="lyrics"></div>
+
+    </section>
+
+    <p class="footer-note">
+      Made with care, just for you, Bani. 💗<br>
+      Some memories deserve their own melody.
     </p>
 
-    <button id="playSong">Play Your Special Song 🎶</button>
+  </main>
 
-    <p id="status">Made with love, just for you. 💌</p>
-  </div>
-
-  <audio id="homeSong" loop preload="auto" playsinline>
+  <audio id="specialSong" preload="metadata" playsinline>
     <source src="assets/bani-custom-song.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
   </audio>
 
-  <script src="script.js"></script>
-
   <script>
-    const specialSong = document.getElementById("homeSong");
+    // =========================================
+    // 1. SONG ELEMENTS
+    // =========================================
 
-    document.getElementById("playSong").addEventListener("click", async () => {
-      try {
-        await specialSong.play();
-        document.getElementById("status").textContent =
-          "Your special song is playing, Bani. ♡";
-      } catch (error) {
-        document.getElementById("status").textContent =
-          "Please check that your song file is uploaded correctly. 💗";
+    const song = document.getElementById("specialSong");
+    const playButton = document.getElementById("playButton");
+    const restartButton = document.getElementById("restartButton");
+    const stopButton = document.getElementById("stopButton");
+    const progress = document.getElementById("progress");
+
+    const currentTimeDisplay = document.getElementById("currentTime");
+    const durationDisplay = document.getElementById("duration");
+    const status = document.getElementById("status");
+    const lyricsContainer = document.getElementById("lyrics");
+
+    // =========================================
+    // 2. COMPLETE LYRICS
+    // =========================================
+
+    const lyricSections = [
+      {
+        title: "Verse 1 – Soft Piano",
+        lines: [
+          "If I could stop the hands of time,",
+          "I'd spend forever by your side.",
+          "No fancy places, nothing new,",
+          "My favourite world is time with you.",
+          "Those little moments, just us two,",
+          "The silly things you always do.",
+          "And every time you make me smile,",
+          "I wish I could stay there for a while."
+        ]
+      },
+      {
+        title: "Pre-Chorus",
+        lines: [
+          "Do you remember that pineapple cake?",
+          "Those little memories I'll never trade.",
+          "You called me monkey, laughed at me,",
+          "And somehow that's where I feel so free."
+        ]
+      },
+      {
+        title: "Chorus – Romantic",
+        lines: [
+          "Happy birthday, my Bani, my light,",
+          "You're my favourite thought every night.",
+          "If I had a thousand lives to live,",
+          "A thousand times, my heart I'd give.",
+          "And when the stars forget to shine,",
+          "I'll still be yours, you'll still be mine.",
+          "No matter where this world may go,",
+          "You're my favourite story, the one I know."
+        ]
+      },
+      {
+        title: "Verse 2 – Sweet and Playful",
+        lines: [
+          "I don't need diamonds, I don't need gold,",
+          "Just your hand to hold when we're growing old.",
+          "I want those talks that never end,",
+          "My lover, my soulmate, my best friend.",
+          "You call me monkey, I pretend to be mad,",
+          "But secretly, it's the cutest name I've ever had.",
+          "Keep teasing me just like you do,",
+          "Because even my silly side belongs to you."
+        ]
+      },
+      {
+        title: "Pre-Chorus 2",
+        lines: [
+          "If I could go back and live those days,",
+          "I'd choose the same moments in every way.",
+          "The cake, your smile, the time we share,",
+          "I find my happiness whenever you're there."
+        ]
+      },
+      {
+        title: "Chorus – More Emotional",
+        lines: [
+          "Happy birthday, my Bani, my heart,",
+          "Even distance can't keep us apart.",
+          "If life is a song, you're my favourite tune,",
+          "My brightest sunshine, my sweetest moon.",
+          "So make a wish and close your eyes,",
+          "I hope your dreams reach beyond the skies.",
+          "And if there's one thing I want you to know,",
+          "I'll keep choosing you, wherever we go."
+        ]
+      },
+      {
+        title: "Bridge – Piano Only, Emotional",
+        lines: [
+          "Maybe one day we'll look behind,",
+          "And miss these moments frozen in time.",
+          "The pineapple cake, the laughter, the silly fights,",
+          "Our little conversations late at night.",
+          "And if you ever wonder what you mean to me,",
+          "You're more than words could ever make me see.",
+          "I don't know what tomorrow holds,",
+          "But I want your hand through every road."
+        ]
+      },
+      {
+        title: "Final Chorus – Soft and Heartfelt",
+        lines: [
+          "Happy birthday, my Bani, my forever,",
+          "I hope we stay this way together.",
+          "Through every season, every change,",
+          "My love for you will stay the same.",
+          "And when we're old, I hope we'll see,",
+          "Those same two people we used to be.",
+          "You'll still call me monkey, I'll still smile,",
+          "And I'll still fall for you every once in a while."
+        ]
+      },
+      {
+        title: "Outro – Whispered, Almost Like a Promise",
+        lines: [
+          "Happy birthday, Bani...",
+          "Thank you for every little moment,",
+          "Every laugh, every memory.",
+          "And if I get to live this life again,",
+          "I'd still want to be your monkey.",
+          "Because my favourite place in this whole world...",
+          "Is wherever you are. ❤️"
+        ]
       }
+    ];
+
+    // =========================================
+    // 3. DISPLAY ALL LYRICS
+    // =========================================
+
+    const lyricElements = [];
+    const lyricEntries = [];
+
+    lyricSections.forEach(section => {
+
+      const heading = document.createElement("h3");
+      heading.className = "section-title";
+      heading.textContent = section.title;
+      lyricsContainer.appendChild(heading);
+
+      section.lines.forEach(line => {
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "lyric-line";
+        paragraph.textContent = line;
+
+        lyricsContainer.appendChild(paragraph);
+
+        lyricElements.push(paragraph);
+
+        lyricEntries.push({
+          text: line,
+          element: paragraph
+        });
+
+      });
+
     });
+
+    // =========================================
+    // 4. ESTIMATED LYRIC TIMING
+    // =========================================
+
+    // The recording is 4 minutes 26.52 seconds.
+    // These timings distribute the lyrics across the
+    // song based on line length. They are estimates,
+    // not detected vocal timestamps.
+
+    const EXPECTED_DURATION = 266.52;
+
+    function calculateLyricTimings() {
+
+      const totalWeight = lyricEntries.reduce((sum, entry) => {
+        return sum + Math.max(5, entry.text.split(/\s+/).length);
+      }, 0);
+
+      let elapsed = 0;
+
+      lyricEntries.forEach(entry => {
+
+        const weight = Math.max(5, entry.text.split(/\s+/).length);
+
+        const lineDuration =
+          EXPECTED_DURATION * (weight / totalWeight);
+
+        entry.start = elapsed;
+        entry.end = elapsed + lineDuration;
+
+        elapsed += lineDuration;
+
+      });
+    }
+
+    calculateLyricTimings();
+
+    // =========================================
+    // 5. FORMAT TIME
+    // =========================================
+
+    function formatTime(seconds) {
+
+      if (!Number.isFinite(seconds)) return "0:00";
+
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+
+      return minutes + ":" +
+        String(remainingSeconds).padStart(2, "0");
+    }
+
+    // =========================================
+    // 6. HIGHLIGHT CURRENT LYRIC
+    // =========================================
+
+    let activeLyricIndex = -1;
+
+    function updateLyrics() {
+
+      const current = song.currentTime;
+
+      let newIndex = -1;
+
+      for (let i = 0; i < lyricEntries.length; i++) {
+
+        if (
+          current >= lyricEntries[i].start &&
+          current < lyricEntries[i].end
+        ) {
+          newIndex = i;
+          break;
+        }
+
+      }
+
+      if (newIndex === activeLyricIndex) return;
+
+      activeLyricIndex = newIndex;
+
+      lyricElements.forEach((element, index) => {
+
+        element.classList.remove("active", "past");
+
+        if (index < newIndex) {
+          element.classList.add("past");
+        }
+
+        if (index === newIndex) {
+          element.classList.add("active");
+
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+
+      });
+
+    }
+
+    // =========================================
+    // 7. PLAY / PAUSE
+    // =========================================
+
+    playButton.addEventListener("click", async () => {
+
+      try {
+
+        if (song.paused) {
+
+          await song.play();
+
+        } else {
+
+          song.pause();
+
+        }
+
+      } catch (error) {
+
+        status.textContent =
+          "Couldn't play the song. Please check the MP3 file. 💗";
+
+      }
+
+    });
+
+    song.addEventListener("play", () => {
+      playButton.textContent = "Ⅱ";
+      playButton.setAttribute("aria-label", "Pause song");
+      status.textContent = "Your song is playing, Bani. ♡";
+    });
+
+    song.addEventListener("pause", () => {
+      playButton.textContent = "▶";
+      playButton.setAttribute("aria-label", "Play song");
+    });
+
+    // =========================================
+    // 8. RESTART SONG
+    // =========================================
+
+    restartButton.addEventListener("click", () => {
+
+      song.currentTime = 0;
+
+      song.play().catch(() => {
+        status.textContent = "Tap play to start your song. 💗";
+      });
+
+      updateLyrics();
+
+    });
+
+    // =========================================
+    // 9. STOP SONG
+    // =========================================
+
+    stopButton.addEventListener("click", () => {
+
+      song.pause();
+      song.currentTime = 0;
+
+      updateLyrics();
+
+      status.textContent = "The song has been stopped. ♡";
+
+    });
+
+    // =========================================
+    // 10. SONG PROGRESS
+    // =========================================
+
+    song.addEventListener("loadedmetadata", () => {
+
+      durationDisplay.textContent =
+        formatTime(song.duration);
+
+      progress.max = song.duration || EXPECTED_DURATION;
+
+    });
+
+    song.addEventListener("timeupdate", () => {
+
+      currentTimeDisplay.textContent =
+        formatTime(song.currentTime);
+
+      progress.value = song.currentTime;
+
+      updateLyrics();
+
+    });
+
+    progress.addEventListener("input", () => {
+
+      song.currentTime = Number(progress.value);
+
+      updateLyrics();
+
+    });
+
+    // =========================================
+    // 11. SONG END
+    // =========================================
+
+    song.addEventListener("ended", () => {
+
+      playButton.textContent = "▶";
+
+      status.textContent =
+        "I hope this little song made you smile. ❤️";
+
+      activeLyricIndex = -1;
+
+    });
+
+    // =========================================
+    // 12. AUDIO ERROR
+    // =========================================
+
+    song.addEventListener("error", () => {
+
+      status.textContent =
+        "Song file not found. Check assets/bani-custom-song.mp3";
+
+    });
+
   </script>
 
 </body>
