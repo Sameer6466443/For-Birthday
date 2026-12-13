@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090313">
-<title>Wherever You Are ♡</title>
+<meta name="theme-color" content="#080310">
+<title>Somewhere Between Us ♡</title>
 
 <style>
 * {
@@ -13,19 +13,27 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root {
+  --purple: #b66aff;
+  --pink: #f0a5e8;
+  --light: #f9eaff;
+  --muted: #c8afd9;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 18px 10px 25px;
+  padding: 22px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: Georgia, serif;
-  color: #f8eaff;
+  color: var(--light);
   background:
-    radial-gradient(ellipse at 50% 15%, #42145e 0%, transparent 55%),
-    radial-gradient(ellipse at 10% 90%, #351044 0%, transparent 45%),
-    linear-gradient(160deg, #030109, #10051d 55%, #08020f);
+    radial-gradient(ellipse at 50% 8%, #48205f 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 100%, #291039 0%, transparent 45%),
+    radial-gradient(ellipse at 100% 75%, #24102e 0%, transparent 40%),
+    linear-gradient(145deg, #030108, #10071b 52%, #08020f);
   overflow-x: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -46,32 +54,81 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 460px;
+  max-width: 440px;
   margin: auto;
 }
 
+/* PREMIUM PLAYER */
+
 .player {
+  position: relative;
   width: 100%;
-  padding: 18px 16px 20px;
-  border: 1px solid #c16bff55;
-  border-radius: 27px;
-  background: linear-gradient(145deg, #1b0b2bef, #0a0615f5);
-  box-shadow: 0 15px 50px #000a,
-              0 0 35px #a343d522,
-              inset 0 0 25px #ffffff08;
+  padding: 19px 17px 21px;
+  border: 1px solid #d69aff30;
+  border-radius: 29px;
+  background:
+    linear-gradient(145deg, #21102ff2, #10091cf7 55%, #0b0613f5);
+  box-shadow:
+    0 25px 75px #000b,
+    0 0 45px #a44bdf1b,
+    inset 0 1px 0 #ffffff12,
+    inset 0 0 35px #d48aff08;
   overflow: hidden;
 }
 
-/* ALBUM PHOTO */
+/* Subtle light inside the card */
+
+.player::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 15%;
+  width: 70%;
+  height: 180px;
+  border-radius: 50%;
+  background: #c56aff12;
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #ffffff08;
+  pointer-events: none;
+}
+
+/* ALBUM COVER */
 
 .album-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  padding: 5px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #ffb4f5, #a43cff, #ff8acb);
-  box-shadow: 0 0 14px #e78affaa, 0 0 38px #a43cff66;
-  animation: albumGlow 3s ease-in-out infinite;
+  padding: 4px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #f4c8ff,
+    #a94ce9 38%,
+    #f5a5d8 72%,
+    #8e49c9
+  );
+  box-shadow:
+    0 0 12px #d78aff55,
+    0 0 32px #a64ce933,
+    0 14px 35px #0008;
+  animation: albumGlow 5s ease-in-out infinite;
+}
+
+.album-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #ffffff35;
+  border-radius: 19px;
+  pointer-events: none;
 }
 
 .album-frame img {
@@ -79,35 +136,41 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 19px;
   background: #160b24;
 }
 
 @keyframes albumGlow {
   50% {
-    box-shadow: 0 0 24px #e78affcc, 0 0 55px #a43cff88;
+    box-shadow:
+      0 0 20px #e5a1ff88,
+      0 0 42px #a64ce955,
+      0 14px 35px #0008;
   }
 }
 
-/* TITLE */
+/* SONG TITLE */
 
 .song-title {
-  margin: 19px 0 21px;
+  margin: 21px 0 22px;
   text-align: center;
-  font-size: clamp(25px, 7vw, 35px);
+  font-size: clamp(25px, 7vw, 34px);
   font-weight: normal;
-  color: #f9e5ff;
-  text-shadow: 0 0 10px #d77aff, 0 0 25px #a74ce9;
+  letter-spacing: .3px;
+  line-height: 1.2;
+  color: #fff0ff;
+  text-shadow: 0 2px 18px #d77aff55;
 }
 
-/* PROGRESS */
+/* TIMELINE */
 
 .time-row {
   display: flex;
   justify-content: space-between;
-  color: #d5b6e8;
+  color: #cbb3dc;
   font: 12px Arial, sans-serif;
-  margin: 5px 1px 3px;
+  letter-spacing: .3px;
+  margin: 5px 2px 2px;
 }
 
 #progress {
@@ -115,97 +178,118 @@ body {
   -webkit-appearance: none;
   width: 100%;
   height: 25px;
+  margin: 0;
   background: transparent;
   cursor: pointer;
-  margin: 0;
   touch-action: pan-y;
 }
 
 #progress::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 5px;
   border-radius: 10px;
-  background: linear-gradient(90deg, #d77aff, #e9b5ff);
-  box-shadow: 0 0 8px #c66aff66;
+  background: linear-gradient(
+    90deg,
+    #d58aff 0%,
+    #f1b5ee var(--played, 0%),
+    #ffffff25 var(--played, 0%),
+    #ffffff25 100%
+  );
 }
 
 #progress::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #f2c4ff;
-  border: 2px solid #fff0ff;
+  background: #fff0ff;
+  border: 2px solid #e6b5ff;
   box-shadow: 0 0 10px #e6a0ff;
   margin-top: -4.5px;
 }
 
 #progress::-moz-range-track {
-  height: 6px;
+  height: 5px;
   border-radius: 10px;
-  background: linear-gradient(90deg, #d77aff, #e9b5ff);
+  background: #ffffff25;
+}
+
+#progress::-moz-range-progress {
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d58aff, #f1b5ee);
 }
 
 #progress::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #f2c4ff;
-  border: 2px solid #fff0ff;
+  background: #fff0ff;
+  border: 2px solid #e6b5ff;
   box-shadow: 0 0 10px #e6a0ff;
 }
 
-/* CONTROLS */
+/* MUSIC CONTROLS */
 
 .controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 31px;
-  margin: 20px 3px 3px;
+  gap: 29px;
+  margin: 19px 3px 2px;
 }
 
 .control {
   width: 54px;
   height: 54px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #e8c5ff;
-  background: transparent;
+  color: #e4c5f5;
+  background: #ffffff05;
   font-size: 27px;
   cursor: pointer;
-  transition: transform .2s, color .2s;
+  transition:
+    transform .22s ease,
+    color .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
   touch-action: manipulation;
 }
 
 .control:active {
-  transform: scale(.82);
+  transform: scale(.86);
   color: white;
+  background: #ffffff12;
 }
 
 .play-button {
-  width: 76px;
-  height: 76px;
+  width: 75px;
+  height: 75px;
   flex-shrink: 0;
-  border: 2px solid #f5d6ff;
-  color: #260b39;
-  background: linear-gradient(145deg, #f3c1ff, #b85aff);
+  border: 1px solid #ffffffb0;
+  color: #290d3c;
+  background: linear-gradient(145deg, #ffe0ff, #d59aff 55%, #b45ce9);
   font-size: 29px;
-  box-shadow: 0 0 15px #e9a0ff, 0 0 35px #b44dff88;
+  box-shadow:
+    0 0 13px #e9a0ff88,
+    0 0 30px #b44dff44,
+    inset 0 1px 2px #ffffffaa;
 }
 
 .play-button:active {
-  transform: scale(.89);
+  transform: scale(.91);
+  box-shadow: 0 0 12px #e9a0ff;
 }
 
 .control.active {
-  color: #ff9ce2;
+  color: #ffb1e7;
   text-shadow: 0 0 12px #ff78d0;
+  background: #e98bff10;
 }
 
-/* ONLY SHOW STATUS WHEN NEEDED */
+/* STATUS */
 
 #status {
   display: none;
@@ -220,15 +304,52 @@ body {
   display: block;
 }
 
-/* BACKGROUND EFFECTS */
+/* STARS */
+
+.twinkle {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px #e6b6ff;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: .18;
+    transform: scale(.55);
+  }
+}
+
+/* SHOOTING STARS */
+
+.shooting-star {
+  position: absolute;
+  width: 85px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, #e9aaff);
+  box-shadow: 0 0 9px #e9aaff;
+  transform: rotate(-35deg);
+  animation: shoot 1.8s linear forwards;
+}
+
+@keyframes shoot {
+  to {
+    transform: translate(-280px, 230px) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+/* FALLING PETALS */
 
 .rose {
   position: absolute;
   top: -30px;
-  width: 15px;
-  height: 21px;
+  width: 12px;
+  height: 18px;
   border-radius: 85% 10% 85% 15%;
-  background: linear-gradient(140deg, #ffd1ed, #ec54a5, #851b70);
+  background: linear-gradient(140deg, #ffd1ed, #d95b9d, #851b70);
+  opacity: .65;
   animation: roseFall linear forwards;
 }
 
@@ -239,45 +360,13 @@ body {
   }
 }
 
-.shooting-star {
-  position: absolute;
-  width: 100px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #fff, #ff9de2);
-  box-shadow: 0 0 10px #ff9de2;
-  transform: rotate(-35deg);
-  animation: shoot 1.5s linear forwards;
-}
-
-@keyframes shoot {
-  to {
-    transform: translate(-280px, 230px) rotate(-35deg);
-    opacity: 0;
-  }
-}
-
-.twinkle {
-  position: absolute;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 7px #f4b6ff;
-  animation: twinkle 3s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  50% {
-    opacity: .2;
-    transform: scale(.5);
-  }
-}
-
-/* TAP EFFECTS */
+/* TAP HEARTS */
 
 .tap-heart {
   position: fixed;
   z-index: 99999;
   pointer-events: none;
-  font-size: 20px;
+  font-size: 19px;
   animation: heartFloat 1.15s ease-out forwards;
 }
 
@@ -299,6 +388,8 @@ body {
   }
 }
 
+/* TAP SPARKLES */
+
 .tap-sparkle {
   position: fixed;
   z-index: 99999;
@@ -317,6 +408,8 @@ body {
     transform: translate(var(--sx), var(--sy)) scale(0);
   }
 }
+
+/* LONG PRESS HEART */
 
 .hold-heart {
   position: fixed;
@@ -339,13 +432,49 @@ body {
   }
 }
 
+/* SMALL SCREENS */
+
 @media(max-width:380px) {
-  body { padding: 15px 8px 20px; }
-  .player { padding: 14px 12px 17px; }
-  .controls { gap: 20px; }
-  .control { width: 49px; height: 49px; }
-  .play-button { width: 68px; height: 68px; }
-  .song-title { margin: 17px 0 19px; }
+  body {
+    padding: 15px 8px 20px;
+  }
+
+  .player {
+    padding: 15px 12px 18px;
+  }
+
+  .controls {
+    gap: 20px;
+  }
+
+  .control {
+    width: 49px;
+    height: 49px;
+  }
+
+  .play-button {
+    width: 68px;
+    height: 68px;
+  }
+
+  .song-title {
+    margin: 18px 0 19px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+  .album-frame,
+  .twinkle,
+  .rose,
+  .shooting-star {
+    animation: none;
+  }
+
+  .control {
+    transition: none;
+  }
 }
 </style>
 </head>
@@ -366,7 +495,7 @@ body {
     >
   </div>
 
-  <h1 class="song-title">Wherever You Are ♡</h1>
+  <h1 class="song-title">Somewhere Between Us ♡</h1>
 
   <div class="time-row">
     <span id="currentTime">0:00</span>
@@ -385,7 +514,7 @@ body {
   <div class="controls">
     <button class="control" id="restart" aria-label="Restart">↺</button>
     <button class="control play-button" id="play" aria-label="Play">▶</button>
-    <button class="control" id="repeat" aria-label="Repeat">↻</button>
+    <button class="control" id="repeat" aria-label="Repeat" aria-pressed="false">↻</button>
   </div>
 
   <p id="status" aria-live="polite"></p>
@@ -403,17 +532,18 @@ body {
 const stars = document.getElementById("stars");
 const petals = document.getElementById("petals");
 
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 75; i++) {
   const star = document.createElement("span");
   star.className = "twinkle";
-  const size = Math.random() * 3 + 1;
+
+  const size = Math.random() * 2.5 + 1;
 
   star.style.width = size + "px";
   star.style.height = size + "px";
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
-  star.style.opacity = Math.random();
-  star.style.animationDelay = Math.random() * 4 + "s";
+  star.style.opacity = Math.random() * .7 + .2;
+  star.style.animationDelay = Math.random() * 5 + "s";
 
   stars.appendChild(star);
 }
@@ -423,22 +553,24 @@ function createShootingStar() {
   star.className = "shooting-star";
   star.style.top = Math.random() * 60 + "%";
   star.style.left = Math.random() * 100 + "%";
+
   stars.appendChild(star);
-  setTimeout(() => star.remove(), 1600);
+  setTimeout(() => star.remove(), 1900);
 }
 
-setInterval(createShootingStar, 2500);
+setInterval(createShootingStar, 5000);
 
 function createRose() {
   const rose = document.createElement("span");
   rose.className = "rose";
   rose.style.left = Math.random() * 100 + "%";
-  rose.style.animationDuration = (8 + Math.random() * 7) + "s";
+  rose.style.animationDuration = (9 + Math.random() * 7) + "s";
+
   petals.appendChild(rose);
-  setTimeout(() => rose.remove(), 16000);
+  setTimeout(() => rose.remove(), 17000);
 }
 
-setInterval(createRose, 1400);
+setInterval(createRose, 2800);
 
 
 // MUSIC PLAYER
@@ -459,6 +591,16 @@ function formatTime(seconds) {
   const remaining = Math.floor(seconds % 60);
 
   return minutes + ":" + String(remaining).padStart(2, "0");
+}
+
+function updateProgress() {
+  if (!Number.isFinite(song.duration) || song.duration <= 0) {
+    progress.style.setProperty("--played", "0%");
+    return;
+  }
+
+  const percentage = (song.currentTime / song.duration) * 100;
+  progress.style.setProperty("--played", percentage + "%");
 }
 
 song.addEventListener("loadedmetadata", () => {
@@ -491,24 +633,29 @@ playButton.addEventListener("click", async () => {
 
 song.addEventListener("play", () => {
   playButton.textContent = "Ⅱ";
+  playButton.setAttribute("aria-label", "Pause");
   status.textContent = "";
 });
 
 song.addEventListener("pause", () => {
   playButton.textContent = "▶";
+  playButton.setAttribute("aria-label", "Play");
 });
 
 song.addEventListener("timeupdate", () => {
   currentTime.textContent = formatTime(song.currentTime);
   progress.value = song.currentTime;
+  updateProgress();
 });
 
 progress.addEventListener("input", () => {
   song.currentTime = Number(progress.value);
+  updateProgress();
 });
 
 restartButton.addEventListener("click", () => {
   song.currentTime = 0;
+
   song.play().catch(() => {
     status.textContent = "Tap play to start your song. ♡";
   });
@@ -516,7 +663,9 @@ restartButton.addEventListener("click", () => {
 
 repeatButton.addEventListener("click", () => {
   song.loop = !song.loop;
+
   repeatButton.classList.toggle("active", song.loop);
+  repeatButton.setAttribute("aria-pressed", String(song.loop));
 
   status.textContent = song.loop
     ? "Repeat turned on. ♡"
@@ -525,6 +674,7 @@ repeatButton.addEventListener("click", () => {
 
 song.addEventListener("ended", () => {
   playButton.textContent = "▶";
+  playButton.setAttribute("aria-label", "Play");
 });
 
 
@@ -532,34 +682,47 @@ song.addEventListener("ended", () => {
 
 const heartSymbols = ["♥", "♡", "❤", "💕"];
 const heartColors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
+
 let lastTap = 0;
 
 function createTapEffect(x, y) {
   const now = Date.now();
+
   if (now - lastTap < 60) return;
   lastTap = now;
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     const heart = document.createElement("span");
+
     heart.className = "tap-heart";
-    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    heart.textContent = heartSymbols[
+      Math.floor(Math.random() * heartSymbols.length)
+    ];
+
     heart.style.left = x + "px";
     heart.style.top = y + "px";
-    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.color = heartColors[
+      Math.floor(Math.random() * heartColors.length)
+    ];
+
     heart.style.setProperty("--dx", (Math.random() - .5) * 100 + "px");
     heart.style.setProperty("--dy", (65 + Math.random() * 90) + "px");
     heart.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+
     document.body.appendChild(heart);
     setTimeout(() => heart.remove(), 1250);
   }
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     const sparkle = document.createElement("span");
+
     sparkle.className = "tap-sparkle";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
+
     sparkle.style.setProperty("--sx", (Math.random() - .5) * 90 + "px");
     sparkle.style.setProperty("--sy", (Math.random() - .5) * 90 + "px");
+
     document.body.appendChild(sparkle);
     setTimeout(() => sparkle.remove(), 900);
   }
@@ -572,10 +735,18 @@ let pressTimer = null;
 let pressPosition = null;
 let longPressed = false;
 
+document.addEventListener("contextmenu", event => {
+  event.preventDefault();
+});
+
 document.addEventListener("pointerdown", event => {
   if (event.pointerType === "mouse" && event.button !== 0) return;
 
-  pressPosition = { x: event.clientX, y: event.clientY };
+  pressPosition = {
+    x: event.clientX,
+    y: event.clientY
+  };
+
   longPressed = false;
 
   pressTimer = setTimeout(() => {
@@ -588,8 +759,8 @@ document.addEventListener("pointerdown", event => {
     heart.textContent = "♥";
     heart.style.left = pressPosition.x + "px";
     heart.style.top = pressPosition.y + "px";
-    document.body.appendChild(heart);
 
+    document.body.appendChild(heart);
     setTimeout(() => heart.remove(), 650);
   }, 550);
 });
