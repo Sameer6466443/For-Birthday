@@ -16,7 +16,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 25px 17px 35px;
+  padding: 18px 10px 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,7 +52,7 @@ body {
 
 .player {
   width: 100%;
-  padding: 16px 13px 22px;
+  padding: 18px 16px 20px;
   border: 1px solid #c16bff55;
   border-radius: 27px;
   background: linear-gradient(145deg, #1b0b2bef, #0a0615f5);
@@ -92,7 +92,7 @@ body {
 /* TITLE */
 
 .song-title {
-  margin: 23px 0 24px;
+  margin: 19px 0 21px;
   text-align: center;
   font-size: clamp(25px, 7vw, 35px);
   font-weight: normal;
@@ -107,15 +107,52 @@ body {
   justify-content: space-between;
   color: #d5b6e8;
   font: 12px Arial, sans-serif;
-  margin: 5px 1px 8px;
+  margin: 5px 1px 3px;
 }
 
 #progress {
+  appearance: none;
+  -webkit-appearance: none;
   width: 100%;
-  height: 5px;
-  accent-color: #e3a0ff;
+  height: 25px;
+  background: transparent;
   cursor: pointer;
   margin: 0;
+  touch-action: pan-y;
+}
+
+#progress::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d77aff, #e9b5ff);
+  box-shadow: 0 0 8px #c66aff66;
+}
+
+#progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #f2c4ff;
+  border: 2px solid #fff0ff;
+  box-shadow: 0 0 10px #e6a0ff;
+  margin-top: -4.5px;
+}
+
+#progress::-moz-range-track {
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d77aff, #e9b5ff);
+}
+
+#progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f2c4ff;
+  border: 2px solid #fff0ff;
+  box-shadow: 0 0 10px #e6a0ff;
 }
 
 /* CONTROLS */
@@ -124,37 +161,38 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 30px;
-  margin: 27px 3px 8px;
+  gap: 31px;
+  margin: 20px 3px 3px;
 }
 
 .control {
-  width: 46px;
-  height: 46px;
+  width: 54px;
+  height: 54px;
   border: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: #e8c5ff;
   background: transparent;
-  font-size: 24px;
+  font-size: 27px;
   cursor: pointer;
   transition: transform .2s, color .2s;
+  touch-action: manipulation;
 }
 
 .control:active {
-  transform: scale(.8);
+  transform: scale(.82);
   color: white;
 }
 
 .play-button {
-  width: 70px;
-  height: 70px;
+  width: 76px;
+  height: 76px;
   flex-shrink: 0;
   border: 2px solid #f5d6ff;
   color: #260b39;
   background: linear-gradient(145deg, #f3c1ff, #b85aff);
-  font-size: 27px;
+  font-size: 29px;
   box-shadow: 0 0 15px #e9a0ff, 0 0 35px #b44dff88;
 }
 
@@ -167,12 +205,19 @@ body {
   text-shadow: 0 0 12px #ff78d0;
 }
 
+/* ONLY SHOW STATUS WHEN NEEDED */
+
 #status {
-  min-height: 16px;
+  display: none;
   text-align: center;
-  color: #c5a1dc;
-  font-size: 11px;
-  margin: 17px 0 0;
+  color: #e1c2f5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+#status:not(:empty) {
+  display: block;
 }
 
 /* BACKGROUND EFFECTS */
@@ -295,10 +340,12 @@ body {
 }
 
 @media(max-width:380px) {
-  body { padding: 17px 12px 25px; }
-  .player { padding: 13px 11px 18px; }
-  .controls { gap: 23px; }
-  .play-button { width: 62px; height: 62px; }
+  body { padding: 15px 8px 20px; }
+  .player { padding: 14px 12px 17px; }
+  .controls { gap: 20px; }
+  .control { width: 49px; height: 49px; }
+  .play-button { width: 68px; height: 68px; }
+  .song-title { margin: 17px 0 19px; }
 }
 </style>
 </head>
@@ -314,8 +361,8 @@ body {
   <div class="album-frame">
     <img
       src="assets/song-cover.webp"
-      alt=""
-      onerror="this.style.visibility='hidden'; document.getElementById('status').textContent='Cover photo not found. Check assets/song-cover.jpg';"
+      alt="Song cover"
+      onerror="this.style.visibility='hidden'; document.getElementById('status').textContent='Cover photo not found. Check assets/song-cover.webp';"
     >
   </div>
 
@@ -341,7 +388,7 @@ body {
     <button class="control" id="repeat" aria-label="Repeat">↻</button>
   </div>
 
-  <p id="status">Made with a little magic. ♡</p>
+  <p id="status" aria-live="polite"></p>
 
 </section>
 </main>
@@ -426,10 +473,6 @@ song.addEventListener("durationchange", () => {
   }
 });
 
-song.addEventListener("canplay", () => {
-  status.textContent = "Your song is ready. ♡";
-});
-
 song.addEventListener("error", () => {
   status.textContent = "Please check assets/bani-custom-song.mp3";
 });
@@ -448,7 +491,7 @@ playButton.addEventListener("click", async () => {
 
 song.addEventListener("play", () => {
   playButton.textContent = "Ⅱ";
-  status.textContent = "A little melody for you. ♡";
+  status.textContent = "";
 });
 
 song.addEventListener("pause", () => {
@@ -476,13 +519,12 @@ repeatButton.addEventListener("click", () => {
   repeatButton.classList.toggle("active", song.loop);
 
   status.textContent = song.loop
-    ? "Your song will repeat. ♡"
-    : "Repeat turned off. ♡";
+    ? "Repeat turned on. ♡"
+    : "";
 });
 
 song.addEventListener("ended", () => {
   playButton.textContent = "▶";
-  status.textContent = "I hope this song made you smile. ❤️";
 });
 
 
