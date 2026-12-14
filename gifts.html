@@ -777,6 +777,21 @@ button {
   margin-top: 10px;
 }
 
+.redeemed-stamp {
+  display: inline-block;
+  margin: 12px auto 18px;
+  padding: 8px 15px;
+  border: 1px solid #ff91c8;
+  border-radius: 8px;
+  color: #ffacd7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transform: rotate(-5deg);
+  text-shadow: 0 0 12px #ff69b4;
+  box-shadow: 0 0 15px #ff69b433;
+}
+
 .close-button {
   display: block;
   margin: 13px auto 0;
@@ -1199,11 +1214,14 @@ button {
       </p>
 
       <div class="code-box visible">
-        <div class="code-label">YOUR REDEMPTION DETAILS</div>
-        <div class="code-text">COMING SOON ♡</div>
+        <div class="code-label">YOUR GIFT DETAILS</div>
+        <div class="redeemed-stamp">ALREADY REDEEMED ♡</div>
+        <div class="code-label">VOUCHER CODE</div>
+        <div class="code-text" id="voucherCode">COMING SOON</div>
+        <div class="code-label" id="pinLabel" style="margin-top:15px;">VOUCHER PIN</div>
+        <div class="code-text" id="voucherPin">COMING SOON</div>
         <div class="code-warning">
-          Your genuine voucher details will be connected
-          securely before this gift is delivered.
+          Your little surprise is ready. Enjoy! ♡
         </div>
       </div>
 
@@ -1271,25 +1289,33 @@ const gifts = {
   blinkit: {
     amount: "₹1,999",
     className: "blinkit-card",
-    image: "assets/blinkit-gift.webp"
+    image: "assets/blinkit-gift.webp",
+    code: "6038-4857-3857-3968",
+    pin: "568367"
   },
 
   zomato: {
     amount: "₹2,499",
     className: "zomato-card",
-    image: "assets/zomato-gift.webp"
+    image: "assets/zomato-gift.webp",
+    code: "9375-2583-4857-2057",
+    pin: "853678"
   },
 
   bgmi: {
     amount: "₹750",
     className: "bgmi-card",
-    image: "assets/bgmi-gift.webp"
+    image: "assets/bgmi-gift.webp",
+    code: "4011012603822970",
+    pin: "340057"
   },
 
   amazon: {
     amount: "₹4,999",
     className: "amazon-card",
-    image: "assets/amazon-gift.webp"
+    image: "assets/amazon-gift.webp",
+    code: "VYU6VR4VCRNJM6",
+    pin: ""
   }
 };
 
@@ -1332,6 +1358,18 @@ function openGift(id) {
 
   document.getElementById("resultAmount").textContent =
     selectedGift.amount;
+
+  document.getElementById("voucherCode").textContent =
+    selectedGift.code;
+
+  document.getElementById("voucherPin").textContent =
+    selectedGift.pin || "Not required";
+
+  document.getElementById("pinLabel").style.display =
+    selectedGift.pin ? "block" : "none";
+
+  document.getElementById("voucherPin").style.display =
+    selectedGift.pin ? "block" : "none";
 
   document.getElementById("giftResult").classList.remove("visible");
 
