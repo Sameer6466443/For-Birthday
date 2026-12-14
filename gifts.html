@@ -26,13 +26,11 @@ body {
   padding: 22px 12px 35px;
   font-family: Georgia, serif;
   color: var(--light);
-
   background:
     radial-gradient(ellipse at 50% 8%, #48205f 0%, transparent 48%),
     radial-gradient(ellipse at 0% 100%, #291039 0%, transparent 45%),
     radial-gradient(ellipse at 100% 75%, #24102e 0%, transparent 40%),
     linear-gradient(145deg, #030108, #10071b 52%, #08020f);
-
   overflow-x: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -93,12 +91,7 @@ button {
   width: 85px;
   height: 1px;
   margin: 20px auto;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #e4aaff,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, #e4aaff, transparent);
 }
 
 .hero-description {
@@ -143,26 +136,20 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-
   min-width: 0;
   min-height: 245px;
   padding: 20px 11px 17px;
-
   border: 1px solid #d69aff35;
   border-radius: 21px;
-
   background:
     radial-gradient(ellipse at 50% 0%, #a65acb16, transparent 65%),
     linear-gradient(145deg, #21102ff5, #10091cf7 65%, #0b0613);
-
   box-shadow:
     0 18px 45px #0006,
     inset 0 1px 0 #ffffff0c;
-
   overflow: hidden;
   color: white;
   cursor: pointer;
-
   transition:
     transform .25s ease,
     border-color .25s ease,
@@ -225,9 +212,7 @@ button {
   margin-top: 17px;
   border-radius: 5px;
   background: linear-gradient(135deg, #b76aff, #642a9c);
-  box-shadow:
-    0 12px 25px #0008,
-    0 0 25px #b66aff35;
+  box-shadow: 0 12px 25px #0008, 0 0 25px #b66aff35;
   animation: giftFloat 3s ease-in-out infinite;
 }
 
@@ -489,9 +474,7 @@ button {
   background:
     radial-gradient(ellipse at 50% 0%, #673a7c55, transparent 65%),
     linear-gradient(145deg, #21102f, #0e0718);
-  box-shadow:
-    0 25px 80px #000b,
-    0 0 55px #a44bdf25;
+  box-shadow: 0 25px 80px #000b, 0 0 55px #a44bdf25;
   text-align: center;
   transform: translateY(25px) scale(.92);
   transition: transform .45s cubic-bezier(.2,.8,.2,1);
@@ -607,35 +590,18 @@ button {
   cursor: pointer;
 }
 
-/* TAP HEARTS */
+/* HOMEPAGE MATCHING TAP EFFECTS */
 
 .tap-heart {
   position: fixed;
   z-index: 99999;
   pointer-events: none;
-  font-size: 19px;
-  animation: heartFloat 1.15s ease-out forwards;
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: heartBubble 1.15s ease-out forwards;
 }
-
-@keyframes heartFloat {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.2);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-50%, -65%) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(
-      calc(-50% + var(--dx)),
-      calc(-50% - var(--dy))
-    ) scale(.5) rotate(var(--rot));
-  }
-}
-
-/* TAP SPARKLES */
 
 .tap-sparkle {
   position: fixed;
@@ -643,39 +609,157 @@ button {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 10px #ff8ed4, 0 0 18px #c88aff;
+  background: #fff0fb;
+  box-shadow: 0 0 8px #ff8ed4, 0 0 15px #c88aff;
   pointer-events: none;
-  animation: sparkle .8s ease-out forwards;
+  animation: sparklePop .8s ease-out forwards;
 }
 
-@keyframes sparkle {
-  to {
+@keyframes heartBubble {
+  0% {
     opacity: 0;
-    transform: translate(var(--sx), var(--sy)) scale(0);
+    transform: translate(-50%, -50%) scale(.2) rotate(-20deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1.25) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--drift)),
+      calc(-50% - var(--rise))
+    ) scale(.55) rotate(var(--rotation));
   }
 }
 
-/* LONG PRESS HEART */
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--spark-x)),
+      calc(-50% + var(--spark-y))
+    ) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--spark-x)),
+      calc(-50% + var(--spark-y))
+    ) scale(0);
+  }
+}
 
-.hold-heart {
+/* HOMEPAGE MATCHING LONG-PRESS HEART */
+
+.hold-heart-wrap {
   position: fixed;
   z-index: 100000;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
   pointer-events: none;
-  font-size: 48px;
-  color: #ff8acb;
-  text-shadow: 0 0 15px white, 0 0 35px #ff69b4;
-  animation: holdPulse .55s ease-out forwards;
+  transform: translate(-50%, -50%);
 }
 
-@keyframes holdPulse {
-  from {
-    transform: translate(-50%, -50%) scale(.2);
-    opacity: .3;
-  }
-  to {
-    transform: translate(-50%, -50%) scale(1.2);
+.hold-heart-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffc0e6;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #ff8acb, inset 0 0 15px #e99aff55;
+  animation: ringCharge .55s ease-out forwards;
+}
+
+.hold-heart-symbol {
+  position: relative;
+  font-size: 42px;
+  color: #ff8acb;
+  text-shadow: 0 0 8px #fff, 0 0 18px #ff69b4, 0 0 35px #c477ff;
+  animation: heartCharge .55s ease-out forwards;
+}
+
+@keyframes ringCharge {
+  0% { transform: scale(.15); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scale(1.15); opacity: .85; }
+}
+
+@keyframes heartCharge {
+  0% { transform: scale(.2); opacity: .3; }
+  65% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+.burst-particle {
+  position: fixed;
+  z-index: 100001;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: heartBurst .85s cubic-bezier(.15,.7,.25,1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes heartBurst {
+  0% {
     opacity: 1;
+    transform: translate(-50%, -50%) scale(.2) rotate(0deg);
+  }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--burst-x)),
+      calc(-50% + var(--burst-y))
+    ) scale(.25) rotate(var(--burst-rotation));
+  }
+}
+
+/* HOMEPAGE MATCHING MAGICAL STAR TRAIL */
+
+.magic-trail-star {
+  position: fixed;
+  z-index: 99998;
+  pointer-events: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--trail-color);
+  box-shadow: 0 0 6px var(--trail-color), 0 0 14px var(--trail-color);
+  transform: translate(-50%, -50%);
+  animation: trailFade 850ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.magic-trail-star::before {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 13px;
+  color: var(--trail-color);
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 8px var(--trail-color);
+}
+
+@keyframes trailFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--trail-drift)),
+      calc(-50% - 25px)
+    ) scale(0) rotate(100deg);
   }
 }
 
@@ -819,7 +903,6 @@ button {
     <!-- BLINKIT -->
 
     <button class="gift-card" onclick="openGift('blinkit')">
-
       <div class="card-top">
         <span class="card-number">01 / A LITTLE TREAT</span>
       </div>
@@ -839,13 +922,11 @@ button {
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT ♡</span>
       </div>
-
     </button>
 
     <!-- ZOMATO -->
 
     <button class="gift-card" onclick="openGift('zomato')">
-
       <div class="card-top">
         <span class="card-number">02 / FOOD & HAPPINESS</span>
       </div>
@@ -865,13 +946,11 @@ button {
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT ♡</span>
       </div>
-
     </button>
 
     <!-- BGMI -->
 
     <button class="gift-card" onclick="openGift('bgmi')">
-
       <div class="card-top">
         <span class="card-number">03 / GAME TIME</span>
       </div>
@@ -891,13 +970,11 @@ button {
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT ♡</span>
       </div>
-
     </button>
 
     <!-- AMAZON -->
 
     <button class="gift-card" onclick="openGift('amazon')">
-
       <div class="card-top">
         <span class="card-number">04 / YOUR CHOICE</span>
       </div>
@@ -917,7 +994,6 @@ button {
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT ♡</span>
       </div>
-
     </button>
 
   </section>
@@ -934,7 +1010,6 @@ button {
   </button>
 
 </main>
-
 
 <!-- GIFT OPENING -->
 
@@ -965,7 +1040,6 @@ button {
     </button>
 
     <div class="code-box" id="codeBox">
-
       <div class="code-label">YOUR REDEMPTION DETAILS</div>
 
       <div class="code-text" id="giftCode">
@@ -976,7 +1050,6 @@ button {
         Your genuine voucher details will be connected securely
         before this gift is delivered.
       </div>
-
     </div>
 
     <button class="close-button" onclick="closeGift()">
@@ -987,11 +1060,9 @@ button {
 
 </div>
 
-
 <script>
 
 // GALAXY BACKGROUND
-// Same background behaviour as song.html
 
 const stars = document.getElementById("stars");
 const petals = document.getElementById("petals");
@@ -1040,7 +1111,6 @@ setInterval(createRose, 2800);
 // GIFT DATA
 
 const gifts = {
-
   blinkit: {
     title: "Little Treats ♡",
     description: "A little something for all the little things you love.",
@@ -1064,7 +1134,6 @@ const gifts = {
     description: "Something you've wanted, something you can choose.",
     className: "amazon-art"
   }
-
 };
 
 let selectedGift = null;
@@ -1074,7 +1143,6 @@ let revealed = false;
 // OPEN GIFT
 
 function openGift(id) {
-
   selectedGift = gifts[id];
   revealed = false;
 
@@ -1103,7 +1171,6 @@ function openGift(id) {
 // REVEAL GIFT
 
 function revealGift() {
-
   if (!selectedGift || revealed) return;
 
   revealed = true;
@@ -1120,7 +1187,6 @@ function revealGift() {
 // CLOSE GIFT
 
 function closeGift() {
-
   document.getElementById("giftOverlay").classList.remove("active");
 
   document.body.style.overflow = "";
@@ -1133,13 +1199,11 @@ function closeGift() {
 // BACK TO HOMEPAGE
 
 function goBack() {
-
   if (history.length > 1) {
     history.back();
   } else {
     window.location.href = "index.html";
   }
-
 }
 
 
@@ -1152,150 +1216,296 @@ document.addEventListener("keydown", event => {
 });
 
 
-// TAP HEARTS AND SPARKLES
-// Original song.html effect code
+// HOMEPAGE MATCHING TAP EFFECTS
 
-const heartSymbols = ["♥", "♡", "❤", "💕"];
-const heartColors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
-
-let lastTap = 0;
+let lastTapEffect = 0;
 
 function createTapEffect(x, y) {
-
   const now = Date.now();
 
-  if (now - lastTap < 60) return;
+  if (now - lastTapEffect < 65) return;
+  lastTapEffect = now;
 
-  lastTap = now;
+  const hearts = ["♥", "♡", "❤", "💕"];
+  const colors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
 
-  for (let i = 0; i < 4; i++) {
-
+  for (let i = 0; i < 5; i++) {
     const heart = document.createElement("span");
 
     heart.className = "tap-heart";
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
 
-    heart.textContent = heartSymbols[
-      Math.floor(Math.random() * heartSymbols.length)
-    ];
+    const drift = (Math.random() - 0.5) * 110;
+    const rise = 65 + Math.random() * 95;
+    const rotation = (Math.random() - 0.5) * 65;
 
     heart.style.left = x + "px";
     heart.style.top = y + "px";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.fontSize = (13 + Math.random() * 17) + "px";
 
-    heart.style.color = heartColors[
-      Math.floor(Math.random() * heartColors.length)
-    ];
-
-    heart.style.setProperty(
-      "--dx",
-      (Math.random() - .5) * 100 + "px"
-    );
-
-    heart.style.setProperty(
-      "--dy",
-      (65 + Math.random() * 90) + "px"
-    );
-
-    heart.style.setProperty(
-      "--rot",
-      (Math.random() * 80 - 40) + "deg"
-    );
+    heart.style.setProperty("--drift", drift + "px");
+    heart.style.setProperty("--rise", rise + "px");
+    heart.style.setProperty("--rotation", rotation + "deg");
 
     document.body.appendChild(heart);
-
     setTimeout(() => heart.remove(), 1250);
-
   }
 
-  for (let i = 0; i < 4; i++) {
-
+  for (let i = 0; i < 5; i++) {
     const sparkle = document.createElement("span");
 
     sparkle.className = "tap-sparkle";
-
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
 
     sparkle.style.setProperty(
-      "--sx",
-      (Math.random() - .5) * 90 + "px"
+      "--spark-x",
+      (Math.random() - 0.5) * 85 + "px"
     );
 
     sparkle.style.setProperty(
-      "--sy",
-      (Math.random() - .5) * 90 + "px"
+      "--spark-y",
+      (Math.random() - 0.5) * 85 + "px"
     );
 
     document.body.appendChild(sparkle);
-
     setTimeout(() => sparkle.remove(), 900);
-
   }
-
 }
 
 
-// LONG-PRESS HEART
-// Original song.html effect code
+// HOMEPAGE MATCHING LONG-PRESS SYSTEM
 
-let pressTimer = null;
-let pressPosition = null;
-let longPressed = false;
+const LONG_PRESS_DELAY = 550;
+const LONG_PRESS_MOVE_LIMIT = 18;
+
+let activePointer = null;
+let longPressTimer = null;
+let holdElement = null;
+let longPressTriggered = false;
+
+function showChargingHeart(x, y) {
+  const wrap = document.createElement("div");
+  wrap.className = "hold-heart-wrap";
+  wrap.style.left = x + "px";
+  wrap.style.top = y + "px";
+
+  const ring = document.createElement("span");
+  ring.className = "hold-heart-ring";
+
+  const heart = document.createElement("span");
+  heart.className = "hold-heart-symbol";
+  heart.textContent = "♥";
+
+  wrap.appendChild(ring);
+  wrap.appendChild(heart);
+
+  document.body.appendChild(wrap);
+  holdElement = wrap;
+}
+
+function removeChargingHeart() {
+  if (holdElement) {
+    holdElement.remove();
+    holdElement = null;
+  }
+}
+
+function createHeartExplosion(x, y) {
+  const particles = [
+    "♥", "♡", "❤", "💕",
+    "✦", "✧", "✨", "♥",
+    "♡", "✦", "❤", "✧",
+    "💕", "♥", "✨", "♡",
+    "✦", "❤"
+  ];
+
+  const colors = [
+    "#ff80bd", "#ffc3e5", "#d8a2ff",
+    "#fff0fa", "#ffb6d9"
+  ];
+
+  for (let i = 0; i < particles.length; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "burst-particle";
+    particle.textContent = particles[i];
+
+    const angle = (Math.PI * 2 * i) / particles.length;
+    const distance = 65 + Math.random() * 100;
+
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+    particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.fontSize = (12 + Math.random() * 19) + "px";
+
+    particle.style.setProperty("--burst-x", Math.cos(angle) * distance + "px");
+    particle.style.setProperty("--burst-y", Math.sin(angle) * distance + "px");
+
+    particle.style.setProperty(
+      "--burst-rotation",
+      (Math.random() * 180 - 90) + "deg"
+    );
+
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 950);
+  }
+
+  const flash = document.createElement("span");
+  flash.className = "tap-sparkle";
+  flash.style.width = "15px";
+  flash.style.height = "15px";
+  flash.style.left = x + "px";
+  flash.style.top = y + "px";
+
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 900);
+}
+
+function clearLongPress() {
+  if (longPressTimer !== null) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+  }
+}
+
+function startLongPress(event) {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  activePointer = {
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    x: event.clientX,
+    y: event.clientY
+  };
+
+  longPressTriggered = false;
+  clearLongPress();
+
+  longPressTimer = setTimeout(() => {
+    if (!activePointer) return;
+
+    longPressTriggered = true;
+    showChargingHeart(activePointer.x, activePointer.y);
+  }, LONG_PRESS_DELAY);
+}
+
+function moveLongPress(event) {
+  if (!activePointer || event.pointerId !== activePointer.id) return;
+
+  const distance = Math.hypot(
+    event.clientX - activePointer.startX,
+    event.clientY - activePointer.startY
+  );
+
+  if (distance > LONG_PRESS_MOVE_LIMIT) {
+    clearLongPress();
+    removeChargingHeart();
+    activePointer = null;
+    longPressTriggered = false;
+    return;
+  }
+
+  activePointer.x = event.clientX;
+  activePointer.y = event.clientY;
+}
+
+function finishLongPress(event) {
+  if (!activePointer || event.pointerId !== activePointer.id) return;
+
+  clearLongPress();
+
+  const x = event.clientX;
+  const y = event.clientY;
+
+  if (longPressTriggered) {
+    removeChargingHeart();
+    createHeartExplosion(x, y);
+  } else {
+    createTapEffect(x, y);
+  }
+
+  activePointer = null;
+  longPressTriggered = false;
+}
+
+function cancelLongPress(event) {
+  if (activePointer && event.pointerId === activePointer.id) {
+    clearLongPress();
+    removeChargingHeart();
+    activePointer = null;
+    longPressTriggered = false;
+  }
+}
+
+document.addEventListener("pointerdown", startLongPress, { passive: true });
+document.addEventListener("pointermove", moveLongPress, { passive: true });
+document.addEventListener("pointerup", finishLongPress, { passive: true });
+document.addEventListener("pointercancel", cancelLongPress, { passive: true });
 
 document.addEventListener("contextmenu", event => {
   event.preventDefault();
 });
 
-document.addEventListener("pointerdown", event => {
 
-  if (event.pointerType === "mouse" && event.button !== 0) return;
+// HOMEPAGE MATCHING MAGICAL STAR TRAIL
 
-  pressPosition = {
-    x: event.clientX,
-    y: event.clientY
-  };
+const trailColors = [
+  "#ff9ed6", "#d8a5ff", "#ffffff",
+  "#ffc6e8", "#bba2ff"
+];
 
-  longPressed = false;
+let lastTrailTime = 0;
 
-  pressTimer = setTimeout(() => {
+function createMagicTrail(x, y, force = false) {
+  const now = Date.now();
 
-    if (!pressPosition) return;
+  if (!force && now - lastTrailTime < 24) return;
+  lastTrailTime = now;
 
-    longPressed = true;
+  const star = document.createElement("span");
+  star.className = "magic-trail-star";
 
-    const heart = document.createElement("span");
+  star.style.left = x + "px";
+  star.style.top = y + "px";
 
-    heart.className = "hold-heart";
-    heart.textContent = "♥";
+  star.style.setProperty(
+    "--trail-color",
+    trailColors[Math.floor(Math.random() * trailColors.length)]
+  );
 
-    heart.style.left = pressPosition.x + "px";
-    heart.style.top = pressPosition.y + "px";
+  star.style.setProperty(
+    "--trail-drift",
+    (Math.random() - 0.5) * 45 + "px"
+  );
 
-    document.body.appendChild(heart);
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 900);
+}
 
-    setTimeout(() => heart.remove(), 650);
+// Desktop mouse trail
 
-  }, 550);
+document.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch") return;
 
-});
+  createMagicTrail(event.clientX, event.clientY);
+}, { passive: true });
 
-document.addEventListener("pointerup", event => {
+// Mobile touch trail
 
-  clearTimeout(pressTimer);
-
-  if (pressPosition && !longPressed) {
-    createTapEffect(event.clientX, event.clientY);
+document.addEventListener("touchstart", event => {
+  for (const touch of event.changedTouches) {
+    createMagicTrail(touch.clientX, touch.clientY, true);
   }
+}, { passive: true });
 
-  pressPosition = null;
-
-});
-
-document.addEventListener("pointercancel", () => {
-
-  clearTimeout(pressTimer);
-  pressPosition = null;
-
-});
+document.addEventListener("touchmove", event => {
+  for (const touch of event.changedTouches) {
+    createMagicTrail(touch.clientX, touch.clientY);
+  }
+}, { passive: true });
 
 </script>
 
