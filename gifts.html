@@ -23,7 +23,6 @@
   --pink: #f5a9dc;
   --light: #fff0ff;
   --muted: #c9b4d9;
-  --glass: rgba(255,255,255,.045);
 }
 
 html {
@@ -70,7 +69,7 @@ button {
   margin: auto;
 }
 
-/* PREMIUM HERO */
+/* HERO */
 
 .hero {
   text-align: center;
@@ -121,7 +120,7 @@ button {
   line-height: 1.9;
 }
 
-/* SECTION HEADING */
+/* SECTION */
 
 .vault-heading {
   display: flex;
@@ -142,7 +141,7 @@ button {
   letter-spacing: 1.7px;
 }
 
-/* GIFT GRID */
+/* GIFT CARDS */
 
 .gift-grid {
   display: grid;
@@ -158,7 +157,7 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 310px;
+  min-height: 280px;
   padding: 11px;
   border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
   border-radius: 23px;
@@ -227,7 +226,7 @@ button {
   --accent-light: #ffe3a1;
 }
 
-/* PHOTO AREA */
+/* PHOTOS */
 
 .gift-photo {
   position: relative;
@@ -275,7 +274,6 @@ button {
   font: bold 10px 'DM Sans', sans-serif;
   letter-spacing: .7px;
   backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
 }
 
 .card-info {
@@ -283,19 +281,12 @@ button {
   z-index: 2;
   width: 100%;
   text-align: center;
-  padding-top: 14px;
-}
-
-.card-title {
-  font-family: 'Playfair Display', serif;
-  color: #fff5ff;
-  font-size: 16px;
-  margin-bottom: 8px;
+  padding-top: 17px;
 }
 
 .card-value {
   color: var(--accent-light);
-  font: 700 13px 'DM Sans', sans-serif;
+  font: 700 17px 'DM Sans', sans-serif;
   letter-spacing: .6px;
 }
 
@@ -304,7 +295,7 @@ button {
   z-index: 2;
   width: 100%;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 17px;
 }
 
 .open-label {
@@ -376,7 +367,7 @@ button {
   box-shadow: 0 0 20px #bd82ff30;
 }
 
-/* GIFT MODAL */
+/* GIFT OVERLAY */
 
 .gift-overlay {
   position: fixed;
@@ -391,7 +382,7 @@ button {
   -webkit-backdrop-filter: blur(16px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .35s ease, visibility .35s ease;
+  transition: opacity .4s ease, visibility .4s ease;
 }
 
 .gift-overlay.active {
@@ -406,9 +397,9 @@ button {
   position: relative;
   width: 100%;
   max-width: 390px;
-  max-height: 90vh;
+  max-height: 92vh;
   overflow-y: auto;
-  padding: 25px 21px 22px;
+  padding: 24px 21px 22px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: 27px;
   background:
@@ -454,27 +445,260 @@ button {
   text-transform: uppercase;
 }
 
-.modal-photo {
-  width: 100%;
-  height: 190px;
-  margin: 17px auto 14px;
+/* GIFT BOX STAGE */
+
+.gift-stage {
+  position: relative;
+  height: 235px;
+  margin: 10px auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
   overflow: hidden;
-  border-radius: 16px;
+}
+
+.gift-glow {
+  position: absolute;
+  width: 185px;
+  height: 185px;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(55px);
+  opacity: .2;
+  animation: giftGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes giftGlow {
+  from { transform: scale(.75); opacity: .13; }
+  to { transform: scale(1.2); opacity: .3; }
+}
+
+.gift-box {
+  position: relative;
+  width: 130px;
+  height: 115px;
+  transform-style: preserve-3d;
+  animation: giftFloat 2.4s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-10px) rotateY(8deg); }
+}
+
+.gift-box-body {
+  position: absolute;
+  left: 5px;
+  bottom: 0;
+  width: 120px;
+  height: 83px;
+  border-radius: 5px 5px 12px 12px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent) 48%, color-mix(in srgb, var(--accent) 65%, #210b36));
+  box-shadow:
+    0 18px 28px #0008,
+    inset 0 2px 5px #ffffff8a,
+    inset -8px -5px 15px #0003;
+}
+
+.gift-box-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 48px;
+  width: 23px;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff55, #ffffffbd, #ffffff45);
+  box-shadow: 0 0 10px #ffffff55;
+}
+
+.gift-box-body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: #ffffff38;
+}
+
+.gift-box-lid {
+  position: absolute;
+  z-index: 4;
+  top: 15px;
+  left: -2px;
+  width: 134px;
+  height: 27px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fff4c8, var(--accent) 50%, color-mix(in srgb, var(--accent) 65%, #260d36));
+  box-shadow:
+    0 7px 13px #0006,
+    inset 0 2px 5px #ffffff99;
+  transform-origin: 15% 85%;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-box-lid::before {
+  content: "";
+  position: absolute;
+  left: 55px;
+  top: 0;
+  width: 22px;
+  height: 100%;
+  background: #ffffffa6;
+}
+
+.gift-ribbon {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: -13px;
+  width: 40px;
+  height: 27px;
+  transform: translateX(-50%);
+}
+
+.gift-ribbon::before,
+.gift-ribbon::after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 19px;
+  border: 6px solid #fff0d0;
+  border-radius: 50% 50% 10% 50%;
+  box-shadow: 0 0 8px #ffffff88;
+}
+
+.gift-ribbon::before {
+  left: -4px;
+  transform: rotate(25deg);
+}
+
+.gift-ribbon::after {
+  right: -4px;
+  transform: rotate(65deg) scaleX(-1);
+}
+
+.gift-box.opened {
+  animation: boxReveal .65s ease forwards;
+}
+
+@keyframes boxReveal {
+  to { transform: translateY(12px) scale(.88); opacity: .65; }
+}
+
+.gift-box.opened .gift-box-lid {
+  transform: translateY(-55px) rotate(-24deg) rotateX(25deg);
+}
+
+.gift-box.opened .gift-ribbon {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.gift-light {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 15px 7px var(--accent), 0 0 35px 15px var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-stage.opening .gift-light {
+  animation: lightBurst .9s ease-out forwards;
+}
+
+@keyframes lightBurst {
+  0% { transform: scale(.2); opacity: 0; }
+  30% { transform: scale(2); opacity: 1; }
+  100% { transform: scale(13); opacity: 0; }
+}
+
+.reveal-spark {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  color: var(--accent-light);
+  font-size: 20px;
+  pointer-events: none;
+  text-shadow: 0 0 12px var(--accent);
+  animation: revealSpark .95s ease-out forwards;
+}
+
+@keyframes revealSpark {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.3) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--spark-x)),
+      calc(-50% + var(--spark-y))
+    ) scale(1.6) rotate(180deg);
+  }
+}
+
+/* REVEALED GIFT */
+
+.gift-result {
+  display: none;
+  margin: 0 auto;
+  animation: resultAppear .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.gift-result.visible {
+  display: block;
+}
+
+@keyframes resultAppear {
+  from { opacity: 0; transform: translateY(22px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-photo {
+  width: 100%;
+  height: 155px;
+  margin: 0 auto 15px;
+  border-radius: 15px;
+  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
   box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-.modal-photo img {
+.result-photo img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
 }
 
+.result-amount {
+  margin: 7px 0 5px;
+  color: var(--accent-light);
+  font: 700 32px 'DM Sans', sans-serif;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.result-caption {
+  color: #d1b9df;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 auto 12px;
+}
+
+/* MODAL TEXT AND BUTTONS */
+
 .gift-modal h2 {
   margin: 8px 0 12px;
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
+  font-size: 25px;
   font-weight: normal;
   color: #fff0ff;
 }
@@ -490,27 +714,33 @@ button {
 .open-gift-button {
   display: block;
   width: 100%;
-  margin-top: 24px;
+  margin-top: 13px;
   padding: 14px 15px;
   border: 1px solid var(--accent-light);
   border-radius: 30px;
   background: linear-gradient(110deg, var(--accent-light), var(--accent));
   color: #230d31;
   font-weight: bold;
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: .6px;
   cursor: pointer;
   box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: transform .2s ease;
+  transition: transform .2s ease, opacity .2s ease;
 }
 
 .open-gift-button:active {
   transform: scale(.96);
 }
 
+.open-gift-button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
 .code-box {
   display: none;
-  margin-top: 20px;
-  padding: 17px 13px;
+  margin-top: 17px;
+  padding: 15px 13px;
   border: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
   border-radius: 14px;
   background: #090411;
@@ -544,12 +774,12 @@ button {
   color: #aa91ba;
   font: 11px 'DM Sans', sans-serif;
   line-height: 1.7;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .close-button {
   display: block;
-  margin: 15px auto 0;
+  margin: 13px auto 0;
   border: 0;
   background: transparent;
   color: #cbb5db;
@@ -558,7 +788,7 @@ button {
   cursor: pointer;
 }
 
-/* HOMEPAGE MATCHING TAP EFFECTS */
+/* TAP EFFECTS */
 
 .tap-heart {
   position: fixed;
@@ -690,7 +920,7 @@ button {
   }
 }
 
-/* MAGICAL STAR TRAIL */
+/* STAR TRAIL */
 
 .magic-trail-star {
   position: fixed;
@@ -799,12 +1029,8 @@ button {
   }
 
   .gift-card {
-    min-height: 280px;
+    min-height: 250px;
     padding: 8px;
-  }
-
-  .card-title {
-    font-size: 13px;
   }
 
   .gift-photo {
@@ -814,6 +1040,14 @@ button {
   .open-label {
     font-size: 8px;
     letter-spacing: .8px;
+  }
+
+  .gift-stage {
+    height: 210px;
+  }
+
+  .gift-modal {
+    padding: 20px 16px;
   }
 }
 
@@ -845,11 +1079,8 @@ button {
 
   <header class="hero">
     <div class="eyebrow">A Special Surprise For You</div>
-
     <h1>Bani's Gift Vault ♡</h1>
-
     <div class="hero-line"></div>
-
     <p class="hero-description">
       A few little surprises, carefully chosen for you.
       Each one holds a little happiness.
@@ -864,77 +1095,53 @@ button {
 
   <section class="gift-grid">
 
-    <!-- BLINKIT -->
-
     <button class="gift-card blinkit-card" onclick="openGift('blinkit')">
-
       <div class="gift-photo">
         <img src="assets/blinkit-gift.webp" alt="Blinkit grocery gift">
         <span class="photo-brand">blinkit</span>
       </div>
-
       <div class="card-info">
-        <div class="card-title">Little Treats</div>
         <div class="card-value">₹1,999</div>
       </div>
-
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT <span>♡</span></span>
       </div>
     </button>
 
-    <!-- ZOMATO -->
-
     <button class="gift-card zomato-card" onclick="openGift('zomato')">
-
       <div class="gift-photo">
         <img src="assets/zomato-gift.webp" alt="Zomato food gift">
         <span class="photo-brand">zomato</span>
       </div>
-
       <div class="card-info">
-        <div class="card-title">Food Is Calling</div>
         <div class="card-value">₹2,499</div>
       </div>
-
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT <span>♡</span></span>
       </div>
     </button>
 
-    <!-- BGMI -->
-
     <button class="gift-card bgmi-card" onclick="openGift('bgmi')">
-
       <div class="gift-photo">
         <img src="assets/bgmi-gift.webp" alt="BGMI gaming gift">
         <span class="photo-brand">BGMI</span>
       </div>
-
       <div class="card-info">
-        <div class="card-title">Gamer's Surprise</div>
         <div class="card-value">₹750</div>
       </div>
-
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT <span>♡</span></span>
       </div>
     </button>
 
-    <!-- AMAZON -->
-
     <button class="gift-card amazon-card" onclick="openGift('amazon')">
-
       <div class="gift-photo">
         <img src="assets/amazon-gift.webp" alt="Amazon gift card">
         <span class="photo-brand">amazon</span>
       </div>
-
       <div class="card-info">
-        <div class="card-title">Choose Anything</div>
         <div class="card-value">₹4,999</div>
       </div>
-
       <div class="card-bottom">
         <span class="open-label">OPEN GIFT <span>♡</span></span>
       </div>
@@ -943,9 +1150,7 @@ button {
   </section>
 
   <section class="closing-note">
-    <p>
-      Every gift comes with a little thought behind it.
-    </p>
+    <p>Every gift comes with a little thought behind it.</p>
     <span>Made with ♡, just for you.</span>
   </section>
 
@@ -955,19 +1160,30 @@ button {
 
 </main>
 
-<!-- GIFT OPENING MODAL -->
+<!-- GIFT OPENING EXPERIENCE -->
 
 <div class="gift-overlay" id="giftOverlay">
 
   <div class="gift-modal" id="giftModal">
 
-    <div class="modal-kicker">A little surprise for you</div>
-
-    <div class="modal-photo">
-      <img id="modalImage" src="assets/blinkit-gift.webp" alt="Selected gift">
+    <div class="modal-kicker" id="modalKicker">
+      A LITTLE SURPRISE FOR YOU
     </div>
 
-    <h2 id="modalTitle">A Little Surprise ♡</h2>
+    <div class="gift-stage" id="giftStage">
+
+      <div class="gift-glow"></div>
+      <div class="gift-light" id="giftLight"></div>
+
+      <div class="gift-box" id="giftBox">
+        <div class="gift-box-body"></div>
+        <div class="gift-box-lid"></div>
+        <div class="gift-ribbon"></div>
+      </div>
+
+    </div>
+
+    <h2 id="modalTitle">A Surprise Awaits ♡</h2>
 
     <p class="modal-description" id="modalDescription">
       Something special is waiting for you.
@@ -977,20 +1193,32 @@ button {
       class="open-gift-button"
       id="revealButton"
       onclick="revealGift()">
-      Open Your Gift ♡
+      UNWRAP YOUR GIFT ♡
     </button>
 
-    <div class="code-box" id="codeBox">
-      <div class="code-label">YOUR REDEMPTION DETAILS</div>
+    <div class="gift-result" id="giftResult">
 
-      <div class="code-text" id="giftCode">
-        COMING SOON ♡
+      <div class="result-photo">
+        <img id="resultImage" src="assets/blinkit-gift.webp" alt="Your revealed gift">
       </div>
 
-      <div class="code-warning">
-        Your genuine voucher details will be connected securely
-        before this gift is delivered.
+      <div class="modal-kicker">THIS ONE IS FOR YOU</div>
+
+      <div class="result-amount" id="resultAmount">₹1,999</div>
+
+      <p class="result-caption">
+        A little surprise, chosen with care. ♡
+      </p>
+
+      <div class="code-box visible">
+        <div class="code-label">YOUR REDEMPTION DETAILS</div>
+        <div class="code-text">COMING SOON ♡</div>
+        <div class="code-warning">
+          Your genuine voucher details will be connected
+          securely before this gift is delivered.
+        </div>
       </div>
+
     </div>
 
     <button class="close-button" onclick="closeGift()">
@@ -1053,29 +1281,25 @@ setInterval(createRose, 2800);
 
 const gifts = {
   blinkit: {
-    title: "Little Treats ♡",
-    description: "A little something for all the little things you love.",
+    amount: "₹1,999",
     className: "blinkit-card",
     image: "assets/blinkit-gift.webp"
   },
 
   zomato: {
-    title: "Food Is Calling ♡",
-    description: "Because good food and happy moments belong together.",
+    amount: "₹2,499",
     className: "zomato-card",
     image: "assets/zomato-gift.webp"
   },
 
   bgmi: {
-    title: "Gamer's Surprise ♡",
-    description: "A little gaming happiness is waiting for you.",
+    amount: "₹750",
     className: "bgmi-card",
     image: "assets/bgmi-gift.webp"
   },
 
   amazon: {
-    title: "Choose Anything ♡",
-    description: "Something you've wanted, something you can choose.",
+    amount: "₹4,999",
     className: "amazon-card",
     image: "assets/amazon-gift.webp"
   }
@@ -1083,9 +1307,10 @@ const gifts = {
 
 let selectedGift = null;
 let revealed = false;
+let revealTimer = null;
 
 
-/* OPEN GIFT */
+/* OPEN GIFT MODAL */
 
 function openGift(id) {
   selectedGift = gifts[id];
@@ -1094,32 +1319,74 @@ function openGift(id) {
 
   revealed = false;
 
+  if (revealTimer) {
+    clearTimeout(revealTimer);
+    revealTimer = null;
+  }
+
   const modal = document.getElementById("giftModal");
+  const box = document.getElementById("giftBox");
+  const stage = document.getElementById("giftStage");
 
   modal.className = "gift-modal " + selectedGift.className;
 
+  box.className = "gift-box";
+  stage.classList.remove("opening");
+
   document.getElementById("modalTitle").textContent =
-    selectedGift.title;
+    "A Surprise Awaits ♡";
 
   document.getElementById("modalDescription").textContent =
-    selectedGift.description;
+    "A little something has been waiting just for you.";
 
-  document.getElementById("modalImage").src =
+  document.getElementById("resultImage").src =
     selectedGift.image;
 
-  document.getElementById("modalImage").alt =
-    selectedGift.title;
+  document.getElementById("resultAmount").textContent =
+    selectedGift.amount;
 
-  document.getElementById("codeBox").classList.remove("visible");
+  document.getElementById("giftResult").classList.remove("visible");
 
-  document.getElementById("revealButton").style.display = "block";
-
-  document.getElementById("giftCode").textContent =
-    "COMING SOON ♡";
+  const button = document.getElementById("revealButton");
+  button.style.display = "block";
+  button.disabled = false;
+  button.textContent = "UNWRAP YOUR GIFT ♡";
 
   document.getElementById("giftOverlay").classList.add("active");
-
   document.body.style.overflow = "hidden";
+}
+
+
+/* GIFT SPARKLE BURST */
+
+function createRevealSparks() {
+  const stage = document.getElementById("giftStage");
+  const symbols = ["✦", "✧", "✨", "♡", "⋆"];
+
+  for (let i = 0; i < 22; i++) {
+    const spark = document.createElement("span");
+
+    spark.className = "reveal-spark";
+    spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 55 + Math.random() * 115;
+
+    spark.style.setProperty(
+      "--spark-x",
+      Math.cos(angle) * distance + "px"
+    );
+
+    spark.style.setProperty(
+      "--spark-y",
+      Math.sin(angle) * distance + "px"
+    );
+
+    spark.style.fontSize = (12 + Math.random() * 17) + "px";
+
+    stage.appendChild(spark);
+    setTimeout(() => spark.remove(), 1100);
+  }
 }
 
 
@@ -1130,24 +1397,77 @@ function revealGift() {
 
   revealed = true;
 
-  document.getElementById("revealButton").style.display = "none";
+  const button = document.getElementById("revealButton");
+  const box = document.getElementById("giftBox");
+  const stage = document.getElementById("giftStage");
 
-  document.getElementById("giftCode").textContent =
-    "COMING SOON ♡";
+  button.disabled = true;
+  button.textContent = "OPENING YOUR SURPRISE...";
 
-  document.getElementById("codeBox").classList.add("visible");
+  stage.classList.add("opening");
+  box.classList.add("opened");
+
+  createRevealSparks();
+
+  revealTimer = setTimeout(() => {
+
+    if (!selectedGift) return;
+
+    stage.style.display = "none";
+
+    document.getElementById("modalKicker").textContent =
+      "YOUR SURPRISE IS HERE";
+
+    document.getElementById("modalTitle").textContent =
+      "A Little Something For You ♡";
+
+    document.getElementById("modalDescription").textContent =
+      "Here's a gift picked especially for you.";
+
+    document.getElementById("resultAmount").textContent =
+      selectedGift.amount;
+
+    document.getElementById("giftResult").classList.add("visible");
+
+    button.style.display = "none";
+
+    createTapEffect(
+      window.innerWidth / 2,
+      window.innerHeight / 2
+    );
+
+    revealTimer = null;
+
+  }, 1150);
 }
 
 
 /* CLOSE GIFT */
 
 function closeGift() {
-  document.getElementById("giftOverlay").classList.remove("active");
+  const overlay = document.getElementById("giftOverlay");
 
+  overlay.classList.remove("active");
   document.body.style.overflow = "";
+
+  if (revealTimer) {
+    clearTimeout(revealTimer);
+    revealTimer = null;
+  }
 
   selectedGift = null;
   revealed = false;
+
+  setTimeout(() => {
+    const stage = document.getElementById("giftStage");
+    stage.style.display = "flex";
+    stage.classList.remove("opening");
+
+    document.getElementById("giftBox").className = "gift-box";
+    document.getElementById("giftResult").classList.remove("visible");
+    document.getElementById("modalKicker").textContent =
+      "A LITTLE SURPRISE FOR YOU";
+  }, 400);
 }
 
 
@@ -1449,17 +1769,10 @@ function createMagicTrail(x, y, force = false) {
   setTimeout(() => star.remove(), 900);
 }
 
-
-// DESKTOP MOUSE TRAIL
-
 document.addEventListener("pointermove", event => {
   if (event.pointerType === "touch") return;
-
   createMagicTrail(event.clientX, event.clientY);
 }, { passive: true });
-
-
-// MOBILE TOUCH TRAIL
 
 document.addEventListener("touchstart", event => {
   for (const touch of event.changedTouches) {
