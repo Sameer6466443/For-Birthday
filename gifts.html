@@ -1,11 +1,10 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090313">
+<meta name="theme-color" content="#080310">
 <title>Bani's Gift Vault ♡</title>
 
 <style>
@@ -16,121 +15,158 @@
 
 :root {
   --purple: #b66aff;
-  --pink: #ff83d0;
-  --bg: #090313;
-  --muted: #c8b6d9;
+  --pink: #f0a5e8;
+  --light: #f9eaff;
+  --muted: #c8afd9;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 50% 0%, #291044 0%, transparent 48%),
-    radial-gradient(ellipse at 0% 60%, #180c2d 0%, transparent 45%),
-    var(--bg);
-  color: white;
+  padding: 22px 12px 35px;
   font-family: Georgia, serif;
-  text-align: center;
+  color: var(--light);
+
+  background:
+    radial-gradient(ellipse at 50% 8%, #48205f 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 100%, #291039 0%, transparent 45%),
+    radial-gradient(ellipse at 100% 75%, #24102e 0%, transparent 40%),
+    linear-gradient(145deg, #030108, #10071b 52%, #08020f);
+
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button {
-  font: inherit;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-#stars {
+#stars, #petals {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
 }
 
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: white;
-  border-radius: 50%;
-  opacity: .5;
-  animation: twinkle 3s infinite alternate;
-}
+#stars { z-index: 0; }
+#petals { z-index: 1; }
 
-@keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: .9; transform: scale(1.5); }
-}
+/* MAIN PAGE */
 
-.shooting-star {
-  position: absolute;
-  width: 100px;
-  height: 1px;
-  background: linear-gradient(90deg, white, transparent);
-  transform: rotate(-35deg);
-  animation: shoot 1.4s linear forwards;
-}
-
-@keyframes shoot {
-  from { opacity: 1; transform: translate(0,0) rotate(-35deg); }
-  to { opacity: 0; transform: translate(-180px,180px) rotate(-35deg); }
-}
-
-.container {
+.page {
   position: relative;
   z-index: 2;
-  width: min(100% - 32px, 900px);
+  width: 100%;
+  max-width: 520px;
   margin: auto;
-  padding: 55px 0 70px;
 }
 
-.top-label {
+/* HEADER */
+
+.hero {
+  text-align: center;
+  padding: 30px 8px 25px;
+  position: relative;
+}
+
+.eyebrow {
   color: var(--pink);
+  font-size: 10px;
   letter-spacing: 4px;
-  font-size: 11px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 17px;
 }
 
-h1 {
-  font-size: clamp(34px, 8vw, 58px);
+.hero h1 {
+  font-size: clamp(34px, 8vw, 48px);
+  line-height: 1.2;
   font-weight: normal;
   margin: 0;
-  text-shadow: 0 0 25px #c47aff80;
+  color: #fff0ff;
+  text-shadow: 0 0 25px #d77aff65;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 15px auto 32px;
-}
-
-.decorative-line {
+.hero-line {
   width: 85px;
   height: 1px;
-  margin: 25px auto;
-  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  margin: 20px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e4aaff,
+    transparent
+  );
 }
+
+.hero-description {
+  max-width: 330px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* MAIN GIFT DISPLAY */
+
+.vault-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 3px 17px;
+}
+
+.vault-heading span:first-child {
+  font-size: 16px;
+  color: #f8eaff;
+}
+
+.vault-count {
+  color: #d8a9f4;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* GIFT GRID */
 
 .gift-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
-  margin-top: 30px;
+  gap: 15px;
 }
 
 .gift-card {
   position: relative;
-  min-height: 230px;
-  border: 1px solid #bd8bdf40;
-  border-radius: 20px;
-  padding: 24px 12px;
-  background: linear-gradient(145deg, #211131d9, #10091cfa);
-  box-shadow: 0 10px 35px #0005, inset 0 0 25px #a35bff0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 245px;
+  padding: 20px 11px 17px;
+
+  border: 1px solid #d69aff35;
+  border-radius: 21px;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, #a65acb16, transparent 65%),
+    linear-gradient(145deg, #21102ff5, #10091cf7 65%, #0b0613);
+
+  box-shadow:
+    0 18px 45px #0006,
+    inset 0 1px 0 #ffffff0c;
+
   overflow: hidden;
-  cursor: pointer;
-  transition: transform .25s, border-color .25s, box-shadow .25s;
   color: white;
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
 }
 
 .gift-card:active {
@@ -138,247 +174,615 @@ h1 {
 }
 
 .gift-card:hover {
-  border-color: #d69aff;
-  box-shadow: 0 0 30px #a34dff35;
-  transform: translateY(-4px);
-}
-
-.gift-icon {
-  font-size: 48px;
-  display: block;
-  margin: 8px 0 15px;
-  filter: drop-shadow(0 0 13px #d18cff70);
-}
-
-.gift-name {
-  font-size: 20px;
-  margin-bottom: 9px;
-}
-
-.gift-value {
-  color: #f3c8ff;
-  font-size: 16px;
-  margin-bottom: 17px;
-}
-
-.open-label {
-  display: inline-block;
-  border: 1px solid #c38bfa70;
-  border-radius: 30px;
-  padding: 8px 17px;
-  color: #e9c7ff;
-  font-size: 11px;
-  letter-spacing: 1px;
+  border-color: #d69aff85;
+  box-shadow:
+    0 18px 45px #0008,
+    0 0 25px #b66aff25,
+    inset 0 1px 0 #ffffff15;
 }
 
 .gift-card::before {
   content: "";
   position: absolute;
-  width: 130px;
-  height: 130px;
-  background: #bd74ff10;
+  width: 140px;
+  height: 140px;
+  top: -85px;
+  right: -70px;
   border-radius: 50%;
-  top: -65px;
-  right: -65px;
+  background: #d9a0ff12;
+  filter: blur(10px);
 }
 
-.footer-note {
-  margin-top: 38px;
-  color: #ad9abb;
-  font-size: 13px;
-  line-height: 1.8;
+.card-top {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
 }
 
-/* Gift opening screen */
+.card-number {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #bda0d1;
+}
+
+.gift-art {
+  position: relative;
+  z-index: 1;
+  width: 94px;
+  height: 95px;
+  display: grid;
+  place-items: center;
+  margin: 10px auto 12px;
+}
+
+/* CSS GIFT BOX */
+
+.gift-box {
+  position: relative;
+  width: 65px;
+  height: 55px;
+  margin-top: 17px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #b76aff, #642a9c);
+  box-shadow:
+    0 12px 25px #0008,
+    0 0 25px #b66aff35;
+  animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -11px;
+  width: 75px;
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e6b9ff, #a958df);
+  box-shadow: 0 3px 7px #0005;
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 27px;
+  width: 11px;
+  height: 55px;
+  background: linear-gradient(90deg, #f6d4ff, #c579ed);
+  opacity: .95;
+}
+
+.gift-ribbon {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 13px;
+  left: 27px;
+  top: -24px;
+  border: 3px solid #f3ceff;
+  border-radius: 70% 70% 10% 70%;
+  transform: rotate(-35deg);
+}
+
+.gift-ribbon::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 13px;
+  left: 6px;
+  top: -2px;
+  border: 3px solid #f3ceff;
+  border-radius: 70% 70% 70% 10%;
+  transform: rotate(75deg);
+}
+
+.gift-box .vertical-ribbon {
+  position: absolute;
+  z-index: 3;
+  top: -11px;
+  left: 27px;
+  width: 11px;
+  height: 15px;
+  background: #f2caff;
+  border-radius: 3px;
+}
+
+/* INDIVIDUAL GIFT COLORS */
+
+.blinkit-art .gift-box {
+  background: linear-gradient(135deg, #ffbd57, #dc672e);
+  box-shadow: 0 12px 25px #0008, 0 0 28px #ffb64b45;
+}
+
+.blinkit-art .gift-box::before {
+  background: linear-gradient(135deg, #ffe19d, #f7a93f);
+}
+
+.blinkit-art .gift-box::after,
+.blinkit-art .vertical-ribbon {
+  background: #fff0b2;
+}
+
+.blinkit-art .gift-ribbon,
+.blinkit-art .gift-ribbon::after {
+  border-color: #fff0b2;
+}
+
+.zomato-art .gift-box {
+  background: linear-gradient(135deg, #ff8c9c, #b83264);
+  box-shadow: 0 12px 25px #0008, 0 0 28px #ff739d45;
+}
+
+.zomato-art .gift-box::before {
+  background: linear-gradient(135deg, #ffc0cc, #e45c84);
+}
+
+.zomato-art .gift-box::after,
+.zomato-art .vertical-ribbon {
+  background: #ffe0e9;
+}
+
+.zomato-art .gift-ribbon,
+.zomato-art .gift-ribbon::after {
+  border-color: #ffe0e9;
+}
+
+.bgmi-art .gift-box {
+  background: linear-gradient(135deg, #72b9e9, #375aab);
+  box-shadow: 0 12px 25px #0008, 0 0 28px #6aaeff45;
+}
+
+.bgmi-art .gift-box::before {
+  background: linear-gradient(135deg, #b5e5ff, #6196dc);
+}
+
+.bgmi-art .gift-box::after,
+.bgmi-art .vertical-ribbon {
+  background: #e2f4ff;
+}
+
+.bgmi-art .gift-ribbon,
+.bgmi-art .gift-ribbon::after {
+  border-color: #e2f4ff;
+}
+
+.amazon-art .gift-box {
+  background: linear-gradient(135deg, #d9a95b, #96652d);
+  box-shadow: 0 12px 25px #0008, 0 0 28px #e6b45c45;
+}
+
+.amazon-art .gift-box::before {
+  background: linear-gradient(135deg, #ffe1a0, #c89342);
+}
+
+.amazon-art .gift-box::after,
+.amazon-art .vertical-ribbon {
+  background: #fff0c5;
+}
+
+.amazon-art .gift-ribbon,
+.amazon-art .gift-ribbon::after {
+  border-color: #fff0c5;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+.card-info {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: #fff0ff;
+}
+
+.card-value {
+  font: 13px Arial, sans-serif;
+  color: #d8b7ed;
+  letter-spacing: .4px;
+}
+
+.card-bottom {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.open-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 125px;
+  padding: 9px 13px;
+  border-radius: 30px;
+  border: 1px solid #d4a0f17a;
+  color: #efd8ff;
+  background: #c17bff12;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+/* BOTTOM MESSAGE */
+
+.closing-note {
+  position: relative;
+  margin: 30px 0 0;
+  padding: 23px 15px;
+  text-align: center;
+  border-top: 1px solid #d49aff22;
+  border-bottom: 1px solid #d49aff22;
+  background: linear-gradient(90deg, transparent, #a35acb0b, transparent);
+}
+
+.closing-note p {
+  margin: 0;
+  color: #d6bddf;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.closing-note span {
+  display: block;
+  margin-top: 8px;
+  color: #f0a5e8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.back-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 23px;
+  border: 1px solid #d19af46b;
+  border-radius: 30px;
+  color: #ecd5ff;
+  background: linear-gradient(120deg, #a65bce24, #ffffff08);
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.back-button:active {
+  transform: scale(.95);
+}
+
+/* GIFT OPENING OVERLAY */
 
 .gift-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10;
-  display: none;
+  z-index: 100;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
-  background: #08020ff5;
+  padding: 20px;
+  background: #05010df2;
   backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
 }
 
 .gift-overlay.active {
-  display: flex;
-  animation: fadeIn .35s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  opacity: 1;
+  visibility: visible;
 }
 
 .gift-modal {
-  width: min(100%, 390px);
-  padding: 30px 23px;
-  border: 1px solid #c58aff60;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #251337, #100817);
-  box-shadow: 0 0 60px #9f48ff25;
-  animation: modalIn .5s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  padding: 30px 23px 24px;
+  border: 1px solid #d49aff50;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #673a7c55, transparent 65%),
+    linear-gradient(145deg, #21102f, #0e0718);
+  box-shadow:
+    0 25px 80px #000b,
+    0 0 55px #a44bdf25;
+  text-align: center;
+  transform: translateY(25px) scale(.92);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden;
 }
 
-@keyframes modalIn {
-  from { transform: scale(.75) translateY(25px); opacity: 0; }
-  to { transform: scale(1) translateY(0); opacity: 1; }
+.gift-overlay.active .gift-modal {
+  transform: translateY(0) scale(1);
 }
 
-.modal-icon {
-  font-size: 65px;
-  margin-bottom: 12px;
-  animation: giftFloat 2s ease-in-out infinite;
+.modal-kicker {
+  color: #e5a9f4;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
-@keyframes giftFloat {
-  0%,100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-9px) rotate(3deg); }
+.modal-art {
+  width: 130px;
+  height: 130px;
+  margin: 12px auto 17px;
+  display: grid;
+  place-items: center;
+}
+
+.modal-art .gift-box {
+  transform: scale(1.35);
 }
 
 .gift-modal h2 {
-  font-weight: normal;
+  margin: 8px 0 12px;
   font-size: 27px;
-  margin: 8px 0;
+  font-weight: normal;
+  color: #fff0ff;
 }
 
 .modal-description {
-  color: #cbb9d9;
+  color: #d1b9df;
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
+  margin: 0 auto;
+  max-width: 290px;
 }
 
 .open-gift-button {
+  display: block;
   width: 100%;
-  margin-top: 23px;
-  padding: 14px;
-  border: 0;
+  margin-top: 24px;
+  padding: 14px 15px;
+  border: 1px solid #f3d5ff;
   border-radius: 30px;
-  color: #190d24;
-  background: linear-gradient(100deg, #f3b6ed, #c18bff);
+  background: linear-gradient(110deg, #f1c3fa, #c28bff 55%, #e6a6ed);
+  color: #230d31;
   font-weight: bold;
+  font-size: 13px;
   cursor: pointer;
-  box-shadow: 0 0 25px #bd7bff35;
+  box-shadow: 0 0 25px #c37bff45;
+  transition: transform .2s ease;
 }
 
-.close-button {
-  margin-top: 17px;
-  border: 0;
-  background: transparent;
-  color: #cbb5db;
-  padding: 10px 20px;
-  cursor: pointer;
+.open-gift-button:active {
+  transform: scale(.96);
 }
 
 .code-box {
   display: none;
-  margin-top: 22px;
-  padding: 17px 12px;
-  border: 1px dashed #d4a4ff80;
-  border-radius: 13px;
-  background: #080410;
+  margin-top: 20px;
+  padding: 17px 13px;
+  border: 1px dashed #e3b3ff80;
+  border-radius: 14px;
+  background: #090411;
 }
 
 .code-box.visible {
   display: block;
-  animation: fadeIn .5s ease;
+  animation: codeReveal .65s ease both;
 }
 
-.code-placeholder {
-  color: #f2c5ff;
+@keyframes codeReveal {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.code-label {
+  color: #bda0d1;
+  font: 10px Arial, sans-serif;
   letter-spacing: 2px;
-  font-size: 14px;
+  margin-bottom: 11px;
+}
+
+.code-text {
+  color: #f2caff;
+  font: 14px Arial, sans-serif;
+  letter-spacing: 2px;
   overflow-wrap: anywhere;
 }
 
 .code-warning {
-  color: #ad9abb;
-  font-size: 11px;
+  color: #aa91ba;
+  font: 11px Arial, sans-serif;
   line-height: 1.7;
   margin-top: 12px;
 }
 
-.copy-button {
-  margin-top: 13px;
+.close-button {
+  display: block;
+  margin: 15px auto 0;
+  border: 0;
+  background: transparent;
+  color: #cbb5db;
   padding: 10px 20px;
-  border-radius: 25px;
-  border: 1px solid #d1a0ff70;
-  color: white;
-  background: #9b53c52b;
+  font-size: 12px;
   cursor: pointer;
 }
 
-.back-button {
-  margin-top: 35px;
-  padding: 12px 24px;
-  border: 1px solid #c18bff70;
-  border-radius: 30px;
-  background: #9c58d41a;
-  color: #e7c9ff;
-  cursor: pointer;
-}
+/* TAP HEARTS */
 
-/* Tap and touch effects */
-
-.floating-effect {
+.tap-heart {
   position: fixed;
-  z-index: 30;
+  z-index: 99999;
   pointer-events: none;
-  animation: floatAway 1.3s ease-out forwards;
-  font-size: 20px;
+  font-size: 19px;
+  animation: heartFloat 1.15s ease-out forwards;
 }
 
-@keyframes floatAway {
-  0% { opacity: 1; transform: translate(-50%,-50%) scale(.5); }
-  100% { opacity: 0; transform: translate(-50%,-100px) scale(1.5); }
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--dx)),
+      calc(-50% - var(--dy))
+    ) scale(.5) rotate(var(--rot));
+  }
 }
+
+/* TAP SPARKLES */
+
+.tap-sparkle {
+  position: fixed;
+  z-index: 99999;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px #ff8ed4, 0 0 18px #c88aff;
+  pointer-events: none;
+  animation: sparkle .8s ease-out forwards;
+}
+
+@keyframes sparkle {
+  to {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0);
+  }
+}
+
+/* LONG PRESS HEART */
 
 .hold-heart {
   position: fixed;
-  z-index: 31;
+  z-index: 100000;
   pointer-events: none;
-  font-size: 65px;
-  animation: heartBurst .9s ease-out forwards;
+  font-size: 48px;
+  color: #ff8acb;
+  text-shadow: 0 0 15px white, 0 0 35px #ff69b4;
+  animation: holdPulse .55s ease-out forwards;
 }
 
-@keyframes heartBurst {
-  0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; }
-  35% { transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
-  100% { transform: translate(-50%,-90px) scale(.7); opacity: 0; }
+@keyframes holdPulse {
+  from {
+    transform: translate(-50%, -50%) scale(.2);
+    opacity: .3;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
 }
 
-.trail-star {
-  position: fixed;
-  z-index: 29;
-  width: 6px;
-  height: 6px;
+/* GALAXY STARS */
+
+.twinkle {
+  position: absolute;
   border-radius: 50%;
-  background: #f4caff;
-  box-shadow: 0 0 12px #dc9aff;
-  pointer-events: none;
-  animation: trailFade .7s ease-out forwards;
+  background: #fff;
+  box-shadow: 0 0 7px #e6b6ff;
+  animation: twinkle 4s ease-in-out infinite;
 }
 
-@keyframes trailFade {
-  to { opacity: 0; transform: scale(0); }
+@keyframes twinkle {
+  50% {
+    opacity: .18;
+    transform: scale(.55);
+  }
 }
 
-@media(max-width: 420px) {
-  .container { padding-top: 42px; }
-  .gift-grid { gap: 12px; }
-  .gift-card { min-height: 205px; padding: 20px 8px; }
-  .gift-icon { font-size: 41px; }
-  .gift-name { font-size: 17px; }
-  .gift-value { font-size: 14px; }
+/* SHOOTING STARS */
+
+.shooting-star {
+  position: absolute;
+  width: 85px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, #e9aaff);
+  box-shadow: 0 0 9px #e9aaff;
+  transform: rotate(-35deg);
+  animation: shoot 1.8s linear forwards;
 }
+
+@keyframes shoot {
+  to {
+    transform: translate(-280px, 230px) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+/* ROSE PETALS */
+
+.rose {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 18px;
+  border-radius: 85% 10% 85% 15%;
+  background: linear-gradient(140deg, #ffd1ed, #d95b9d, #851b70);
+  opacity: .65;
+  animation: roseFall linear forwards;
+}
+
+@keyframes roseFall {
+  to {
+    transform: translate(65px, 110vh) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+/* SMALL SCREENS */
+
+@media(max-width: 380px) {
+  body {
+    padding: 15px 8px 25px;
+  }
+
+  .hero {
+    padding-top: 25px;
+  }
+
+  .gift-grid {
+    gap: 10px;
+  }
+
+  .gift-card {
+    min-height: 225px;
+    padding: 17px 8px 14px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+
+  .gift-art {
+    transform: scale(.9);
+  }
+
+  .open-label {
+    min-width: 110px;
+    font-size: 9px;
+  }
+}
+
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+  .gift-box,
+  .twinkle,
+  .rose,
+  .shooting-star {
+    animation: none;
+  }
+
+  .gift-card,
+  .gift-modal,
+  .open-gift-button {
+    transition: none;
   }
 }
 </style>
@@ -387,56 +791,143 @@ h1 {
 <body>
 
 <div id="stars"></div>
+<div id="petals"></div>
 
-<main class="container">
+<main class="page">
 
-  <div class="top-label">A Special Surprise For You</div>
+  <header class="hero">
+    <div class="eyebrow">A Special Surprise For You</div>
 
-  <h1>Bani's Gift Vault ♡</h1>
+    <h1>Bani's Gift Vault ♡</h1>
 
-  <div class="decorative-line"></div>
+    <div class="hero-line"></div>
 
-  <p class="subtitle">
-    A few little surprises, chosen just for you.<br>
-    Open each one and discover what's waiting inside. ✨
-  </p>
+    <p class="hero-description">
+      Some little surprises have been waiting for you.
+      Take your time, open them one by one,
+      and discover what's inside. ✨
+    </p>
+  </header>
+
+  <div class="vault-heading">
+    <span>Your little surprises</span>
+    <span class="vault-count">04 GIFTS WAITING</span>
+  </div>
 
   <section class="gift-grid">
 
+    <!-- BLINKIT -->
+
     <button class="gift-card" onclick="openGift('blinkit')">
-      <span class="gift-icon">🛍️</span>
-      <div class="gift-name">Little Treats</div>
-      <div class="gift-value">₹1,999</div>
-      <span class="open-label">OPEN GIFT ♡</span>
+
+      <div class="card-top">
+        <span class="card-number">01 / A LITTLE TREAT</span>
+      </div>
+
+      <div class="gift-art blinkit-art">
+        <div class="gift-box">
+          <div class="gift-ribbon"></div>
+          <div class="vertical-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-title">Little Treats</div>
+        <div class="card-value">₹1,999</div>
+      </div>
+
+      <div class="card-bottom">
+        <span class="open-label">OPEN GIFT ♡</span>
+      </div>
+
     </button>
+
+    <!-- ZOMATO -->
 
     <button class="gift-card" onclick="openGift('zomato')">
-      <span class="gift-icon">🍕</span>
-      <div class="gift-name">Food Is Calling</div>
-      <div class="gift-value">₹2,499</div>
-      <span class="open-label">OPEN GIFT ♡</span>
+
+      <div class="card-top">
+        <span class="card-number">02 / FOOD & HAPPINESS</span>
+      </div>
+
+      <div class="gift-art zomato-art">
+        <div class="gift-box">
+          <div class="gift-ribbon"></div>
+          <div class="vertical-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-title">Food Is Calling</div>
+        <div class="card-value">₹2,499</div>
+      </div>
+
+      <div class="card-bottom">
+        <span class="open-label">OPEN GIFT ♡</span>
+      </div>
+
     </button>
+
+    <!-- BGMI -->
 
     <button class="gift-card" onclick="openGift('bgmi')">
-      <span class="gift-icon">🎮</span>
-      <div class="gift-name">Gamer's Surprise</div>
-      <div class="gift-value">660 UC</div>
-      <span class="open-label">OPEN GIFT ♡</span>
+
+      <div class="card-top">
+        <span class="card-number">03 / GAME TIME</span>
+      </div>
+
+      <div class="gift-art bgmi-art">
+        <div class="gift-box">
+          <div class="gift-ribbon"></div>
+          <div class="vertical-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-title">Gamer's Surprise</div>
+        <div class="card-value">660 UC</div>
+      </div>
+
+      <div class="card-bottom">
+        <span class="open-label">OPEN GIFT ♡</span>
+      </div>
+
     </button>
 
+    <!-- AMAZON -->
+
     <button class="gift-card" onclick="openGift('amazon')">
-      <span class="gift-icon">🎁</span>
-      <div class="gift-name">Choose Anything</div>
-      <div class="gift-value">₹4,999</div>
-      <span class="open-label">OPEN GIFT ♡</span>
+
+      <div class="card-top">
+        <span class="card-number">04 / YOUR CHOICE</span>
+      </div>
+
+      <div class="gift-art amazon-art">
+        <div class="gift-box">
+          <div class="gift-ribbon"></div>
+          <div class="vertical-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-title">Choose Anything</div>
+        <div class="card-value">₹4,999</div>
+      </div>
+
+      <div class="card-bottom">
+        <span class="open-label">OPEN GIFT ♡</span>
+      </div>
+
     </button>
 
   </section>
 
-  <div class="footer-note">
-    Every gift comes with a little thought behind it. ♡<br>
-    Made with love, just for you.
-  </div>
+  <section class="closing-note">
+    <p>
+      Every gift comes with a little thought behind it.
+    </p>
+    <span>Made with ♡, just for you.</span>
+  </section>
 
   <button class="back-button" onclick="goBack()">
     ← Back to Birthday Surprise
@@ -444,32 +935,48 @@ h1 {
 
 </main>
 
-<!-- GIFT OPENING MODAL -->
+
+<!-- GIFT OPENING -->
 
 <div class="gift-overlay" id="giftOverlay">
+
   <div class="gift-modal">
 
-    <div class="modal-icon" id="modalIcon">🎁</div>
+    <div class="modal-kicker">A little surprise for you</div>
 
-    <h2 id="modalTitle">A Little Surprise</h2>
+    <div class="modal-art" id="modalArt">
+      <div class="gift-box">
+        <div class="gift-ribbon"></div>
+        <div class="vertical-ribbon"></div>
+      </div>
+    </div>
+
+    <h2 id="modalTitle">A Little Surprise ♡</h2>
 
     <p class="modal-description" id="modalDescription">
-      There's something special waiting for you.
+      Something special is waiting for you.
     </p>
 
-    <button class="open-gift-button" id="revealButton"
+    <button
+      class="open-gift-button"
+      id="revealButton"
       onclick="revealGift()">
-      ✨ Open My Gift
+      Open Your Gift ♡
     </button>
 
     <div class="code-box" id="codeBox">
-      <div class="code-placeholder" id="giftCode">
-        CODE WILL APPEAR HERE
+
+      <div class="code-label">YOUR REDEMPTION DETAILS</div>
+
+      <div class="code-text" id="giftCode">
+        COMING SOON
       </div>
+
       <div class="code-warning">
-        This is a preview placeholder. Your genuine redemption code
-        will be connected securely later.
+        Your genuine voucher details will be connected securely
+        before this gift is delivered.
       </div>
+
     </div>
 
     <button class="close-button" onclick="closeGift()">
@@ -477,240 +984,319 @@ h1 {
     </button>
 
   </div>
+
 </div>
 
+
 <script>
-/* BACKGROUND STARS */
+
+// GALAXY BACKGROUND
+// Same background behaviour as song.html
 
 const stars = document.getElementById("stars");
+const petals = document.getElementById("petals");
 
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 75; i++) {
   const star = document.createElement("span");
-  star.className = "star";
+  star.className = "twinkle";
+
+  const size = Math.random() * 2.5 + 1;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
-  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.opacity = Math.random() * .7 + .2;
+  star.style.animationDelay = Math.random() * 5 + "s";
+
   stars.appendChild(star);
 }
 
-/* SHOOTING STARS */
+function createShootingStar() {
+  const star = document.createElement("span");
+  star.className = "shooting-star";
+  star.style.top = Math.random() * 60 + "%";
+  star.style.left = Math.random() * 100 + "%";
 
-setInterval(() => {
-  const shooting = document.createElement("span");
-  shooting.className = "shooting-star";
-  shooting.style.left = Math.random() * 100 + "%";
-  shooting.style.top = Math.random() * 70 + "%";
-  stars.appendChild(shooting);
+  stars.appendChild(star);
+  setTimeout(() => star.remove(), 1900);
+}
 
-  setTimeout(() => shooting.remove(), 1500);
-}, 3500);
+setInterval(createShootingStar, 5000);
 
-/* GIFT DATA */
+function createRose() {
+  const rose = document.createElement("span");
+  rose.className = "rose";
+  rose.style.left = Math.random() * 100 + "%";
+  rose.style.animationDuration = (9 + Math.random() * 7) + "s";
+
+  petals.appendChild(rose);
+  setTimeout(() => rose.remove(), 17000);
+}
+
+setInterval(createRose, 2800);
+
+
+// GIFT DATA
 
 const gifts = {
+
   blinkit: {
     title: "Little Treats ♡",
-    icon: "🛍️",
     description: "A little something for all the little things you love.",
-    code: "COMING SOON"
+    className: "blinkit-art"
   },
 
   zomato: {
     title: "Food Is Calling ♡",
-    icon: "🍕",
-    description: "Your next delicious treat is waiting.",
-    code: "COMING SOON"
+    description: "Because good food and happy moments belong together.",
+    className: "zomato-art"
   },
 
   bgmi: {
     title: "Gamer's Surprise ♡",
-    icon: "🎮",
-    description: "Time for a little gaming happiness!",
-    code: "COMING SOON"
+    description: "A little gaming happiness is waiting for you.",
+    className: "bgmi-art"
   },
 
   amazon: {
     title: "Choose Anything ♡",
-    icon: "🎁",
-    description: "Pick something that makes you smile.",
-    code: "COMING SOON"
+    description: "Something you've wanted, something you can choose.",
+    className: "amazon-art"
   }
+
 };
 
 let selectedGift = null;
 let revealed = false;
 
-/* OPEN GIFT */
+
+// OPEN GIFT
 
 function openGift(id) {
+
   selectedGift = gifts[id];
   revealed = false;
 
-  document.getElementById("modalIcon").textContent = selectedGift.icon;
-  document.getElementById("modalTitle").textContent = selectedGift.title;
-  document.getElementById("modalDescription").textContent = selectedGift.description;
+  document.getElementById("modalTitle").textContent =
+    selectedGift.title;
+
+  document.getElementById("modalDescription").textContent =
+    selectedGift.description;
+
+  document.getElementById("modalArt").className =
+    "modal-art " + selectedGift.className;
 
   document.getElementById("codeBox").classList.remove("visible");
+
   document.getElementById("revealButton").style.display = "block";
-  document.getElementById("revealButton").textContent = "✨ Open My Gift";
+
+  document.getElementById("giftCode").textContent =
+    "COMING SOON ♡";
 
   document.getElementById("giftOverlay").classList.add("active");
+
   document.body.style.overflow = "hidden";
 }
 
-/* REVEAL GIFT */
+
+// REVEAL GIFT
 
 function revealGift() {
+
   if (!selectedGift || revealed) return;
 
   revealed = true;
 
   document.getElementById("revealButton").style.display = "none";
-  document.getElementById("giftCode").textContent = "COMING SOON ♡";
-  document.getElementById("codeBox").classList.add("visible");
 
-  createBurst(
-    window.innerWidth / 2,
-    window.innerHeight / 2
-  );
+  document.getElementById("giftCode").textContent =
+    "COMING SOON ♡";
+
+  document.getElementById("codeBox").classList.add("visible");
 }
 
-/* CLOSE GIFT */
+
+// CLOSE GIFT
 
 function closeGift() {
+
   document.getElementById("giftOverlay").classList.remove("active");
+
   document.body.style.overflow = "";
+
   selectedGift = null;
   revealed = false;
 }
 
-/* TAP ANYWHERE: HEARTS + SPARKLES */
 
-function createFloating(x, y, symbol) {
-  const el = document.createElement("span");
-  el.className = "floating-effect";
-  el.textContent = symbol;
-  el.style.left = x + "px";
-  el.style.top = y + "px";
-
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1400);
-}
-
-document.addEventListener("click", (e) => {
-  if (e.target.closest("button")) {
-    createFloating(e.clientX, e.clientY, "♡");
-    createFloating(e.clientX + 15, e.clientY - 10, "✨");
-    return;
-  }
-
-  createFloating(e.clientX, e.clientY, "♡");
-  createFloating(e.clientX - 15, e.clientY - 10, "✦");
-});
-
-/* LONG PRESS: BIG HEART */
-
-let holdTimer = null;
-let holdPosition = { x: 0, y: 0 };
-let holdTriggered = false;
-
-document.addEventListener("pointerdown", (e) => {
-  holdTriggered = false;
-  holdPosition = { x: e.clientX, y: e.clientY };
-
-  holdTimer = setTimeout(() => {
-    holdTriggered = true;
-    createHeart(holdPosition.x, holdPosition.y);
-  }, 650);
-});
-
-function cancelHold() {
-  clearTimeout(holdTimer);
-}
-
-document.addEventListener("pointerup", cancelHold);
-document.addEventListener("pointercancel", cancelHold);
-document.addEventListener("pointerleave", cancelHold);
-
-function createHeart(x, y) {
-  const heart = document.createElement("div");
-  heart.className = "hold-heart";
-  heart.textContent = "💜";
-  heart.style.left = x + "px";
-  heart.style.top = y + "px";
-
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 950);
-
-  setTimeout(() => createBurst(x, y), 250);
-}
-
-/* HEART BURST */
-
-function createBurst(x, y) {
-  const symbols = ["💜", "♡", "✨", "💗", "✦", "💕"];
-
-  for (let i = 0; i < 12; i++) {
-    const angle = (Math.PI * 2 * i) / 12;
-    const distance = 55 + Math.random() * 65;
-
-    const el = document.createElement("span");
-    el.className = "floating-effect";
-    el.textContent = symbols[i % symbols.length];
-    el.style.left = (x + Math.cos(angle) * distance) + "px";
-    el.style.top = (y + Math.sin(angle) * distance) + "px";
-
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1400);
-  }
-}
-
-/* FINGER MOVEMENT: STAR TRAIL */
-
-let lastTrail = 0;
-
-document.addEventListener("pointermove", (e) => {
-  if (e.pointerType === "mouse" && e.buttons === 0) return;
-
-  const now = Date.now();
-  if (now - lastTrail < 35) return;
-  lastTrail = now;
-
-  const star = document.createElement("span");
-  star.className = "trail-star";
-  star.style.left = e.clientX + "px";
-  star.style.top = e.clientY + "px";
-
-  document.body.appendChild(star);
-  setTimeout(() => star.remove(), 750);
-});
-
-/* BACK BUTTON */
+// BACK TO HOMEPAGE
 
 function goBack() {
+
   if (history.length > 1) {
     history.back();
   } else {
     window.location.href = "index.html";
   }
+
 }
 
-/* ESCAPE TO CLOSE */
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeGift();
-});
+// CLOSE WITH ESCAPE
 
-/* ANDROID BACK / BROWSER HISTORY */
-
-history.pushState({ giftPage: true }, "");
-
-window.addEventListener("popstate", () => {
-  if (document.getElementById("giftOverlay").classList.contains("active")) {
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
     closeGift();
-    history.pushState({ giftPage: true }, "");
   }
 });
+
+
+// TAP HEARTS AND SPARKLES
+// Original song.html effect code
+
+const heartSymbols = ["♥", "♡", "❤", "💕"];
+const heartColors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
+
+let lastTap = 0;
+
+function createTapEffect(x, y) {
+
+  const now = Date.now();
+
+  if (now - lastTap < 60) return;
+
+  lastTap = now;
+
+  for (let i = 0; i < 4; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "tap-heart";
+
+    heart.textContent = heartSymbols[
+      Math.floor(Math.random() * heartSymbols.length)
+    ];
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+
+    heart.style.color = heartColors[
+      Math.floor(Math.random() * heartColors.length)
+    ];
+
+    heart.style.setProperty(
+      "--dx",
+      (Math.random() - .5) * 100 + "px"
+    );
+
+    heart.style.setProperty(
+      "--dy",
+      (65 + Math.random() * 90) + "px"
+    );
+
+    heart.style.setProperty(
+      "--rot",
+      (Math.random() * 80 - 40) + "deg"
+    );
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1250);
+
+  }
+
+  for (let i = 0; i < 4; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "tap-sparkle";
+
+    sparkle.style.left = x + "px";
+    sparkle.style.top = y + "px";
+
+    sparkle.style.setProperty(
+      "--sx",
+      (Math.random() - .5) * 90 + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--sy",
+      (Math.random() - .5) * 90 + "px"
+    );
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 900);
+
+  }
+
+}
+
+
+// LONG-PRESS HEART
+// Original song.html effect code
+
+let pressTimer = null;
+let pressPosition = null;
+let longPressed = false;
+
+document.addEventListener("contextmenu", event => {
+  event.preventDefault();
+});
+
+document.addEventListener("pointerdown", event => {
+
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  pressPosition = {
+    x: event.clientX,
+    y: event.clientY
+  };
+
+  longPressed = false;
+
+  pressTimer = setTimeout(() => {
+
+    if (!pressPosition) return;
+
+    longPressed = true;
+
+    const heart = document.createElement("span");
+
+    heart.className = "hold-heart";
+    heart.textContent = "♥";
+
+    heart.style.left = pressPosition.x + "px";
+    heart.style.top = pressPosition.y + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 650);
+
+  }, 550);
+
+});
+
+document.addEventListener("pointerup", event => {
+
+  clearTimeout(pressTimer);
+
+  if (pressPosition && !longPressed) {
+    createTapEffect(event.clientX, event.clientY);
+  }
+
+  pressPosition = null;
+
+});
+
+document.addEventListener("pointercancel", () => {
+
+  clearTimeout(pressTimer);
+  pressPosition = null;
+
+});
+
 </script>
 
 </body>
