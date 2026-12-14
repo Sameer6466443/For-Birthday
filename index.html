@@ -362,5 +362,56 @@
       }
     })();
   </script>
+
+  <!-- MAGICAL SONG PAGE TRANSITION -->
+  <script>
+    (() => {
+      const songButton = document.querySelector(".song-page-button");
+
+      if (!songButton) return;
+
+      songButton.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (this.classList.contains("leaving")) return;
+
+        const destination = this.href;
+
+        this.classList.add("leaving");
+
+        const overlay = document.createElement("div");
+        overlay.className = "song-transition-overlay";
+
+        const heart = document.createElement("div");
+        heart.className = "song-transition-heart";
+        heart.textContent = "♥";
+
+        overlay.appendChild(heart);
+        document.body.appendChild(overlay);
+
+        for (let i = 0; i < 24; i++) {
+          const star = document.createElement("span");
+
+          star.className = "song-transition-star";
+          star.textContent = ["✦", "✧", "♡"][i % 3];
+
+          star.style.left = Math.random() * 100 + "%";
+          star.style.top = Math.random() * 100 + "%";
+          star.style.animationDelay = Math.random() * 0.5 + "s";
+
+          overlay.appendChild(star);
+        }
+
+        requestAnimationFrame(() => {
+          overlay.classList.add("active");
+        });
+
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 1200);
+      });
+    })();
+  </script>
+
 </body>
 </html>
