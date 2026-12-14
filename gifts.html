@@ -1400,6 +1400,13 @@ function openGift(id) {
   const box = document.getElementById("giftBox");
   const stage = document.getElementById("giftStage");
 
+  // Reset copy feedback every time a different gift is opened.
+  document.querySelectorAll(".copy-button").forEach(copyButton => {
+    copyButton.textContent = "COPY";
+    copyButton.classList.remove("copied");
+    copyButton.disabled = false;
+  });
+
   modal.className = "gift-modal " + selectedGift.className;
 
   box.className = "gift-box";
