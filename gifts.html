@@ -8,6 +8,10 @@
 <meta name="description" content="A little collection of surprises, made just for Bani.">
 <title>Bani's Gift Vault ♡</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 * {
   box-sizing: border-box;
@@ -31,7 +35,7 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 18px 13px 35px;
-  font-family: Georgia, serif;
+  font-family: 'DM Sans', sans-serif;
   color: var(--light);
   background:
     radial-gradient(ellipse at 50% 0%, #54266c 0%, transparent 43%),
@@ -45,7 +49,7 @@ body {
 }
 
 button {
-  font-family: inherit;
+  font-family: 'DM Sans', sans-serif;
 }
 
 #stars, #petals {
@@ -78,7 +82,7 @@ button {
   align-items: center;
   gap: 10px;
   color: #e8b2fa;
-  font: 10px Arial, sans-serif;
+  font: 10px 'DM Sans', sans-serif;
   letter-spacing: 3.5px;
   text-transform: uppercase;
   margin-bottom: 20px;
@@ -93,6 +97,7 @@ button {
 
 .hero h1 {
   margin: 0;
+  font-family: 'Playfair Display', serif;
   font-size: clamp(35px, 8vw, 49px);
   line-height: 1.2;
   font-weight: normal;
@@ -126,13 +131,14 @@ button {
 }
 
 .vault-heading span:first-child {
+  font-family: 'Playfair Display', serif;
   font-size: 17px;
   color: #fff0ff;
 }
 
 .vault-count {
   color: #d8a9f4;
-  font: 10px Arial, sans-serif;
+  font: 10px 'DM Sans', sans-serif;
   letter-spacing: 1.7px;
 }
 
@@ -221,29 +227,7 @@ button {
   --accent-light: #ffe3a1;
 }
 
-.card-top {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 3px 3px 10px;
-}
-
-.card-number {
-  color: #e9dced;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 1px;
-}
-
-.card-star {
-  color: var(--accent-light);
-  font-size: 15px;
-  text-shadow: 0 0 12px var(--accent);
-}
-
-/* LARGER PHOTO AREA */
+/* PHOTO AREA */
 
 .gift-photo {
   position: relative;
@@ -288,7 +272,7 @@ button {
   color: #fff;
   background: #080510c9;
   border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent);
-  font: bold 10px Arial, sans-serif;
+  font: bold 10px 'DM Sans', sans-serif;
   letter-spacing: .7px;
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
@@ -303,6 +287,7 @@ button {
 }
 
 .card-title {
+  font-family: 'Playfair Display', serif;
   color: #fff5ff;
   font-size: 16px;
   margin-bottom: 8px;
@@ -310,7 +295,7 @@ button {
 
 .card-value {
   color: var(--accent-light);
-  font: bold 13px Arial, sans-serif;
+  font: 700 13px 'DM Sans', sans-serif;
   letter-spacing: .6px;
 }
 
@@ -333,7 +318,7 @@ button {
   border-radius: 30px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent-light);
-  font: bold 9px Arial, sans-serif;
+  font: bold 9px 'DM Sans', sans-serif;
   letter-spacing: 1.3px;
   transition: background .25s ease, box-shadow .25s ease;
 }
@@ -464,7 +449,7 @@ button {
 
 .modal-kicker {
   color: var(--accent-light);
-  font: 10px Arial, sans-serif;
+  font: 10px 'DM Sans', sans-serif;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
@@ -488,6 +473,7 @@ button {
 
 .gift-modal h2 {
   margin: 8px 0 12px;
+  font-family: 'Playfair Display', serif;
   font-size: 27px;
   font-weight: normal;
   color: #fff0ff;
@@ -542,21 +528,21 @@ button {
 
 .code-label {
   color: #bda0d1;
-  font: 10px Arial, sans-serif;
+  font: 10px 'DM Sans', sans-serif;
   letter-spacing: 2px;
   margin-bottom: 11px;
 }
 
 .code-text {
   color: var(--accent-light);
-  font: 14px Arial, sans-serif;
+  font: 14px 'DM Sans', sans-serif;
   letter-spacing: 2px;
   overflow-wrap: anywhere;
 }
 
 .code-warning {
   color: #aa91ba;
-  font: 11px Arial, sans-serif;
+  font: 11px 'DM Sans', sans-serif;
   line-height: 1.7;
   margin-top: 12px;
 }
@@ -821,11 +807,6 @@ button {
     font-size: 13px;
   }
 
-  .card-number {
-    font-size: 8px;
-    letter-spacing: .7px;
-  }
-
   .gift-photo {
     height: 135px;
   }
@@ -886,10 +867,6 @@ button {
     <!-- BLINKIT -->
 
     <button class="gift-card blinkit-card" onclick="openGift('blinkit')">
-      <div class="card-top">
-        <span class="card-number">01 / A LITTLE TREAT</span>
-        <span class="card-star">✦</span>
-      </div>
 
       <div class="gift-photo">
         <img src="assets/blinkit-gift.webp" alt="Blinkit grocery gift">
@@ -909,10 +886,6 @@ button {
     <!-- ZOMATO -->
 
     <button class="gift-card zomato-card" onclick="openGift('zomato')">
-      <div class="card-top">
-        <span class="card-number">02 / FOOD & HAPPINESS</span>
-        <span class="card-star">✦</span>
-      </div>
 
       <div class="gift-photo">
         <img src="assets/zomato-gift.webp" alt="Zomato food gift">
@@ -932,10 +905,6 @@ button {
     <!-- BGMI -->
 
     <button class="gift-card bgmi-card" onclick="openGift('bgmi')">
-      <div class="card-top">
-        <span class="card-number">03 / GAME TIME</span>
-        <span class="card-star">✦</span>
-      </div>
 
       <div class="gift-photo">
         <img src="assets/bgmi-gift.webp" alt="BGMI gaming gift">
@@ -944,7 +913,7 @@ button {
 
       <div class="card-info">
         <div class="card-title">Gamer's Surprise</div>
-        <div class="card-value">A GAMING SURPRISE</div>
+        <div class="card-value">₹750</div>
       </div>
 
       <div class="card-bottom">
@@ -955,10 +924,6 @@ button {
     <!-- AMAZON -->
 
     <button class="gift-card amazon-card" onclick="openGift('amazon')">
-      <div class="card-top">
-        <span class="card-number">04 / YOUR CHOICE</span>
-        <span class="card-star">✦</span>
-      </div>
 
       <div class="gift-photo">
         <img src="assets/amazon-gift.webp" alt="Amazon gift card">
