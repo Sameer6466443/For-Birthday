@@ -1,1 +1,717 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090313">
+<title>Bani's Gift Vault ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --purple: #b66aff;
+  --pink: #ff83d0;
+  --bg: #090313;
+  --muted: #c8b6d9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #291044 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 60%, #180c2d 0%, transparent 45%),
+    var(--bg);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+button {
+  font: inherit;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: .5;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .9; transform: scale(1.5); }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(-35deg);
+  animation: shoot 1.4s linear forwards;
+}
+
+@keyframes shoot {
+  from { opacity: 1; transform: translate(0,0) rotate(-35deg); }
+  to { opacity: 0; transform: translate(-180px,180px) rotate(-35deg); }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 32px, 900px);
+  margin: auto;
+  padding: 55px 0 70px;
+}
+
+.top-label {
+  color: var(--pink);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 58px);
+  font-weight: normal;
+  margin: 0;
+  text-shadow: 0 0 25px #c47aff80;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 15px auto 32px;
+}
+
+.decorative-line {
+  width: 85px;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 30px;
+}
+
+.gift-card {
+  position: relative;
+  min-height: 230px;
+  border: 1px solid #bd8bdf40;
+  border-radius: 20px;
+  padding: 24px 12px;
+  background: linear-gradient(145deg, #211131d9, #10091cfa);
+  box-shadow: 0 10px 35px #0005, inset 0 0 25px #a35bff0a;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  color: white;
+}
+
+.gift-card:active {
+  transform: scale(.96);
+}
+
+.gift-card:hover {
+  border-color: #d69aff;
+  box-shadow: 0 0 30px #a34dff35;
+  transform: translateY(-4px);
+}
+
+.gift-icon {
+  font-size: 48px;
+  display: block;
+  margin: 8px 0 15px;
+  filter: drop-shadow(0 0 13px #d18cff70);
+}
+
+.gift-name {
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.gift-value {
+  color: #f3c8ff;
+  font-size: 16px;
+  margin-bottom: 17px;
+}
+
+.open-label {
+  display: inline-block;
+  border: 1px solid #c38bfa70;
+  border-radius: 30px;
+  padding: 8px 17px;
+  color: #e9c7ff;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.gift-card::before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  background: #bd74ff10;
+  border-radius: 50%;
+  top: -65px;
+  right: -65px;
+}
+
+.footer-note {
+  margin-top: 38px;
+  color: #ad9abb;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Gift opening screen */
+
+.gift-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: #08020ff5;
+  backdrop-filter: blur(14px);
+}
+
+.gift-overlay.active {
+  display: flex;
+  animation: fadeIn .35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gift-modal {
+  width: min(100%, 390px);
+  padding: 30px 23px;
+  border: 1px solid #c58aff60;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #251337, #100817);
+  box-shadow: 0 0 60px #9f48ff25;
+  animation: modalIn .5s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes modalIn {
+  from { transform: scale(.75) translateY(25px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-icon {
+  font-size: 65px;
+  margin-bottom: 12px;
+  animation: giftFloat 2s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.gift-modal h2 {
+  font-weight: normal;
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.modal-description {
+  color: #cbb9d9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.open-gift-button {
+  width: 100%;
+  margin-top: 23px;
+  padding: 14px;
+  border: 0;
+  border-radius: 30px;
+  color: #190d24;
+  background: linear-gradient(100deg, #f3b6ed, #c18bff);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #bd7bff35;
+}
+
+.close-button {
+  margin-top: 17px;
+  border: 0;
+  background: transparent;
+  color: #cbb5db;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.code-box {
+  display: none;
+  margin-top: 22px;
+  padding: 17px 12px;
+  border: 1px dashed #d4a4ff80;
+  border-radius: 13px;
+  background: #080410;
+}
+
+.code-box.visible {
+  display: block;
+  animation: fadeIn .5s ease;
+}
+
+.code-placeholder {
+  color: #f2c5ff;
+  letter-spacing: 2px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.code-warning {
+  color: #ad9abb;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.copy-button {
+  margin-top: 13px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 1px solid #d1a0ff70;
+  color: white;
+  background: #9b53c52b;
+  cursor: pointer;
+}
+
+.back-button {
+  margin-top: 35px;
+  padding: 12px 24px;
+  border: 1px solid #c18bff70;
+  border-radius: 30px;
+  background: #9c58d41a;
+  color: #e7c9ff;
+  cursor: pointer;
+}
+
+/* Tap and touch effects */
+
+.floating-effect {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  animation: floatAway 1.3s ease-out forwards;
+  font-size: 20px;
+}
+
+@keyframes floatAway {
+  0% { opacity: 1; transform: translate(-50%,-50%) scale(.5); }
+  100% { opacity: 0; transform: translate(-50%,-100px) scale(1.5); }
+}
+
+.hold-heart {
+  position: fixed;
+  z-index: 31;
+  pointer-events: none;
+  font-size: 65px;
+  animation: heartBurst .9s ease-out forwards;
+}
+
+@keyframes heartBurst {
+  0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; }
+  35% { transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
+  100% { transform: translate(-50%,-90px) scale(.7); opacity: 0; }
+}
+
+.trail-star {
+  position: fixed;
+  z-index: 29;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f4caff;
+  box-shadow: 0 0 12px #dc9aff;
+  pointer-events: none;
+  animation: trailFade .7s ease-out forwards;
+}
+
+@keyframes trailFade {
+  to { opacity: 0; transform: scale(0); }
+}
+
+@media(max-width: 420px) {
+  .container { padding-top: 42px; }
+  .gift-grid { gap: 12px; }
+  .gift-card { min-height: 205px; padding: 20px 8px; }
+  .gift-icon { font-size: 41px; }
+  .gift-name { font-size: 17px; }
+  .gift-value { font-size: 14px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main class="container">
+
+  <div class="top-label">A Special Surprise For You</div>
+
+  <h1>Bani's Gift Vault ♡</h1>
+
+  <div class="decorative-line"></div>
+
+  <p class="subtitle">
+    A few little surprises, chosen just for you.<br>
+    Open each one and discover what's waiting inside. ✨
+  </p>
+
+  <section class="gift-grid">
+
+    <button class="gift-card" onclick="openGift('blinkit')">
+      <span class="gift-icon">🛍️</span>
+      <div class="gift-name">Little Treats</div>
+      <div class="gift-value">₹1,999</div>
+      <span class="open-label">OPEN GIFT ♡</span>
+    </button>
+
+    <button class="gift-card" onclick="openGift('zomato')">
+      <span class="gift-icon">🍕</span>
+      <div class="gift-name">Food Is Calling</div>
+      <div class="gift-value">₹2,499</div>
+      <span class="open-label">OPEN GIFT ♡</span>
+    </button>
+
+    <button class="gift-card" onclick="openGift('bgmi')">
+      <span class="gift-icon">🎮</span>
+      <div class="gift-name">Gamer's Surprise</div>
+      <div class="gift-value">660 UC</div>
+      <span class="open-label">OPEN GIFT ♡</span>
+    </button>
+
+    <button class="gift-card" onclick="openGift('amazon')">
+      <span class="gift-icon">🎁</span>
+      <div class="gift-name">Choose Anything</div>
+      <div class="gift-value">₹4,999</div>
+      <span class="open-label">OPEN GIFT ♡</span>
+    </button>
+
+  </section>
+
+  <div class="footer-note">
+    Every gift comes with a little thought behind it. ♡<br>
+    Made with love, just for you.
+  </div>
+
+  <button class="back-button" onclick="goBack()">
+    ← Back to Birthday Surprise
+  </button>
+
+</main>
+
+<!-- GIFT OPENING MODAL -->
+
+<div class="gift-overlay" id="giftOverlay">
+  <div class="gift-modal">
+
+    <div class="modal-icon" id="modalIcon">🎁</div>
+
+    <h2 id="modalTitle">A Little Surprise</h2>
+
+    <p class="modal-description" id="modalDescription">
+      There's something special waiting for you.
+    </p>
+
+    <button class="open-gift-button" id="revealButton"
+      onclick="revealGift()">
+      ✨ Open My Gift
+    </button>
+
+    <div class="code-box" id="codeBox">
+      <div class="code-placeholder" id="giftCode">
+        CODE WILL APPEAR HERE
+      </div>
+      <div class="code-warning">
+        This is a preview placeholder. Your genuine redemption code
+        will be connected securely later.
+      </div>
+    </div>
+
+    <button class="close-button" onclick="closeGift()">
+      Close ♡
+    </button>
+
+  </div>
+</div>
+
+<script>
+/* BACKGROUND STARS */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
+}
+
+/* SHOOTING STARS */
+
+setInterval(() => {
+  const shooting = document.createElement("span");
+  shooting.className = "shooting-star";
+  shooting.style.left = Math.random() * 100 + "%";
+  shooting.style.top = Math.random() * 70 + "%";
+  stars.appendChild(shooting);
+
+  setTimeout(() => shooting.remove(), 1500);
+}, 3500);
+
+/* GIFT DATA */
+
+const gifts = {
+  blinkit: {
+    title: "Little Treats ♡",
+    icon: "🛍️",
+    description: "A little something for all the little things you love.",
+    code: "COMING SOON"
+  },
+
+  zomato: {
+    title: "Food Is Calling ♡",
+    icon: "🍕",
+    description: "Your next delicious treat is waiting.",
+    code: "COMING SOON"
+  },
+
+  bgmi: {
+    title: "Gamer's Surprise ♡",
+    icon: "🎮",
+    description: "Time for a little gaming happiness!",
+    code: "COMING SOON"
+  },
+
+  amazon: {
+    title: "Choose Anything ♡",
+    icon: "🎁",
+    description: "Pick something that makes you smile.",
+    code: "COMING SOON"
+  }
+};
+
+let selectedGift = null;
+let revealed = false;
+
+/* OPEN GIFT */
+
+function openGift(id) {
+  selectedGift = gifts[id];
+  revealed = false;
+
+  document.getElementById("modalIcon").textContent = selectedGift.icon;
+  document.getElementById("modalTitle").textContent = selectedGift.title;
+  document.getElementById("modalDescription").textContent = selectedGift.description;
+
+  document.getElementById("codeBox").classList.remove("visible");
+  document.getElementById("revealButton").style.display = "block";
+  document.getElementById("revealButton").textContent = "✨ Open My Gift";
+
+  document.getElementById("giftOverlay").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+/* REVEAL GIFT */
+
+function revealGift() {
+  if (!selectedGift || revealed) return;
+
+  revealed = true;
+
+  document.getElementById("revealButton").style.display = "none";
+  document.getElementById("giftCode").textContent = "COMING SOON ♡";
+  document.getElementById("codeBox").classList.add("visible");
+
+  createBurst(
+    window.innerWidth / 2,
+    window.innerHeight / 2
+  );
+}
+
+/* CLOSE GIFT */
+
+function closeGift() {
+  document.getElementById("giftOverlay").classList.remove("active");
+  document.body.style.overflow = "";
+  selectedGift = null;
+  revealed = false;
+}
+
+/* TAP ANYWHERE: HEARTS + SPARKLES */
+
+function createFloating(x, y, symbol) {
+  const el = document.createElement("span");
+  el.className = "floating-effect";
+  el.textContent = symbol;
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button")) {
+    createFloating(e.clientX, e.clientY, "♡");
+    createFloating(e.clientX + 15, e.clientY - 10, "✨");
+    return;
+  }
+
+  createFloating(e.clientX, e.clientY, "♡");
+  createFloating(e.clientX - 15, e.clientY - 10, "✦");
+});
+
+/* LONG PRESS: BIG HEART */
+
+let holdTimer = null;
+let holdPosition = { x: 0, y: 0 };
+let holdTriggered = false;
+
+document.addEventListener("pointerdown", (e) => {
+  holdTriggered = false;
+  holdPosition = { x: e.clientX, y: e.clientY };
+
+  holdTimer = setTimeout(() => {
+    holdTriggered = true;
+    createHeart(holdPosition.x, holdPosition.y);
+  }, 650);
+});
+
+function cancelHold() {
+  clearTimeout(holdTimer);
+}
+
+document.addEventListener("pointerup", cancelHold);
+document.addEventListener("pointercancel", cancelHold);
+document.addEventListener("pointerleave", cancelHold);
+
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "hold-heart";
+  heart.textContent = "💜";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 950);
+
+  setTimeout(() => createBurst(x, y), 250);
+}
+
+/* HEART BURST */
+
+function createBurst(x, y) {
+  const symbols = ["💜", "♡", "✨", "💗", "✦", "💕"];
+
+  for (let i = 0; i < 12; i++) {
+    const angle = (Math.PI * 2 * i) / 12;
+    const distance = 55 + Math.random() * 65;
+
+    const el = document.createElement("span");
+    el.className = "floating-effect";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = (x + Math.cos(angle) * distance) + "px";
+    el.style.top = (y + Math.sin(angle) * distance) + "px";
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+/* FINGER MOVEMENT: STAR TRAIL */
+
+let lastTrail = 0;
+
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "mouse" && e.buttons === 0) return;
+
+  const now = Date.now();
+  if (now - lastTrail < 35) return;
+  lastTrail = now;
+
+  const star = document.createElement("span");
+  star.className = "trail-star";
+  star.style.left = e.clientX + "px";
+  star.style.top = e.clientY + "px";
+
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 750);
+});
+
+/* BACK BUTTON */
+
+function goBack() {
+  if (history.length > 1) {
+    history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+}
+
+/* ESCAPE TO CLOSE */
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeGift();
+});
+
+/* ANDROID BACK / BROWSER HISTORY */
+
+history.pushState({ giftPage: true }, "");
+
+window.addEventListener("popstate", () => {
+  if (document.getElementById("giftOverlay").classList.contains("active")) {
+    closeGift();
+    history.pushState({ giftPage: true }, "");
+  }
+});
+</script>
+
+</body>
+</html>
