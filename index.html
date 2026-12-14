@@ -115,18 +115,12 @@
     }
 
     @keyframes loadingSpin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     @keyframes loadingHeart {
-      from {
-        transform: scale(.9);
-      }
-      to {
-        transform: scale(1.15);
-      }
+      from { transform: scale(.9); }
+      to { transform: scale(1.15); }
     }
 
     @keyframes loadingDots {
@@ -565,6 +559,20 @@
         }, 2200);
       });
     })();
+
+    /* RESET LOADING SCREEN WHEN RETURNING FROM SONG PAGE */
+    window.addEventListener("pageshow", () => {
+      const overlay = document.querySelector(".song-transition-overlay");
+      const songButton = document.querySelector(".song-page-button");
+
+      if (overlay) {
+        overlay.remove();
+      }
+
+      if (songButton) {
+        songButton.classList.remove("leaving");
+      }
+    });
   </script>
 
 </body>
