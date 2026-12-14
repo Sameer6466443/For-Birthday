@@ -770,6 +770,36 @@ button {
   overflow-wrap: anywhere;
 }
 
+.code-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.copy-button {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: 9px;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--accent) 13%, #090411);
+  color: var(--accent-light);
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.copy-button:active {
+  transform: scale(.94);
+}
+
+.copy-button.copied {
+  border-color: #75e6b0;
+  color: #9af0c5;
+}
+
 .code-warning {
   color: #aa91ba;
   font: 11px 'DM Sans', sans-serif;
@@ -777,20 +807,6 @@ button {
   margin-top: 10px;
 }
 
-.redeemed-stamp {
-  display: inline-block;
-  margin: 12px auto 18px;
-  padding: 8px 15px;
-  border: 1px solid #ff91c8;
-  border-radius: 8px;
-  color: #ffacd7;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  transform: rotate(-5deg);
-  text-shadow: 0 0 12px #ff69b4;
-  box-shadow: 0 0 15px #ff69b433;
-}
 
 .close-button {
   display: block;
@@ -1215,11 +1231,16 @@ button {
 
       <div class="code-box visible">
         <div class="code-label">YOUR GIFT DETAILS</div>
-        <div class="redeemed-stamp">ALREADY REDEEMED ♡</div>
         <div class="code-label">VOUCHER CODE</div>
-        <div class="code-text" id="voucherCode">COMING SOON</div>
+        <div class="code-copy-row">
+          <div class="code-text" id="voucherCode">COMING SOON</div>
+          <button class="copy-button" type="button" onclick="copyVoucher('voucherCode', this)">COPY</button>
+        </div>
         <div class="code-label" id="pinLabel" style="margin-top:15px;">VOUCHER PIN</div>
-        <div class="code-text" id="voucherPin">COMING SOON</div>
+        <div class="code-copy-row" id="pinCopyRow">
+          <div class="code-text" id="voucherPin">COMING SOON</div>
+          <button class="copy-button" type="button" onclick="copyVoucher('voucherPin', this)">COPY</button>
+        </div>
         <div class="code-warning">
           Your little surprise is ready. Enjoy! ♡
         </div>
@@ -1324,6 +1345,43 @@ let revealed = false;
 let revealTimer = null;
 
 
+/* COPY VOUCHER CODE OR PIN */
+
+async function copyVoucher(elementId, button) {
+  const value = document.getElementById(elementId).textContent.trim();
+  if (!value || value === "COMING SOON") return;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const temporaryInput = document.createElement("textarea");
+      temporaryInput.value = value;
+      temporaryInput.style.position = "fixed";
+      temporaryInput.style.opacity = "0";
+      document.body.appendChild(temporaryInput);
+      temporaryInput.select();
+      document.execCommand("copy");
+      temporaryInput.remove();
+    }
+
+    const originalText = button.textContent;
+    button.textContent = "COPIED ✓";
+    button.classList.add("copied");
+
+    setTimeout(() => {
+      button.textContent = originalText;
+      button.classList.remove("copied");
+    }, 1500);
+  } catch (error) {
+    button.textContent = "SELECT & COPY";
+    setTimeout(() => {
+      button.textContent = "COPY";
+    }, 1500);
+  }
+}
+
+
 /* OPEN GIFT MODAL */
 
 function openGift(id) {
@@ -1370,6 +1428,9 @@ function openGift(id) {
 
   document.getElementById("voucherPin").style.display =
     selectedGift.pin ? "block" : "none";
+
+  document.getElementById("pinCopyRow").style.display =
+    selectedGift.pin ? "flex" : "none";
 
   document.getElementById("giftResult").classList.remove("visible");
 
