@@ -17,11 +17,170 @@
   </script>
 
   <style>
-    /* Keep the public homepage visible while Supabase checks a saved session.
-       Only private screens stay hidden until the check finishes. */
     html.session-checking #loginPage,
     html.session-checking #privatePage {
       display: none !important;
+    }
+
+    /* MAGICAL SONG LOADING SCREEN */
+
+    .song-transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(120, 55, 170, .3),
+          rgba(8, 3, 18, .98) 68%
+        );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s ease;
+    }
+
+    .song-transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .song-loading-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+      padding: 25px;
+      animation: loadingAppear .8s ease both;
+    }
+
+    .song-loading-heart {
+      font-size: 55px;
+      color: #ffd6f5;
+      text-shadow:
+        0 0 15px #d58aff,
+        0 0 35px #c77dff,
+        0 0 65px #ff9de2;
+      animation: loadingHeart 1s ease-in-out infinite alternate;
+    }
+
+    .song-loading-ring {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(255, 255, 255, .15);
+      border-top-color: #d9a0ff;
+      border-right-color: #ffb6e6;
+      border-radius: 50%;
+      animation: loadingSpin .9s linear infinite;
+      box-shadow: 0 0 18px rgba(190, 110, 255, .3);
+    }
+
+    .song-loading-text {
+      margin: 0;
+      color: #f5ddff;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 12px rgba(205, 140, 255, .6);
+    }
+
+    .song-loading-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .song-loading-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e7b5ff;
+      animation: loadingDots .8s ease-in-out infinite alternate;
+    }
+
+    .song-loading-dots span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .song-loading-dots span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    .song-page-button.leaving {
+      pointer-events: none;
+      animation: songButtonGlow .8s ease forwards;
+    }
+
+    @keyframes loadingSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes loadingHeart {
+      from {
+        transform: scale(.9);
+      }
+      to {
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes loadingDots {
+      from {
+        opacity: .25;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes loadingAppear {
+      from {
+        opacity: 0;
+        transform: scale(.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes songButtonGlow {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(182, 106, 255, 0);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow:
+          0 0 25px rgba(182, 106, 255, .8),
+          0 0 55px rgba(255, 160, 220, .45);
+      }
+      100% {
+        transform: scale(1.02);
+        box-shadow:
+          0 0 35px rgba(182, 106, 255, .9),
+          0 0 75px rgba(255, 160, 220, .6);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .song-loading-heart,
+      .song-loading-ring,
+      .song-loading-dots span,
+      .song-page-button.leaving {
+        animation: none !important;
+      }
+
+      .song-transition-overlay {
+        transition: none;
+      }
     }
   </style>
 
@@ -382,25 +541,20 @@
         const overlay = document.createElement("div");
         overlay.className = "song-transition-overlay";
 
-        const heart = document.createElement("div");
-        heart.className = "song-transition-heart";
-        heart.textContent = "♥";
+        overlay.innerHTML = `
+          <div class="song-loading-content">
+            <div class="song-loading-heart">♥</div>
+            <div class="song-loading-ring"></div>
+            <p class="song-loading-text">Getting your song ready...</p>
+            <div class="song-loading-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        `;
 
-        overlay.appendChild(heart);
         document.body.appendChild(overlay);
-
-        for (let i = 0; i < 24; i++) {
-          const star = document.createElement("span");
-
-          star.className = "song-transition-star";
-          star.textContent = ["✦", "✧", "♡"][i % 3];
-
-          star.style.left = Math.random() * 100 + "%";
-          star.style.top = Math.random() * 100 + "%";
-          star.style.animationDelay = Math.random() * 0.5 + "s";
-
-          overlay.appendChild(star);
-        }
 
         requestAnimationFrame(() => {
           overlay.classList.add("active");
@@ -408,7 +562,7 @@
 
         setTimeout(() => {
           window.location.href = destination;
-        }, 1200);
+        }, 2200);
       });
     })();
   </script>
