@@ -76,8 +76,6 @@ body {
   overflow: hidden;
 }
 
-/* Subtle light inside the card */
-
 .player::before {
   content: "";
   position: absolute;
@@ -360,35 +358,18 @@ body {
   }
 }
 
-/* TAP HEARTS */
+/* HOMEPAGE MATCHING TAP EFFECTS */
 
 .tap-heart {
   position: fixed;
   z-index: 99999;
   pointer-events: none;
-  font-size: 19px;
-  animation: heartFloat 1.15s ease-out forwards;
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: heartBubble 1.15s ease-out forwards;
 }
-
-@keyframes heartFloat {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.2);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(-50%, -65%) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(
-      calc(-50% + var(--dx)),
-      calc(-50% - var(--dy))
-    ) scale(.5) rotate(var(--rot));
-  }
-}
-
-/* TAP SPARKLES */
 
 .tap-sparkle {
   position: fixed;
@@ -396,20 +377,52 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 10px #ff8ed4, 0 0 18px #c88aff;
+  background: #fff0fb;
+  box-shadow: 0 0 8px #ff8ed4, 0 0 15px #c88aff;
   pointer-events: none;
-  animation: sparkle .8s ease-out forwards;
+  animation: sparklePop .8s ease-out forwards;
 }
 
-@keyframes sparkle {
-  to {
+@keyframes heartBubble {
+  0% {
     opacity: 0;
-    transform: translate(var(--sx), var(--sy)) scale(0);
+    transform: translate(-50%, -50%) scale(.2) rotate(-20deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1.25) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--drift)),
+      calc(-50% - var(--rise))
+    ) scale(.55) rotate(var(--rotation));
   }
 }
 
-/* LONG PRESS HEART */
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--spark-x)),
+      calc(-50% + var(--spark-y))
+    ) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--spark-x)),
+      calc(-50% + var(--spark-y))
+    ) scale(0);
+  }
+}
+
+/* LONG PRESS HEART - CURRENT VERSION */
 
 .hold-heart {
   position: fixed;
@@ -678,50 +691,62 @@ song.addEventListener("ended", () => {
 });
 
 
-// TAP HEARTS AND SPARKLES
+// HOMEPAGE MATCHING TAP HEARTS AND SPARKLES
 
 const heartSymbols = ["♥", "♡", "❤", "💕"];
 const heartColors = ["#ff91c8", "#ffc1e2", "#d7a0ff", "#fff0fb"];
 
-let lastTap = 0;
+let lastTapEffect = 0;
 
 function createTapEffect(x, y) {
   const now = Date.now();
 
-  if (now - lastTap < 60) return;
-  lastTap = now;
+  if (now - lastTapEffect < 65) return;
+  lastTapEffect = now;
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const heart = document.createElement("span");
 
     heart.className = "tap-heart";
-    heart.textContent = heartSymbols[
-      Math.floor(Math.random() * heartSymbols.length)
-    ];
+    heart.textContent =
+      heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+    const drift = (Math.random() - 0.5) * 110;
+    const rise = 65 + Math.random() * 95;
+    const rotation = (Math.random() - 0.5) * 65;
 
     heart.style.left = x + "px";
     heart.style.top = y + "px";
-    heart.style.color = heartColors[
-      Math.floor(Math.random() * heartColors.length)
-    ];
 
-    heart.style.setProperty("--dx", (Math.random() - .5) * 100 + "px");
-    heart.style.setProperty("--dy", (65 + Math.random() * 90) + "px");
-    heart.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+    heart.style.color =
+      heartColors[Math.floor(Math.random() * heartColors.length)];
+
+    heart.style.fontSize = (13 + Math.random() * 17) + "px";
+
+    heart.style.setProperty("--drift", drift + "px");
+    heart.style.setProperty("--rise", rise + "px");
+    heart.style.setProperty("--rotation", rotation + "deg");
 
     document.body.appendChild(heart);
     setTimeout(() => heart.remove(), 1250);
   }
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const sparkle = document.createElement("span");
 
     sparkle.className = "tap-sparkle";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
 
-    sparkle.style.setProperty("--sx", (Math.random() - .5) * 90 + "px");
-    sparkle.style.setProperty("--sy", (Math.random() - .5) * 90 + "px");
+    sparkle.style.setProperty(
+      "--spark-x",
+      (Math.random() - 0.5) * 85 + "px"
+    );
+
+    sparkle.style.setProperty(
+      "--spark-y",
+      (Math.random() - 0.5) * 85 + "px"
+    );
 
     document.body.appendChild(sparkle);
     setTimeout(() => sparkle.remove(), 900);
@@ -729,7 +754,7 @@ function createTapEffect(x, y) {
 }
 
 
-// LONG-PRESS HEART
+// LONG PRESS HEART - UNCHANGED FOR THIS STEP
 
 let pressTimer = null;
 let pressPosition = null;
