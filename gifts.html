@@ -19,6 +19,7 @@
   --pink: #f5a9dc;
   --light: #fff0ff;
   --muted: #c9b4d9;
+  --glass: rgba(255,255,255,.045);
 }
 
 html {
@@ -33,9 +34,9 @@ body {
   font-family: Georgia, serif;
   color: var(--light);
   background:
-    radial-gradient(ellipse at 50% 0%, #55256e 0%, transparent 48%),
-    radial-gradient(ellipse at 0% 80%, #321342 0%, transparent 45%),
-    radial-gradient(ellipse at 100% 65%, #281036 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 0%, #54266c 0%, transparent 43%),
+    radial-gradient(ellipse at 0% 75%, #321342 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 65%, #281036 0%, transparent 40%),
     linear-gradient(145deg, #030108, #10071b 55%, #08020f);
   overflow-x: hidden;
   user-select: none;
@@ -65,22 +66,22 @@ button {
   margin: auto;
 }
 
-/* HERO */
+/* PREMIUM HERO */
 
 .hero {
   text-align: center;
-  padding: 34px 8px 27px;
+  padding: 40px 8px 31px;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   color: #e8b2fa;
   font: 10px Arial, sans-serif;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .eyebrow::before,
@@ -92,18 +93,19 @@ button {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(34px, 8vw, 47px);
+  font-size: clamp(35px, 8vw, 49px);
   line-height: 1.2;
   font-weight: normal;
-  color: #fff2ff;
-  text-shadow: 0 0 25px #d77aff65;
+  color: #fff5ff;
+  text-shadow: 0 0 28px #d77aff70;
 }
 
 .hero-line {
-  width: 95px;
+  width: 105px;
   height: 1px;
-  margin: 20px auto;
+  margin: 22px auto;
   background: linear-gradient(90deg, transparent, #e4aaff, transparent);
+  box-shadow: 0 0 12px #d99aff70;
 }
 
 .hero-description {
@@ -120,11 +122,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 13px 3px 17px;
+  margin: 15px 3px 19px;
 }
 
 .vault-heading span:first-child {
-  font-size: 16px;
+  font-size: 17px;
   color: #fff0ff;
 }
 
@@ -139,7 +141,7 @@ button {
 .gift-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 15px;
 }
 
 .gift-card {
@@ -150,20 +152,40 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 275px;
-  padding: 10px;
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  border-radius: 22px;
-  background: #10091d;
+  min-height: 310px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  border-radius: 23px;
+  background:
+    linear-gradient(145deg, #ffffff0c, transparent 55%),
+    rgba(15, 9, 25, .88);
   color: white;
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
   box-shadow:
-    0 15px 35px #0008,
-    0 0 20px color-mix(in srgb, var(--accent) 15%, transparent),
+    0 18px 40px #0009,
+    0 0 22px color-mix(in srgb, var(--accent) 12%, transparent),
     inset 0 1px 0 #ffffff20;
-  transition: transform .3s ease, box-shadow .3s ease;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.gift-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .45;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    transparent 42%,
+    transparent 70%,
+    #ffffff08
+  );
 }
 
 .gift-card:active {
@@ -171,33 +193,32 @@ button {
 }
 
 .gift-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 85%, white);
   box-shadow:
-    0 18px 40px #0009,
-    0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+    0 22px 45px #000a,
+    0 0 30px color-mix(in srgb, var(--accent) 25%, transparent),
+    inset 0 1px 0 #ffffff25;
 }
 
 .blinkit-card {
   --accent: #ffd21f;
   --accent-light: #fff0a6;
-  background: linear-gradient(145deg, #503400, #171005 70%);
 }
 
 .zomato-card {
   --accent: #ff405d;
   --accent-light: #ffc0ca;
-  background: linear-gradient(145deg, #570817, #18060c 70%);
 }
 
 .bgmi-card {
   --accent: #38aaff;
   --accent-light: #c5eaff;
-  background: linear-gradient(145deg, #07366b, #061326 70%);
 }
 
 .amazon-card {
   --accent: #e8a83f;
   --accent-light: #ffe3a1;
-  background: linear-gradient(145deg, #49300e, #130d08 70%);
 }
 
 .card-top {
@@ -207,31 +228,33 @@ button {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 3px 3px 9px;
+  padding: 3px 3px 10px;
 }
 
 .card-number {
-  color: #fff0ff;
+  color: #e9dced;
   font: 9px Arial, sans-serif;
   letter-spacing: 1px;
 }
 
 .card-star {
   color: var(--accent-light);
-  font-size: 14px;
-  text-shadow: 0 0 10px var(--accent);
+  font-size: 15px;
+  text-shadow: 0 0 12px var(--accent);
 }
 
-/* REAL PHOTO AREA */
+/* LARGER PHOTO AREA */
 
 .gift-photo {
   position: relative;
+  z-index: 2;
   width: 100%;
-  height: 145px;
-  border-radius: 14px;
+  height: 165px;
+  border-radius: 16px;
   overflow: hidden;
   background: #080510;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 8px 20px #0006;
 }
 
 .gift-photo img {
@@ -240,34 +263,35 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform .55s ease;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
 .gift-card:hover .gift-photo img {
-  transform: scale(1.07);
+  transform: scale(1.09);
 }
 
 .gift-photo::after {
   content: "";
   position: absolute;
   inset: 35% 0 0;
-  background: linear-gradient(transparent, #09030de8);
+  background: linear-gradient(transparent, #09030df0);
   pointer-events: none;
 }
 
 .photo-brand {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 9px;
   left: 9px;
-  padding: 5px 9px;
+  padding: 6px 11px;
   border-radius: 20px;
   color: #fff;
-  background: #080510b8;
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  background: #080510c9;
+  border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent);
   font: bold 10px Arial, sans-serif;
-  letter-spacing: .6px;
-  backdrop-filter: blur(8px);
+  letter-spacing: .7px;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
 }
 
 .card-info {
@@ -275,19 +299,19 @@ button {
   z-index: 2;
   width: 100%;
   text-align: center;
-  padding-top: 12px;
+  padding-top: 14px;
 }
 
 .card-title {
   color: #fff5ff;
-  font-size: 15px;
-  margin-bottom: 7px;
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
 .card-value {
   color: var(--accent-light);
   font: bold 13px Arial, sans-serif;
-  letter-spacing: .5px;
+  letter-spacing: .6px;
 }
 
 .card-bottom {
@@ -295,7 +319,7 @@ button {
   z-index: 2;
   width: 100%;
   margin-top: auto;
-  padding-top: 13px;
+  padding-top: 14px;
 }
 
 .open-label {
@@ -304,31 +328,31 @@ button {
   justify-content: center;
   gap: 7px;
   width: 100%;
-  padding: 10px 6px;
-  border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent);
+  padding: 11px 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 72%, transparent);
   border-radius: 30px;
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent-light);
   font: bold 9px Arial, sans-serif;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.3px;
   transition: background .25s ease, box-shadow .25s ease;
 }
 
 .gift-card:hover .open-label {
   background: color-mix(in srgb, var(--accent) 23%, transparent);
-  box-shadow: 0 0 15px color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 0 17px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* FOOTER */
 
 .closing-note {
   position: relative;
-  margin: 31px 0 0;
-  padding: 23px 15px;
+  margin: 34px 0 0;
+  padding: 25px 15px;
   text-align: center;
   border-top: 1px solid #d49aff28;
   border-bottom: 1px solid #d49aff28;
-  background: linear-gradient(90deg, transparent, #a35acb0d, transparent);
+  background: linear-gradient(90deg, transparent, #a35acb10, transparent);
 }
 
 .closing-note p {
@@ -348,8 +372,8 @@ button {
 
 .back-button {
   display: block;
-  margin: 25px auto 0;
-  padding: 13px 23px;
+  margin: 27px auto 0;
+  padding: 14px 25px;
   border: 1px solid #d19af477;
   border-radius: 30px;
   color: #ecd5ff;
@@ -364,7 +388,7 @@ button {
 }
 
 .back-button:hover {
-  box-shadow: 0 0 20px #bd82ff20;
+  box-shadow: 0 0 20px #bd82ff30;
 }
 
 /* GIFT MODAL */
@@ -447,7 +471,7 @@ button {
 
 .modal-photo {
   width: 100%;
-  height: 185px;
+  height: 190px;
   margin: 17px auto 14px;
   overflow: hidden;
   border-radius: 16px;
@@ -789,7 +813,7 @@ button {
   }
 
   .gift-card {
-    min-height: 255px;
+    min-height: 280px;
     padding: 8px;
   }
 
@@ -803,7 +827,7 @@ button {
   }
 
   .gift-photo {
-    height: 125px;
+    height: 135px;
   }
 
   .open-label {
